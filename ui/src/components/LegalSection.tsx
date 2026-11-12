@@ -9,11 +9,11 @@ export const LegalSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const heading1 = [
-    { text: "Grounded strictly in India's official regulatory frameworks.", className: "text-white font-medium" }
+    { text: "Grounded strictly in India's official regulatory frameworks.", className: "text-[#111111] font-extrabold font-sans" }
   ];
 
   const heading2 = [
-    { text: "RBI Master Directions 2025, IRDAI guidelines, and IEPF claim protocols.", className: "text-[#EAF2FF] font-medium" }
+    { text: "RBI Master Directions 2025, IRDAI guidelines, and IEPF claim protocols.", className: "text-[#545D68] font-semibold font-sans" }
   ];
 
   const containerVariants = {
@@ -86,14 +86,11 @@ export const LegalSection = () => {
   };
 
   return (
-    <section id="legal" className="py-24 px-4 md:px-6 bg-[#0755C9] relative overflow-hidden flex flex-col justify-center border-t border-white/10">
-      {/* Background overlay noise */}
-      <div className="absolute inset-0 bg-noise opacity-[0.05] pointer-events-none z-0" />
-      
+    <section id="legal" className="py-24 px-4 md:px-6 bg-[#F5F7FA] relative overflow-hidden flex flex-col justify-center border-t border-[#D9E2EC]">
       <div className="w-full max-w-7xl mx-auto z-10 relative">
         {/* Header */}
         <div className="text-center mb-16 md:mb-20 flex flex-col gap-3">
-          <span className="text-primary text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium block">
+          <span className="text-[#0070E0] text-[10px] sm:text-xs uppercase tracking-[0.2em] font-bold block">
             LEGAL MANDATE
           </span>
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal leading-tight max-w-2xl mx-auto">
@@ -122,11 +119,8 @@ export const LegalSection = () => {
                 <motion.article
                   key={idx}
                   variants={cardVariants}
-                  className="bg-[#0646AD] border border-white/10 rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between min-h-[290px] lg:min-h-[300px] relative group shrink-0 w-[82vw] sm:w-[320px] lg:w-auto snap-center select-none transition-all duration-300 hover:border-white/20 shadow-xl"
+                  className="bg-white border border-[#D9E2EC] rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between min-h-[290px] lg:min-h-[300px] relative group shrink-0 w-[82vw] sm:w-[320px] lg:w-auto snap-center select-none transition-all duration-300 hover:border-[#0070E0] shadow-sm hover:shadow-md"
                 >
-                  {/* Subtle hover indicator */}
-                  <div className="absolute inset-0 bg-primary/[0.015] rounded-[2rem] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
                   <div className="flex flex-col h-full justify-between">
                     <div>
                       {/* Top Institutional Logo & Tag */}
@@ -145,25 +139,25 @@ export const LegalSection = () => {
                             }}
                           />
                         </div>
-                        <span className="bg-primary/10 text-primary px-3 py-0.5 text-[10px] sm:text-xs rounded-full uppercase tracking-widest font-semibold w-fit border border-primary/10">
+                        <span className="bg-[#EAF5FF] text-[#0070E0] px-3 py-0.5 text-[10px] sm:text-xs rounded-full uppercase tracking-widest font-bold w-fit border border-[#0070E0]/20">
                           {item.tag}
                         </span>
                       </div>
 
                       {/* Title */}
-                      <h4 className="text-base sm:text-lg font-medium text-white mb-2.5 group-hover:text-primary transition-colors">
+                      <h4 className="text-base sm:text-lg font-bold text-[#050505] mb-2.5 group-hover:text-[#0070E0] transition-colors">
                         {item.title}
                       </h4>
 
                       {/* Description */}
-                      <p className="text-[#EAF2FF] text-xs sm:text-sm leading-relaxed">
+                      <p className="text-[#404854] text-xs sm:text-sm leading-relaxed">
                         {item.description}
                       </p>
                     </div>
 
                     {/* Institution Full Name Footer */}
-                    <div className="pt-6 border-t border-white/[0.04] mt-4">
-                      <span className="text-[10px] uppercase tracking-wider text-blue-200/70 font-medium line-clamp-1">
+                    <div className="pt-6 border-t border-[#D9E2EC] mt-4">
+                      <span className="text-[10px] uppercase tracking-wider text-[#404854]/70 font-semibold line-clamp-1">
                         {item.institution}
                       </span>
                     </div>
@@ -182,7 +176,7 @@ export const LegalSection = () => {
                 aria-label={`Go to institutional mandate card ${i + 1}`}
                 onClick={() => scrollToCard(i)}
                 className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  activeIndex === i ? "w-6 bg-primary" : "w-1.5 bg-white/20 hover:bg-white/40"
+                  activeIndex === i ? "w-6 bg-[#0070E0]" : "w-1.5 bg-[#D9E2EC] hover:bg-[#0070E0]/50"
                 }`}
               />
             ))}
@@ -190,7 +184,7 @@ export const LegalSection = () => {
         </div>
 
         {/* Subtle Informational Disclaimer */}
-        <p className="text-center text-[11px] sm:text-xs text-[#EAF2FF]/80 max-w-xl mx-auto mt-10 md:mt-14 font-normal leading-relaxed">
+        <p className="text-center text-[11px] sm:text-xs text-[#404854]/80 max-w-xl mx-auto mt-10 md:mt-14 font-normal leading-relaxed">
           Institutional references are for informational purposes only and do not imply endorsement, partnership, or affiliation.
         </p>
       </div>

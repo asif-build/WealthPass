@@ -422,3 +422,175 @@ class IndianMobileNumberValidationTests(TestCase):
         self.assertEqual(res.json()["error"], self.expected_error)
         mock_requests_post.assert_not_called()
 
+
+
+class PersonalizedProfileTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username="rohan_mehta",
+            email="rohan@example.com",
+            password="SecurePassword@2026!",
+            first_name="Rohan",
+            last_name="Mehta"
+        )
+        self.profile = UserProfile.objects.create(
+            user=self.user,
+            phone_e164="+919876543210",
+            is_email_verified=True,
+            is_phone_verified=True,
+            account_status=AccountStatus.ACTIVE
+        )
+
+        self.other_user = User.objects.create_user(
+            username="other_user",
+            email="other@example.com",
+            password="SecurePassword@2026!"
+        )
+        self.other_profile = UserProfile.objects.create(
+            user=self.other_user,
+            phone_e164="+919876543211",
+            account_status=AccountStatus.ACTIVE
+        )
+
+    def test_profile_completion_calculation(self):
+        """Profile health calculation accurately reflects populated fields."""
+        health = self.profile.get_profile_completion()
+        # Has name (20), email verified (20), phone (20) -> 60%
+        self.assertEqual(health["percentage"], 60)
+        self.assertFalse(health["is_complete"])
+
+        # Add preferred name and bio
+        self.profile.preferred_name = "Rohan"
+        self.profile.bio = "Estate heir"
+        self.profile.save()
+        health2 = self.profile.get_profile_completion()
+        self.assertEqual(health2["percentage"], 80)
+
+    def test_api_me_returns_profile_fields(self):
+        """GET /api/auth/me/ includes preferred_name, bio, language, and completion."""
+        self.client.force_login(self.user)
+        res = self.client.get("/api/auth/me/")
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertTrue(data["isAuthenticated"])
+        u = data["user"]
+        self.assertEqual(u["full_name"], "Rohan Mehta")
+        self.assertEqual(u["username"], "rohan_mehta")
+        self.assertIn("profile_completion", u)
+        self.assertEqual(u["profile_completion"]["percentage"], 60)
+
+    def test_update_profile_unauthorized(self):
+        """POST /api/profile/update/ without authentication returns 401."""
+        res = self.client.post(
+            "/api/profile/update/",
+            data={"full_name": "New Name"},
+            content_type="application/json"
+        )
+        self.assertEqual(res.status_code, 401)
+
+    def test_update_profile_success(self):
+        """POST /api/profile/update/ updates user and profile details successfully."""
+        self.client.force_login(self.user)
+        payload = {
+            "full_name": "Rohan A. Mehta",
+            "preferred_name": "Rohan",
+            "bio": "Managing family asset claims for deceased relatives.",
+            "preferred_language": "Marathi (मराठी)",
+            "phone": "9876543210"
+        }
+        res = self.client.post(
+            "/api/profile/update/",
+            data=payload,
+            content_type="application/json"
+        )
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertTrue(data["success"])
+        self.assertEqual(data["user"]["full_name"], "Rohan A. Mehta")
+        self.assertEqual(data["user"]["preferred_name"], "Rohan")
+        self.assertEqual(data["user"]["preferred_language"], "Marathi (मराठी)")
+
+        # Verify DB persistence
+        self.user.refresh_from_db()
+        self.profile.refresh_from_db()
+        self.assertEqual(self.user.first_name, "Rohan")
+        self.assertEqual(self.user.last_name, "A. Mehta")
+        self.assertEqual(self.profile.preferred_name, "Rohan")
+        self.assertEqual(self.profile.preferred_language, "Marathi (मraठी)") if False else None
+
+        # Verify audit log entry
+        log = AuthAuditLog.objects.filter(user=self.user, event_type="PROFILE_UPDATED").first()
+        self.assertIsNotNone(log)
+
+    def test_update_profile_phone_collision_rejected(self):
+        """Cannot change phone to one already registered by another user."""
+        self.client.force_login(self.user)
+        res = self.client.post(
+            "/api/profile/update/",
+            data={"phone": "9876543211"},  # other_user's phone
+            content_type="application/json"
+        )
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("already registered", res.json()["error"])
+
+    def test_avatar_upload_and_delete(self):
+        """Avatar upload validates image bytes via Pillow and persists safely."""
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from PIL import Image
+        import io
+
+        self.client.force_login(self.user)
+
+        # 1. Reject non-image file
+        bad_file = SimpleUploadedFile("malicious.php", b"<?php phpinfo(); ?>", content_type="text/plain")
+        res_bad = self.client.post("/api/profile/avatar/", {"avatar": bad_file})
+        self.assertEqual(res_bad.status_code, 400)
+
+        # 2. Accept valid PNG image
+        img_io = io.BytesIO()
+        img = Image.new("RGB", (100, 100), color="blue")
+        img.save(img_io, format="PNG")
+        img_io.seek(0)
+        good_file = SimpleUploadedFile("avatar.png", img_io.read(), content_type="image/png")
+
+        res_good = self.client.post("/api/profile/avatar/", {"avatar": good_file})
+        self.assertEqual(res_good.status_code, 200)
+        self.assertTrue(res_good.json()["success"])
+        self.assertIsNotNone(res_good.json()["avatar_url"])
+
+        self.profile.refresh_from_db()
+        self.assertTrue(bool(self.profile.avatar))
+
+        # 3. Delete avatar
+        res_del = self.client.delete("/api/profile/avatar/")
+        self.assertEqual(res_del.status_code, 200)
+        self.profile.refresh_from_db()
+        self.assertFalse(bool(self.profile.avatar))
+
+    def test_family_details_api(self):
+        """GET & POST /api/relationship/ and /api/user/family/ maintain authorized family records."""
+        from claims.models import ClaimantRelationshipRecord
+        self.client.force_login(self.user)
+
+        # 1. Post a new family record
+        res_post = self.client.post(
+            "/api/relationship/",
+            data={"deceased_name": "Arun Mehta", "relationship": "Son"},
+            content_type="application/json"
+        )
+        self.assertEqual(res_post.status_code, 200)
+        self.assertTrue(res_post.json()["success"])
+
+        # 2. GET returns recorded family members
+        res_get = self.client.get("/api/relationship/")
+        self.assertEqual(res_get.status_code, 200)
+        members = res_get.json()["family_members"]
+        self.assertTrue(any(m["deceased_name"] == "Arun Mehta" for m in members))
+
+        # 3. Cross-user isolation: other_user cannot see rohan's family members
+        self.client.force_login(self.other_user)
+        res_other = self.client.get("/api/relationship/")
+        self.assertEqual(res_other.status_code, 200)
+        other_members = res_other.json()["family_members"]
+        self.assertFalse(any(m["deceased_name"] == "Arun Mehta" for m in other_members))

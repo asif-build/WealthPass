@@ -1,5 +1,4 @@
 import React from "react";
-import { LogoIcon } from "./LogoIcon";
 
 interface HaloFooterProps {
   onNavigate: (route: string) => void;
@@ -15,7 +14,7 @@ export const HaloFooter: React.FC<HaloFooterProps> = ({ onNavigate }) => {
 
   return (
     <footer
-      className="bg-[#0B1F3A] text-white pt-14 pb-12 px-6 border-t border-white/10"
+      className="bg-[#001C48] text-white pt-14 pb-12 px-6 border-t border-white/15"
       aria-label="Footer"
     >
       <div className="max-w-[88rem] mx-auto">
@@ -28,13 +27,12 @@ export const HaloFooter: React.FC<HaloFooterProps> = ({ onNavigate }) => {
                 e.preventDefault();
                 onNavigate("/");
               }}
-              className="inline-block mb-4"
+              className="inline-block mb-4 group"
+              aria-label="WealthPass Home"
             >
-              <LogoIcon
-                isDark={true}
-                iconClassName="w-8 h-8 text-white"
-                textClassName="text-xl font-semibold tracking-tight text-white"
-              />
+              <span className="text-2xl font-bold tracking-tight text-white font-sans group-hover:text-blue-300 transition-colors">
+                WealthPass
+              </span>
             </a>
             <p className="text-white/70 text-sm leading-relaxed max-w-sm mb-4">
               WealthPass helps families discover potential unclaimed financial assets and prepare official claim procedures across supported financial institutions.

@@ -14,10 +14,10 @@ const AnimatedLetter = ({ char, progress, range }: AnimatedLetterProps) => {
   const end = Math.max(0, Math.min(1, range[1]));
   const adjustedRange = (start >= end ? [start, start + 0.01] : [start, end]) as [number, number];
 
-  const opacity = useTransform(progress, adjustedRange, [0.92, 1]);
+  const opacity = useTransform(progress, adjustedRange, [0.3, 1]);
 
   return (
-    <motion.span style={{ opacity }} className="char-span text-white font-medium">
+    <motion.span style={{ opacity }} className="char-span text-[#111111] font-medium">
       {char}
     </motion.span>
   );
@@ -33,31 +33,31 @@ export const AboutSection = () => {
   });
 
   const headingSegments = [
-    { text: "We are WealthPass, ", className: "font-semibold text-white" },
-    { text: "a secure platform. ", className: "italic font-serif text-primary font-bold" },
-    { text: "We help nominees and legal heirs claim unclaimed assets.", className: "font-semibold text-[#EAF2FF]" },
+    { text: "We are WealthPass, ", className: "font-extrabold text-[#111111]" },
+    { text: "a regulated fintech platform. ", className: "font-extrabold text-[#003087]" },
+    { text: "We help nominees and legal heirs recover unclaimed financial assets.", className: "font-bold text-[#545D68]" },
   ];
 
   const bodyText =
-    "Over the last seven years, unclaimed wealth in India has grown to over ₹1 Lakh Crore. We partner with regulated financial institutions, legal experts, and families to bring closure and bank-grade security to your financial inheritance under RBI Master Directions 2025.";
+    "Over the last seven years, unclaimed wealth in India has grown to over ₹1 Lakh Crore across banks, insurance companies, and corporate registries. We partner with statutory processes, legal experts, and families to bring closure and bank-grade security to your financial inheritance under RBI Master Directions 2025.";
 
   const characters = bodyText.split("");
 
   return (
-    <section id="about" className="py-20 md:py-32 px-4 md:px-6 bg-[#0755C9] flex justify-center items-center">
-      <div className="w-full max-w-6xl bg-[#0646AD] rounded-[2rem] p-8 sm:p-12 md:p-20 text-center flex flex-col items-center justify-center border border-white/10 shadow-2xl relative overflow-hidden">
+    <section id="about" className="py-20 md:py-24 px-4 md:px-6 bg-[#F5F7FA] flex justify-center items-center border-b border-[#D9E2EC]">
+      <div className="w-full max-w-6xl bg-white rounded-[24px] p-8 sm:p-12 md:p-16 text-center flex flex-col items-center justify-center border border-[#D9E2EC] shadow-soft relative overflow-hidden">
         {/* Subtle accent light inside card */}
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[300px] sm:w-[500px] h-[200px] bg-primary/15 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[300px] sm:w-[500px] h-[200px] bg-[#009CDE]/10 rounded-full blur-[100px] pointer-events-none" />
         
-        <span className="text-primary text-[10px] sm:text-xs uppercase tracking-[0.2em] mb-6 sm:mb-8 font-bold">
-          STATUTORY ASSET RECOVERY
+        <span className="text-[#003087] text-xs uppercase tracking-widest mb-6 font-bold bg-[#EAF8FF] px-3.5 py-1.5 rounded-full border border-[#D9E2EC]">
+          STATUTORY RECOVERY MISSION
         </span>
 
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl max-w-4xl leading-[1.05] sm:leading-[1] tracking-[-0.03em] mb-10 sm:mb-14">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl max-w-4xl leading-[1.08] tracking-[-0.035em] mb-8 font-sans">
           <WordsPullUpMultiStyle segments={headingSegments} />
         </h2>
 
-        <div ref={containerRef} className="max-w-3xl text-white text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed md:leading-loose tracking-wide font-normal">
+        <div ref={containerRef} className="max-w-3xl text-[#545D68] text-base sm:text-lg md:text-xl leading-relaxed md:leading-loose tracking-normal font-normal">
           {characters.map((char, index) => {
             const charProgress = index / characters.length;
             const range: [number, number] = [charProgress - 0.1, charProgress + 0.05];

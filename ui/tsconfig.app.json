@@ -15,7 +15,9 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@designcodeio/threeui": ["./src/shaders/TextAnimationCollection.tsx"],
+      "@designcodeio/threeui/style.css": ["./src/shaders/threeui.css"]
     },
 
     /* Linting */

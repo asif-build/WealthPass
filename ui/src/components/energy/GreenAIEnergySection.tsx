@@ -101,20 +101,20 @@ export function GreenAIEnergySection({ onNavigateEnergy }: GreenAIEnergySectionP
   });
 
   return (
-    <section id="green-ai" className="py-24 px-4 md:px-6 bg-black relative overflow-hidden border-t border-white/10">
+    <section id="green-ai" className="py-24 px-4 md:px-6 bg-[#00205B] relative overflow-hidden border-t border-white/10">
       {/* Glow highlight */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-emerald-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#0070E0]/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="w-full max-w-7xl mx-auto z-10 relative">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono uppercase tracking-widest mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono uppercase tracking-widest mb-3">
               <Zap className="w-3.5 h-3.5" />
               <strong>Real-Time Green AI Telemetry</strong> &bull; CodeCarbon Grounded
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-white font-serif">
-              Sustainable Intelligence. <span className="italic text-emerald-400 font-normal">Zero Hallucinations.</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white font-sans">
+              Sustainable Intelligence. <span className="text-[#009CDE] font-semibold">Zero Hallucinations.</span>
             </h2>
             <p className="text-gray-200 text-sm sm:text-base mt-3 leading-relaxed">
               Every inheritance verification on WealthPass executes on our <strong>hyper-optimized local distillation cascade</strong>.

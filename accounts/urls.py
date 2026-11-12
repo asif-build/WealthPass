@@ -17,4 +17,6 @@ urlpatterns = [
     path('api/auth/change-password/', views.api_change_password, name='api_change_password'),
     path('api/auth/terminate-other-sessions/', views.api_terminate_other_sessions, name='api_terminate_other_sessions'),
     path('api/auth/activity/', views.api_user_activity, name='api_user_activity'),
+    path('api/profile/update/', views.api_update_profile, name='api_update_profile'),
+    path('api/profile/avatar/', views.api_upload_avatar, name='api_upload_avatar'),
 ]

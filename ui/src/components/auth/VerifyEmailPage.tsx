@@ -76,20 +76,18 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({ onNavigate }) 
   };
 
   return (
-    <div className="min-h-screen bg-[#0755C9] text-white flex flex-col justify-center items-center px-4 py-16 selection:bg-primary selection:text-[#102A56]">
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent" />
-
+    <div className="min-h-screen bg-[#F5F7FA] text-[#050505] flex flex-col justify-center items-center px-4 py-16 selection:bg-[#0070E0] selection:text-white">
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md bg-[#0646AD] border border-white/15 rounded-3xl p-8 sm:p-10 shadow-2xl text-center relative z-10"
+        className="w-full max-w-md bg-white border border-[#D9E2EC] rounded-2xl sm:rounded-3xl p-8 sm:p-10 shadow-sm text-center relative z-10"
       >
 
         {status === "loading" && (
           <div className="py-8 flex flex-col items-center">
-            <RefreshCw className="w-10 h-10 text-primary animate-spin mb-4" />
-            <h2 className="text-xl font-medium text-white mb-2">Verifying your email...</h2>
-            <p className="text-[#EAF2FF] text-xs">
+            <RefreshCw className="w-10 h-10 text-[#0070E0] animate-spin mb-4" />
+            <h2 className="text-xl font-bold text-[#050505] mb-2">Verifying your email...</h2>
+            <p className="text-[#404854] text-xs">
               Please wait a moment while we verify your link.
             </p>
           </div>
@@ -97,44 +95,42 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({ onNavigate }) 
 
         {status === "success" && (
           <div className="py-4 flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center mb-6 text-primary">
+            <div className="w-16 h-16 rounded-full bg-[#E8F8F0] border border-[#BDE8CA] flex items-center justify-center mb-6 text-[#1E7E34]">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h2 className="text-2xl font-medium text-white mb-2">
+            <h2 className="text-2xl font-bold text-[#050505] mb-2">
               Email verified!
             </h2>
-            <p className="text-[#EAF2FF] text-xs sm:text-sm leading-relaxed mb-8">
+            <p className="text-[#404854] text-xs sm:text-sm leading-relaxed mb-8">
               Your email address has been verified. You can now sign in to your account.
             </p>
             <button
               onClick={() => onNavigate("/login")}
-              className="group w-full flex items-center justify-between p-1.5 pl-6 pr-1.5 rounded-full bg-primary text-[#102A56] font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-white transition-all cursor-pointer shadow-lg"
+              className="w-full py-3 px-6 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-sm flex items-center justify-center gap-2"
             >
               <span>Sign In to Your Account</span>
-              <div className="bg-[#083B8A] rounded-full w-9 h-9 flex items-center justify-center group-hover:scale-105 transition-transform">
-                <ArrowRight className="w-4 h-4 text-primary" />
-              </div>
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {status === "error" && (
           <div className="py-4 flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-red-950/40 border border-red-500/40 flex items-center justify-center mb-6 text-red-400">
+            <div className="w-16 h-16 rounded-full bg-red-50 border border-red-200 flex items-center justify-center mb-6 text-red-600">
               <AlertCircle className="w-8 h-8" />
             </div>
-            <span className="text-red-300 text-[10px] tracking-[0.2em] uppercase font-semibold block mb-1">
+            <span className="text-red-700 text-[10px] tracking-[0.2em] uppercase font-bold block mb-1">
               Verification Issue
             </span>
-            <h2 className="text-xl font-medium text-white mb-3">
+            <h2 className="text-xl font-bold text-[#050505] mb-3">
               Link Expired or Invalid
             </h2>
-            <p className="text-[#EAF2FF] text-xs leading-relaxed mb-6">
+            <p className="text-[#404854] text-xs leading-relaxed mb-6">
               {errorMessage}
             </p>
 
-            <form onSubmit={handleResend} className="w-full flex flex-col gap-3 pt-4 border-t border-white/10">
-              <span className="text-xs text-blue-200 text-left">
+            <form onSubmit={handleResend} className="w-full flex flex-col gap-3 pt-4 border-t border-[#D9E2EC]">
+              <span className="text-xs text-[#404854] text-left font-medium">
                 Enter your email address to receive a fresh verification link:
               </span>
               <input
@@ -143,17 +139,17 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({ onNavigate }) 
                 value={resendEmail}
                 onChange={(e) => setResendEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full bg-[#083B8A] border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-blue-200/60 focus:outline-none focus:border-white/40 transition-colors"
+                className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-xs text-[#050505] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#0070E0] transition-colors"
               />
               <button
                 type="submit"
                 disabled={isResending}
-                className="w-full py-2.5 px-4 rounded-full bg-white/15 hover:bg-white/25 text-xs text-white font-medium transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-xs text-white font-semibold transition-colors cursor-pointer shadow-sm"
               >
                 {isResending ? "Sending..." : "Request New Verification Link"}
               </button>
               {resendStatus && (
-                <p className="text-xs text-primary mt-1">{resendStatus}</p>
+                <p className="text-xs text-[#0070E0] font-semibold mt-1">{resendStatus}</p>
               )}
             </form>
 
@@ -164,7 +160,7 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({ onNavigate }) 
                   e.preventDefault();
                   onNavigate("/login");
                 }}
-                className="text-xs text-primary hover:underline"
+                className="text-xs text-[#0070E0] hover:underline font-semibold"
               >
                 Return to Sign In
               </a>
@@ -174,13 +170,13 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({ onNavigate }) 
 
         {status === "input" && (
           <div className="py-4 flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mb-6 text-primary">
+            <div className="w-16 h-16 rounded-full bg-[#EAF5FF] border border-[#BCE0FD] flex items-center justify-center mb-6 text-[#0070E0]">
               <Mail className="w-8 h-8" />
             </div>
-            <h2 className="text-xl font-medium text-white mb-3">
+            <h2 className="text-xl font-bold text-[#050505] mb-3">
               Email Verification
             </h2>
-            <p className="text-[#EAF2FF] text-xs leading-relaxed mb-6">
+            <p className="text-[#404854] text-xs leading-relaxed mb-6">
               If you received a verification link by email, please click the link directly from your email inbox.
             </p>
             <form onSubmit={handleResend} className="w-full flex flex-col gap-3">
@@ -190,17 +186,17 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({ onNavigate }) 
                 value={resendEmail}
                 onChange={(e) => setResendEmail(e.target.value)}
                 placeholder="Enter your registered email address"
-                className="w-full bg-[#083B8A] border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-blue-200/60 focus:outline-none focus:border-white/40 transition-colors"
+                className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-xs text-[#050505] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#0070E0] transition-colors"
               />
               <button
                 type="submit"
                 disabled={isResending}
-                className="w-full py-2.5 px-4 rounded-full bg-primary text-[#102A56] font-semibold text-xs uppercase tracking-wider hover:bg-white transition-all cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-sm"
               >
                 {isResending ? "Sending..." : "Resend Verification Email"}
               </button>
               {resendStatus && (
-                <p className="text-xs text-primary mt-1">{resendStatus}</p>
+                <p className="text-xs text-[#0070E0] font-semibold mt-1">{resendStatus}</p>
               )}
             </form>
           </div>

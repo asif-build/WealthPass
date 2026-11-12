@@ -1,12 +1,18 @@
 import React, { useState, useEffect } from "react";
 import {
-  Mail, Phone, ShieldCheck, CheckCircle2, AlertCircle,
+  ShieldCheck, CheckCircle2, AlertCircle,
   LogOut, Search, FileText, RefreshCw, X,
-  ArrowRight, Clock, Lock, ChevronRight,
-  ExternalLink, Briefcase, Settings, Plus, Check
+  ArrowRight, Lock, ChevronRight,
+  ExternalLink, Briefcase, Settings, Plus
 } from "lucide-react";
 import { apiFetch } from "../../services/apiClient";
 import { NotificationBell } from "../notifications/NotificationBell";
+import { PersonalizedProfileCard } from "./PersonalizedProfileCard";
+import { EditProfileModal } from "./EditProfileModal";
+import { FamilyDetailsModal } from "./FamilyDetailsModal";
+import { QuickActionsRow } from "./QuickActionsRow";
+import { PendingActionsSection } from "./PendingActionsSection";
+import { RecoveryOverviewStats } from "./RecoveryOverviewStats";
 
 interface DashboardPageProps {
   user: any;
@@ -137,6 +143,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const [recordRefError, setRecordRefError] = useState<string | null>(null);
   const [recordRefSuccess, setRecordRefSuccess] = useState<string | null>(null);
   const [isCheckingSetu, setIsCheckingSetu] = useState(false);
+
+  // Profile and Family Details modal states
+  const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState(false);
+  const [isFamilyDetailsModalOpen, setIsFamilyDetailsModalOpen] = useState(false);
 
   // Keep activeTab in sync if initialTab prop changes
   useEffect(() => {
@@ -401,30 +411,30 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     if (norm === "READY_FOR_CLAIM" || norm === "VERIFIED" || norm === "COMPLETED") {
       return {
         label: status.replace(/_/g, " "),
-        badgeStyle: "bg-[#132B1E] text-[#85E0A3] border-[#1E4D30]",
+        badgeStyle: "bg-emerald-50 text-emerald-800 border-emerald-200 font-semibold",
       };
     }
     if (norm === "UNDER_REVIEW" || norm === "PENDING") {
       return {
         label: status.replace(/_/g, " "),
-        badgeStyle: "bg-[#142132] text-[#8CB4E2] border-[#223954]",
+        badgeStyle: "bg-blue-50 text-blue-800 border-blue-200 font-semibold",
       };
     }
     if (norm.includes("REQUIRED") || norm.includes("ACTION")) {
       return {
         label: status.replace(/_/g, " "),
-        badgeStyle: "bg-[#2D2106] text-[#E0B252] border-[#523C0A]",
+        badgeStyle: "bg-amber-50 text-amber-800 border-amber-200 font-semibold",
       };
     }
     if (norm === "REJECTED" || norm === "FAILED") {
       return {
         label: status.replace(/_/g, " "),
-        badgeStyle: "bg-[#2A1515] text-[#E07A7A] border-[#4A2020]",
+        badgeStyle: "bg-red-50 text-red-800 border-red-200 font-semibold",
       };
     }
     return {
       label: status.replace(/_/g, " "),
-      badgeStyle: "bg-[#1A1A1A] text-[#B8B8B8] border-[#333333]",
+      badgeStyle: "bg-slate-100 text-slate-800 border-slate-200 font-semibold",
     };
   };
 
@@ -438,7 +448,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     if (cases.length === 0) {
       return {
         label: "Not required yet",
-        badgeStyle: "bg-[#083B8A] text-blue-200/70 border-white/10",
+        badgeStyle: "bg-slate-100 text-slate-700 border-slate-200 font-medium",
         subtext: "Begins when you start your first recovery case",
         actionable: false,
       };
@@ -448,7 +458,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     if (relStatus === "VERIFIED") {
       return {
         label: "Verified",
-        badgeStyle: "bg-[#132B1E] text-[#85E0A3] border-[#1E4D30]",
+        badgeStyle: "bg-emerald-50 text-emerald-800 border-emerald-200 font-semibold",
         subtext: "Kinship established per Indian Succession Act",
         actionable: false,
       };
@@ -456,7 +466,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     if (relStatus === "DOCUMENTS_REQUIRED" || relStatus === "NEEDS_CLARIFICATION") {
       return {
         label: "Additional evidence required",
-        badgeStyle: "bg-[#2D2106] text-[#E0B252] border-[#523C0A]",
+        badgeStyle: "bg-amber-50 text-amber-800 border-amber-200 font-semibold",
         subtext: "Upload civil documents to substantiate relationship",
         actionable: true,
       };
@@ -464,42 +474,28 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     if (relStatus === "EVIDENCE_SUBMITTED" || relStatus === "UNDER_REVIEW") {
       return {
         label: "Under review",
-        badgeStyle: "bg-[#142132] text-[#8CB4E2] border-[#223954]",
+        badgeStyle: "bg-blue-50 text-blue-800 border-blue-200 font-semibold",
         subtext: "Submitted civil records currently under review",
         actionable: false,
       };
     }
     return {
       label: "In progress",
-      badgeStyle: "bg-[#1A1A1A] text-[#B8B8B8] border-[#333333]",
+      badgeStyle: "bg-slate-100 text-slate-700 border-slate-200 font-medium",
       subtext: "Evaluating kinship evidence for active case",
       actionable: true,
     };
   };
 
-  const relStatusInfo = getRelationshipStatus();
-
   // Resolved identity verification state
   const isIdentityVerified = user?.is_identity_verified || identityRecord?.verified;
-  const rawIdStatus = user?.identity_status || identityRecord?.status || "NOT_STARTED";
-  const identityStatusLabel = isIdentityVerified
-    ? "Verified"
-    : rawIdStatus === "UNDER_REVIEW" || rawIdStatus === "IN_PROGRESS"
-    ? "Under review"
-    : "Verification required";
-
-  const identityBadgeStyle = isIdentityVerified
-    ? "bg-[#132B1E] text-[#85E0A3] border-[#1E4D30]"
-    : rawIdStatus === "UNDER_REVIEW" || rawIdStatus === "IN_PROGRESS"
-    ? "bg-[#142132] text-[#8CB4E2] border-[#223954]"
-    : "bg-[#2D2106] text-[#E0B252] border-[#523C0A]";
 
   return (
-    <div className="min-h-screen bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56]">
+    <div className="min-h-screen bg-[#F5F7FA] text-[#050505] selection:bg-[#0070E0] selection:text-white font-sans">
       {/* ============================================================= */}
       {/* STICKY PORTAL HEADER & NAVIGATION TABS */}
       {/* ============================================================= */}
-      <header className="sticky top-0 z-40 bg-[#083B8A]/85 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3.5">
+      <header className="sticky top-0 z-40 bg-[#003087] text-white border-b border-[#00205B] px-4 sm:px-8 py-3.5 shadow-sm">
         <div className="max-w-[1440px] w-full mx-auto flex items-center justify-between gap-4">
           {/* Left: Brand & Navigation Switcher */}
           <div className="flex items-center gap-4 sm:gap-6">
@@ -510,16 +506,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               }}
               className="text-left cursor-pointer"
             >
-              <span className="text-xs font-semibold uppercase tracking-wider text-white block">
+              <span className="text-xs font-bold uppercase tracking-wider text-white block">
                 WealthPass
               </span>
-              <span className="text-[10px] text-blue-200 font-mono hidden sm:inline">
+              <span className="text-[10px] text-[#EAF5FF] font-mono hidden sm:inline">
                 Asset Recovery Portal
               </span>
             </button>
 
             {/* Navigation Tabs */}
-            <nav className="flex items-center gap-1 bg-[#0646AD] p-1 rounded-full border border-white/15 text-xs">
+            <nav className="flex items-center gap-1 bg-white/10 p-1 rounded-full border border-white/20 text-xs">
               <button
                 onClick={() => {
                   setActiveTab("cases");
@@ -527,8 +523,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 }}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all cursor-pointer font-medium ${
                   activeTab === "cases"
-                    ? "bg-primary text-[#102A56] shadow-sm font-semibold"
-                    : "text-blue-100 hover:text-white"
+                    ? "bg-white text-[#003087] shadow-sm font-bold"
+                    : "text-white/80 hover:text-white"
                 }`}
               >
                 <Briefcase className="w-3.5 h-3.5" />
@@ -541,8 +537,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 }}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all cursor-pointer font-medium ${
                   activeTab === "settings"
-                    ? "bg-primary text-[#102A56] shadow-sm font-semibold"
-                    : "text-blue-100 hover:text-white"
+                    ? "bg-white text-[#003087] shadow-sm font-bold"
+                    : "text-white/80 hover:text-white"
                 }`}
               >
                 <Settings className="w-3.5 h-3.5" />
@@ -556,17 +552,17 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <NotificationBell />
 
             <div className="text-right hidden md:block">
-              <span className="text-xs text-white font-medium block truncate max-w-[160px]">
+              <span className="text-xs text-white font-semibold block truncate max-w-[160px]">
                 {user?.full_name || "Account Holder"}
               </span>
-              <span className="text-[10px] text-blue-200 block font-mono truncate max-w-[160px]">
+              <span className="text-[10px] text-white/70 block font-mono truncate max-w-[160px]">
                 {user?.email}
               </span>
             </div>
 
             <button
               onClick={onLogout}
-              className="flex items-center gap-1.5 py-1.5 px-3.5 rounded-full border border-white/20 bg-[#0646AD] hover:bg-white/15 text-xs text-blue-100 hover:text-white transition-all cursor-pointer"
+              className="flex items-center gap-1.5 py-1.5 px-3.5 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-xs text-white transition-all cursor-pointer font-medium"
               title="Sign Out"
             >
               <LogOut className="w-3.5 h-3.5" />
@@ -581,242 +577,119 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       {/* ============================================================= */}
       <main className="max-w-[1440px] w-[calc(100%-32px)] sm:w-[calc(100%-48px)] lg:w-[calc(100%-64px)] mx-auto py-8 space-y-8">
         {activeTab === "cases" ? (
-          /* =========================================================== */
+                    /* =========================================================== */
           /* VIEW 1: RECOVERY DASHBOARD */
           /* =========================================================== */
           <>
-            {/* 1. WELCOME BANNER (Refined, no green dots, editorial typography) */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[#0646AD] border border-white/10 relative overflow-hidden">
-              <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <span className="text-blue-200/70 text-[11px] tracking-[0.2em] uppercase font-mono">
-                      Personal Recovery Dashboard
-                    </span>
-                    <span className="text-[#333333]">•</span>
-                    <span className="text-[11px] text-blue-100 font-mono">
-                      Active
-                    </span>
-                  </div>
-
-                  <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-normal sm:font-medium text-white tracking-tight">
-                    Welcome, {user?.full_name || "Valued User"}
-                  </h1>
-
-                  {/* Verification badges & contact info */}
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs text-blue-100 pt-1">
-                    {/* Email badge with live action if unverified */}
-                    <div className="flex items-center gap-1.5 bg-[#083B8A] px-3.5 py-1.5 rounded-full border border-white/10">
-                      <Mail className="w-3.5 h-3.5 text-white" />
-                      <span className="text-white">{user?.email}</span>
-                      {user?.is_email_verified ? (
-                        <span className="text-[#85E0A3] text-[10px] font-medium ml-1 flex items-center gap-0.5">
-                          <Check className="w-3 h-3" />
-                          <span>Verified</span>
-                        </span>
-                      ) : (
-                        <button
-                          onClick={() => onNavigate("/verify-email")}
-                          className="text-[#E0B252] hover:text-white text-[10px] font-medium ml-1 underline cursor-pointer"
-                        >
-                          Verify Email
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Phone badge */}
-                    <div className="flex items-center gap-1.5 bg-[#083B8A] px-3.5 py-1.5 rounded-full border border-white/10">
-                      <Phone className="w-3.5 h-3.5 text-white" />
-                      <span className="text-white">
-                        {user?.phone || "No phone added"}
-                      </span>
-                      {user?.is_phone_verified && (
-                        <span className="text-[#85E0A3] text-[10px] font-medium ml-1">
-                          ✓ Verified
-                        </span>
-                      )}
-                    </div>
-
-                    {user?.created_at && (
-                      <span className="flex items-center gap-1.5 text-blue-200/70 font-mono text-[11px] hidden sm:flex">
-                        <Clock className="w-3 h-3" />
-                        Member since {new Date(user.created_at).toLocaleDateString()}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Primary Action CTA "FIND ASSETS" */}
-                <div className="shrink-0">
-                  <button
-                    onClick={() => onNavigate("/assets/discover")}
-                    className="group flex items-center gap-3 p-1.5 pl-6 pr-1.5 rounded-full bg-[#E5E0C9] text-[#102A56] font-semibold transition-all duration-300 text-sm sm:text-base hover:bg-[#F1EEDC] cursor-pointer shadow-md"
-                  >
-                    <span>Find Assets</span>
-                    <div className="bg-[#083B8A] rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                      <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                    </div>
-                  </button>
-                </div>
+            {/* HERO PROFILE & DASHBOARD OVERVIEW (Inspired by Reference Design) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Left Column: Personalized Profile Card */}
+              <div className="lg:col-span-4 xl:col-span-4 flex justify-center w-full">
+                <PersonalizedProfileCard
+                  user={user}
+                  onEditProfile={() => setIsEditProfileModalOpen(true)}
+                  onOpenFamilyDetails={() => setIsFamilyDetailsModalOpen(true)}
+                  onUserUpdated={onRefreshUser}
+                  className="w-full"
+                />
               </div>
-              <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-white/[0.02] to-transparent pointer-events-none" />
+
+              {/* Right Column: Greeting Banner + Quick Actions + Recovery Overview */}
+              <div className="lg:col-span-8 xl:col-span-8 space-y-6">
+                {/* 1. WELCOME GREETING BANNER */}
+                <div className="p-6 sm:p-7 rounded-[32px] bg-gradient-to-r from-[#003087] via-[#004BB5] to-[#0070E0] border border-white/15 text-white shadow-lg relative overflow-hidden">
+                  <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[#EAF5FF] text-[11px] tracking-[0.2em] uppercase font-mono font-medium">
+                          Personal Recovery Dashboard
+                        </span>
+                        <span className="text-white/40">•</span>
+                        <span className="text-[11px] text-emerald-300 font-semibold font-mono flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                          Active
+                        </span>
+                      </div>
+
+                      <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-sans">
+                        Welcome back, {user?.preferred_name || user?.full_name || "Valued User"}
+                      </h1>
+                      <p className="text-xs sm:text-sm text-[#EAF5FF]/90 max-w-lg leading-relaxed">
+                        Your financial legacy, organized in one place. Monitor active institutional claims, family heirs, and kinship credentials.
+                      </p>
+                    </div>
+
+                    {/* Primary Action CTA "FIND ASSETS" */}
+                    <div className="shrink-0">
+                      <button
+                        onClick={() => onNavigate("/assets/discover")}
+                        className="group flex items-center gap-2.5 p-1.5 pl-5 pr-1.5 rounded-full bg-white text-[#003087] font-bold transition-all duration-300 text-xs sm:text-sm hover:bg-[#EAF5FF] cursor-pointer shadow-lg hover:scale-105"
+                      >
+                        <span>Find Assets</span>
+                        <div className="bg-[#0070E0] rounded-full w-8 h-8 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                          <ArrowRight className="w-4 h-4 text-white" />
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                  <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-white/10 to-transparent pointer-events-none" />
+                </div>
+
+                {/* 2. QUICK ACTIONS ROW */}
+                <QuickActionsRow
+                  onEditProfile={() => setIsEditProfileModalOpen(true)}
+                  onOpenFamilyDetails={() => setIsFamilyDetailsModalOpen(true)}
+                  onViewCases={() => {
+                    const el = document.getElementById("cases-section");
+                    el?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  onOpenSecurity={() => setActiveTab("settings")}
+                  casesCount={cases.length}
+                />
+
+                {/* 3. RECOVERY OVERVIEW STATS */}
+                <RecoveryOverviewStats
+                  cases={cases}
+                  isIdentityVerified={isIdentityVerified}
+                  relationshipStatus={getRelationshipStatus().label}
+                />
+              </div>
             </div>
 
-            {/* UNVERIFIED EMAIL NOTIFICATION BANNER (Action-oriented, restrained amber) */}
+            {/* UNVERIFIED EMAIL NOTIFICATION BANNER */}
             {!user?.is_email_verified && (
-              <div className="p-4 rounded-2xl bg-[#2D2106]/40 border border-[#523C0A] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-2.5 text-[#E0B252]">
-                  <AlertCircle className="w-4 h-4 text-[#E0B252] shrink-0" />
+              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
+                <div className="flex items-center gap-2.5 text-amber-900">
+                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
                   <span>
                     Action Required: Please verify your email address (<strong>{user?.email}</strong>) to receive official recovery dossier alerts and statutory match updates.
                   </span>
                 </div>
                 <button
                   onClick={() => onNavigate("/verify-email")}
-                  className="px-4 py-1.5 rounded-full bg-[#E0B252] text-[#102A56] font-medium text-xs hover:bg-[#F1EEDC] transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
+                  className="px-4 py-1.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition-colors cursor-pointer shrink-0 self-start sm:self-auto shadow-sm"
                 >
                   Verify Email
                 </button>
               </div>
             )}
 
-            {/* 2. COMPACT "YOUR VERIFICATION STATUS" SECTION */}
-            <section>
-              <div className="flex items-center justify-between mb-3">
-                <div>
-                  <h2 className="text-xs uppercase tracking-widest text-blue-200/70 font-semibold">
-                    Your Verification Status
-                  </h2>
-                  <p className="text-xs text-blue-100 mt-0.5">
-                    Clearance credentials required by financial institutions to process asset recovery.
-                  </p>
-                </div>
-              </div>
+            {/* 4. PENDING ACTIONS SECTION */}
+            <PendingActionsSection
+              user={user}
+              cases={cases}
+              onNavigate={onNavigate}
+              onEditProfile={() => setIsEditProfileModalOpen(true)}
+            />
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
-                {/* 1. Email Verification */}
-                <div
-                  onClick={() => {
-                    if (!user?.is_email_verified) onNavigate("/verify-email");
-                  }}
-                  className={`p-5 rounded-2xl bg-[#0646AD] border border-white/10 hover:border-white/20 flex flex-col justify-between transition-colors ${
-                    !user?.is_email_verified ? "cursor-pointer" : ""
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-9 h-9 rounded-xl bg-[#083B8A] border border-white/10 flex items-center justify-center text-white">
-                        <Mail className="w-4 h-4" />
-                      </div>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
-                          user?.is_email_verified
-                            ? "bg-[#132B1E] text-[#85E0A3] border-[#1E4D30]"
-                            : "bg-[#2D2106] text-[#E0B252] border-[#523C0A]"
-                        }`}
-                      >
-                        {user?.is_email_verified ? "Verified" : "Verification required"}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-medium text-white mb-1">
-                      Email Verification
-                    </h3>
-                    <p className="text-xs text-blue-100 leading-relaxed">
-                      {user?.is_email_verified
-                        ? "Active channel for case correspondence and claim packets."
-                        : "Required to receive statutory case match notifications."}
-                    </p>
-                  </div>
-                  {!user?.is_email_verified && (
-                    <span className="text-xs text-[#E0B252] font-medium flex items-center gap-1 mt-4">
-                      <span>Verify now</span>
-                      <ChevronRight className="w-3 h-3" />
-                    </span>
-                  )}
-                </div>
-
-                {/* 2. Claimant Identity Verification */}
-                <div
-                  onClick={() => {
-                    if (!isIdentityVerified) onNavigate("/verify");
-                  }}
-                  className={`p-5 rounded-2xl bg-[#0646AD] border border-white/10 hover:border-white/20 flex flex-col justify-between transition-colors ${
-                    !isIdentityVerified ? "cursor-pointer" : ""
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-9 h-9 rounded-xl bg-[#083B8A] border border-white/10 flex items-center justify-center text-white">
-                        <ShieldCheck className="w-4 h-4" />
-                      </div>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${identityBadgeStyle}`}
-                      >
-                        {identityStatusLabel}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-medium text-white mb-1">
-                      Identity Verification
-                    </h3>
-                    <p className="text-xs text-blue-100 leading-relaxed">
-                      {isIdentityVerified
-                        ? "Claimant identity authenticated. Ready for institutional filings."
-                        : "Verify your legal identity prior to formal asset claim submission."}
-                    </p>
-                  </div>
-                  {!isIdentityVerified && (
-                    <span className="text-xs text-white font-medium flex items-center gap-1 mt-4">
-                      <span>Begin verification</span>
-                      <ChevronRight className="w-3 h-3" />
-                    </span>
-                  )}
-                </div>
-
-                {/* 3. Relationship Evidence */}
-                <div
-                  onClick={() => {
-                    if (relStatusInfo.actionable) onNavigate("/assets/discover");
-                  }}
-                  className={`p-5 rounded-2xl bg-[#0646AD] border border-white/10 hover:border-white/20 flex flex-col justify-between transition-colors ${
-                    relStatusInfo.actionable ? "cursor-pointer" : ""
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-9 h-9 rounded-xl bg-[#083B8A] border border-white/10 flex items-center justify-center text-white">
-                        <FileText className="w-4 h-4" />
-                      </div>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${relStatusInfo.badgeStyle}`}
-                      >
-                        {relStatusInfo.label}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-medium text-white mb-1">
-                      Relationship Evidence
-                    </h3>
-                    <p className="text-xs text-blue-100 leading-relaxed">
-                      {relStatusInfo.subtext}
-                    </p>
-                  </div>
-                  {relStatusInfo.actionable && (
-                    <span className="text-xs text-white font-medium flex items-center gap-1 mt-4">
-                      <span>Upload documents</span>
-                      <ChevronRight className="w-3 h-3" />
-                    </span>
-                  )}
-                </div>
-              </div>
-            </section>
-
-            {/* 3. "YOUR ASSET RECOVERY CASES" (MAIN DASHBOARD SECTION) */}
-            <section className="space-y-4">
+            {/* 5. "YOUR ASSET RECOVERY CASES" (MAIN DASHBOARD SECTION) */}
+            <section id="cases-section" className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <h2 className="text-sm uppercase tracking-widest text-blue-200/70 font-semibold">
+                  <h2 className="text-sm uppercase tracking-widest text-[#050505] font-bold">
                     Your Asset Recovery Cases
                   </h2>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#083B8A] border border-white/10 text-blue-100 font-medium">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#EAF5FF] border border-[#D9E2EC] text-[#003087] font-semibold">
                     {cases.length} {cases.length === 1 ? "Case" : "Cases"}
                   </span>
                 </div>
@@ -825,14 +698,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   <button
                     onClick={fetchCases}
                     disabled={isCasesLoading}
-                    className="p-2 rounded-xl border border-white/10 bg-[#083B8A] text-blue-100 hover:text-white hover:border-white/20 transition-all cursor-pointer"
+                    className="p-2 rounded-xl border border-[#D9E2EC] bg-white text-[#404854] hover:text-[#0070E0] hover:border-[#0070E0] transition-all cursor-pointer shadow-sm"
                     title="Refresh Cases"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isCasesLoading ? "animate-spin" : ""}`} />
                   </button>
                   <button
                     onClick={() => onNavigate("/assets/discover")}
-                    className="group flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E5E0C9] hover:bg-[#F1EEDC] text-[#102A56] text-xs font-semibold transition-all cursor-pointer shadow-sm"
+                    className="group flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white text-xs font-semibold transition-all cursor-pointer shadow-sm"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Find Assets</span>
@@ -841,40 +714,40 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               {casesError && (
-                <div className="p-4 rounded-2xl bg-[#2A1515] border border-[#4A2020] text-[#E07A7A] text-xs">
+                <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs shadow-sm">
                   {casesError}
                 </div>
               )}
 
               {isCasesLoading && cases.length === 0 ? (
-                <div className="p-12 rounded-3xl bg-[#0646AD] border border-white/10 flex flex-col items-center justify-center text-center">
-                  <div className="w-8 h-8 border-2 border-[#E5E0C9] border-t-transparent rounded-full animate-spin mb-3" />
-                  <span className="text-xs text-blue-100 font-mono">
+                <div className="p-12 rounded-3xl bg-white border border-[#D9E2EC] flex flex-col items-center justify-center text-center shadow-sm">
+                  <div className="w-8 h-8 border-2 border-[#0070E0] border-t-transparent rounded-full animate-spin mb-3" />
+                  <span className="text-xs text-[#404854] font-mono">
                     Loading your recovery cases...
                   </span>
                 </div>
               ) : cases.length === 0 ? (
                 /* CLEAN USER-FRIENDLY EMPTY STATE */
-                <div className="p-12 sm:p-16 rounded-3xl bg-[#0646AD] border border-white/10 flex flex-col items-center text-center max-w-2xl mx-auto space-y-5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#083B8A] border border-white/10 flex items-center justify-center text-white">
+                <div className="p-12 sm:p-16 rounded-3xl bg-white border border-[#D9E2EC] flex flex-col items-center text-center max-w-2xl mx-auto space-y-5 shadow-sm">
+                  <div className="w-12 h-12 rounded-2xl bg-[#EAF5FF] border border-[#D9E2EC] flex items-center justify-center text-[#0070E0]">
                     <Search className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-normal text-white mb-2">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#050505] mb-2 font-sans">
                       Your family&apos;s assets deserve to be found.
                     </h3>
-                    <p className="text-blue-100 text-xs sm:text-sm leading-relaxed max-w-md mx-auto">
+                    <p className="text-[#404854] text-xs sm:text-sm leading-relaxed max-w-md mx-auto">
                       Start by telling us about the person whose assets you want to discover across official banking, insurance, and statutory registries.
                     </p>
                   </div>
                   <div className="pt-2">
                     <button
                       onClick={() => onNavigate("/assets/discover")}
-                      className="group flex items-center gap-2.5 p-1.5 pl-6 pr-1.5 rounded-full bg-[#E5E0C9] text-[#102A56] font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#F1EEDC] transition-all cursor-pointer shadow-md"
+                      className="group flex items-center gap-2.5 p-1.5 pl-6 pr-1.5 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer shadow-md"
                     >
                       <span>+ Find Assets</span>
-                      <div className="bg-[#083B8A] rounded-full w-8 h-8 flex items-center justify-center group-hover:scale-105 transition-transform">
-                        <ArrowRight className="w-4 h-4 text-white" />
+                      <div className="bg-white rounded-full w-8 h-8 flex items-center justify-center group-hover:scale-105 transition-transform text-[#0070E0]">
+                        <ArrowRight className="w-4 h-4 text-[#0070E0]" />
                       </div>
                     </button>
                   </div>
@@ -895,27 +768,27 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     return (
                       <div
                         key={c.id}
-                        className="p-6 rounded-2xl bg-[#0646AD] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between space-y-4"
+                        className="p-6 rounded-2xl bg-white border border-[#D9E2EC] hover:border-[#0070E0]/60 hover:shadow-md transition-all shadow-sm flex flex-col justify-between space-y-4"
                       >
                         <div>
                           {/* Case Header: Ref & Status */}
                           <div className="flex items-start justify-between gap-3 mb-2">
                             <div>
                               <div className="flex items-center gap-2 mb-1">
-                                <span className="text-[11px] font-mono uppercase text-blue-200/70 font-medium">
+                                <span className="text-[11px] font-mono uppercase text-[#6B7280] font-semibold">
                                   CASE-{c.id.slice(0, 8).toUpperCase()}
                                 </span>
-                                <span className="text-[#333333]">•</span>
-                                <span className="text-[11px] text-blue-200/70 font-mono">
+                                <span className="text-[#D9E2EC]">•</span>
+                                <span className="text-[11px] text-[#6B7280] font-mono">
                                   {formattedDate}
                                 </span>
                               </div>
-                              <h3 className="text-xl font-medium text-white">
+                              <h3 className="text-xl font-bold text-[#050505]">
                                 {c.deceased_name}
                               </h3>
-                              <span className="text-xs text-blue-100">
+                              <span className="text-xs text-[#404854]">
                                 Claimed Relationship:{" "}
-                                <strong className="text-white font-medium">
+                                <strong className="text-[#050505] font-semibold">
                                   {c.relation || "Legal Heir"}
                                 </strong>
                               </span>
@@ -923,42 +796,42 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                             {/* Status Badge */}
                             <span
-                              className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium uppercase tracking-wider border shrink-0 ${statusBadge.badgeStyle}`}
+                              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider border shrink-0 ${statusBadge.badgeStyle}`}
                             >
                               {statusBadge.label}
                             </span>
                           </div>
 
                           {/* Next Required Action Box */}
-                          <div className="p-3.5 rounded-xl bg-[#083B8A] border border-white/10 space-y-1 my-3 text-left">
-                            <span className="text-[10px] uppercase tracking-wider text-blue-200/70 font-medium block">
+                          <div className="p-3.5 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-1 my-3 text-left">
+                            <span className="text-[10px] uppercase tracking-wider text-[#0070E0] font-bold block">
                               Next Required Action
                             </span>
-                            <p className="text-xs text-white leading-relaxed">
+                            <p className="text-xs text-[#050505] leading-relaxed font-medium">
                               {nextAction}
                             </p>
                           </div>
 
                           {/* Genuine Discovery Summary */}
                           <div className="grid grid-cols-2 gap-3 text-xs">
-                            <div className="p-3 rounded-xl bg-[#083B8A] border border-white/10">
-                              <span className="text-[10px] uppercase text-blue-200/70 block mb-1">
+                            <div className="p-3 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC]">
+                              <span className="text-[10px] uppercase text-[#6B7280] font-semibold block mb-1">
                                 Deceased PAN
                               </span>
-                              <span className="font-mono text-white">
+                              <span className="font-mono text-[#050505] font-semibold">
                                 {maskPan(c.deceased_pan)}
                               </span>
                             </div>
-                            <div className="p-3 rounded-xl bg-[#083B8A] border border-white/10">
-                              <span className="text-[10px] uppercase text-blue-200/70 block mb-1">
+                            <div className="p-3 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC]">
+                              <span className="text-[10px] uppercase text-[#6B7280] font-semibold block mb-1">
                                 Discovered Matches
                               </span>
                               {hasGenuineMatches ? (
-                                <span className="font-medium text-white">
+                                <span className="font-bold text-[#003087]">
                                   ₹{Number(c.total_assets_found).toLocaleString("en-IN")} ({c.assets_count || c.assets?.length || 1} match)
                                 </span>
                               ) : (
-                                <span className="text-xs text-blue-200/70 italic">
+                                <span className="text-xs text-[#6B7280] italic">
                                   Scan in progress
                                 </span>
                               )}
@@ -967,20 +840,20 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         </div>
 
                         {/* Card Actions: Continue Case or View Details */}
-                        <div className="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-white/10">
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-[#D9E2EC]">
                           <button
                             onClick={() => handleSelectCase(c.id)}
-                            className="text-xs text-blue-100 hover:text-white font-medium flex items-center gap-1 transition-colors cursor-pointer"
+                            className="text-xs text-[#0070E0] hover:text-[#003087] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                           >
                             <span>View Details</span>
-                            <ChevronRight className="w-3.5 h-3.5 text-white" />
+                            <ChevronRight className="w-3.5 h-3.5 text-[#0070E0]" />
                           </button>
 
                           <div className="flex items-center gap-2">
                             {c.is_draft ? (
                               <button
                                 onClick={() => onNavigate("/assets/discover")}
-                                className="px-4 py-1.5 rounded-full bg-[#E5E0C9] text-[#102A56] text-xs font-semibold hover:bg-[#F1EEDC] transition-all cursor-pointer flex items-center gap-1 shadow-sm"
+                                className="px-4 py-1.5 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white text-xs font-semibold shadow-sm flex items-center gap-1 transition-all cursor-pointer"
                               >
                                 <span>Continue Case</span>
                                 <ArrowRight className="w-3 h-3" />
@@ -988,7 +861,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             ) : c.status === "READY_FOR_CLAIM" ? (
                               <a
                                 href={`/results/${c.id}/`}
-                                className="px-4 py-1.5 rounded-full bg-[#E5E0C9] text-[#102A56] text-xs font-semibold hover:bg-[#F1EEDC] transition-all flex items-center gap-1 shadow-sm"
+                                className="px-4 py-1.5 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white text-xs font-semibold shadow-sm flex items-center gap-1 transition-all"
                               >
                                 <span>Claim Steps</span>
                                 <ArrowRight className="w-3 h-3" />
@@ -998,7 +871,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                 href={`/print-forms/${c.id}/`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="px-3.5 py-1.5 rounded-full border border-white/10 bg-[#083B8A] hover:bg-[#0755C9] text-xs text-blue-100 hover:text-white transition-colors flex items-center gap-1.5"
+                                className="px-3.5 py-1.5 rounded-full border border-[#D9E2EC] bg-white hover:bg-[#F5F7FA] text-xs text-[#050505] hover:text-[#0070E0] transition-colors flex items-center gap-1.5 font-medium shadow-sm"
                               >
                                 <FileText className="w-3 h-3" />
                                 <span>Dossier</span>
@@ -1012,6 +885,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </div>
               )}
             </section>
+
           </>
         ) : (
           /* =========================================================== */
@@ -1019,12 +893,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           /* =========================================================== */
           <div className="space-y-8">
             {/* Settings Header & Return shortcut */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-5">
+            <div className="flex items-center justify-between border-b border-[#D9E2EC] pb-5">
               <div>
-                <h1 className="text-xl sm:text-2xl font-medium text-white mb-1">
+                <h1 className="text-xl sm:text-2xl font-bold text-[#050505] tracking-tight mb-1">
                   Account Security &amp; Settings
                 </h1>
-                <p className="text-xs text-blue-100">
+                <p className="text-xs text-[#404854]">
                   Manage your credentials, active session authorizations, and audited regulatory acceptance records.
                 </p>
               </div>
@@ -1033,29 +907,29 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   setActiveTab("cases");
                   onNavigate("/dashboard");
                 }}
-                className="px-4 py-2 rounded-full border border-white/10 bg-[#083B8A] hover:bg-[#0755C9] text-xs text-blue-100 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2 rounded-full border border-[#D9E2EC] bg-white hover:bg-[#F5F7FA] text-xs font-semibold text-[#050505] transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm"
               >
                 <span>← Back to Cases</span>
               </button>
             </div>
 
             {/* Profile & Credentials Panel */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[#0646AD] border border-white/10 space-y-6">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D9E2EC] shadow-sm space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-blue-200/70 text-[11px] tracking-[0.2em] uppercase font-mono block mb-1">
+                  <span className="text-[#0070E0] text-[11px] font-bold tracking-[0.15em] uppercase font-mono block mb-1">
                     Credentials &amp; Authentication
                   </span>
-                  <h2 className="text-lg font-medium text-white">
+                  <h2 className="text-lg font-bold text-[#050505]">
                     Account Security
                   </h2>
-                  <p className="text-xs text-blue-100 mt-1">
+                  <p className="text-xs text-[#404854] mt-1">
                     Your password protects all private recovery documents and claimant records.
                   </p>
                 </div>
                 <button
                   onClick={() => setIsPasswordModalOpen(true)}
-                  className="px-4 py-2 rounded-full bg-[#E5E0C9] hover:bg-[#F1EEDC] text-[#102A56] font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 self-start sm:self-auto shadow-sm"
+                  className="px-5 py-2.5 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white font-semibold text-xs tracking-wider transition-all cursor-pointer flex items-center gap-2 self-start sm:self-auto shadow-sm"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>Change Password</span>
@@ -1063,48 +937,48 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               {/* User details summary */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10 text-xs">
-                <div className="p-3.5 rounded-xl bg-[#083B8A] border border-white/10">
-                  <span className="text-[10px] uppercase text-blue-200/70 block mb-1">Legal Name</span>
-                  <span className="text-white font-medium">{user?.full_name || "Valued User"}</span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#D9E2EC] text-xs">
+                <div className="p-3.5 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC]">
+                  <span className="text-[10px] uppercase font-semibold text-[#404854] block mb-1">Legal Name</span>
+                  <span className="text-[#050505] font-semibold">{user?.full_name || "Valued User"}</span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#083B8A] border border-white/10">
-                  <span className="text-[10px] uppercase text-blue-200/70 block mb-1">Registered Email</span>
-                  <span className="text-white font-medium truncate block">{user?.email}</span>
+                <div className="p-3.5 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC]">
+                  <span className="text-[10px] uppercase font-semibold text-[#404854] block mb-1">Registered Email</span>
+                  <span className="text-[#050505] font-semibold truncate block">{user?.email}</span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#083B8A] border border-white/10">
-                  <span className="text-[10px] uppercase text-blue-200/70 block mb-1">Mobile Phone</span>
-                  <span className="text-white font-medium">{user?.phone || "Not configured"}</span>
+                <div className="p-3.5 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC]">
+                  <span className="text-[10px] uppercase font-semibold text-[#404854] block mb-1">Mobile Phone</span>
+                  <span className="text-[#050505] font-semibold">{user?.phone || "Not configured"}</span>
                 </div>
               </div>
             </div>
 
             {/* Active Device Clearance & Session Management */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[#0646AD] border border-white/10 space-y-4">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D9E2EC] shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-blue-200/70 text-[11px] tracking-[0.2em] uppercase font-mono block mb-1">
+                  <span className="text-[#0070E0] text-[11px] font-bold tracking-[0.15em] uppercase font-mono block mb-1">
                     Device Authorization
                   </span>
-                  <h2 className="text-lg font-medium text-white">
+                  <h2 className="text-lg font-bold text-[#050505]">
                     Active Session Management
                   </h2>
-                  <p className="text-xs text-blue-100 mt-1 max-w-xl">
+                  <p className="text-xs text-[#404854] mt-1 max-w-xl">
                     Terminate sessions across other browsers or devices. This genuinely invalidates other sessions by rotating your cryptographic session hash.
                   </p>
                 </div>
                 <button
                   onClick={handleTerminateOtherSessions}
                   disabled={isTerminatingSessions}
-                  className="px-4 py-2 rounded-full border border-[#4A2020] bg-[#2A1515] hover:bg-[#381B1B] text-xs text-[#E07A7A] transition-colors cursor-pointer flex items-center gap-2 self-start sm:self-auto disabled:opacity-50"
+                  className="px-4 py-2 rounded-full border border-red-200 bg-red-50 hover:bg-red-100 text-xs font-semibold text-red-700 transition-colors cursor-pointer flex items-center gap-2 self-start sm:self-auto disabled:opacity-50"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#E07A7A]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-red-600" />
                   <span>{isTerminatingSessions ? "Terminating..." : "Sign Out Other Devices"}</span>
                 </button>
               </div>
 
               {terminationMessage && (
-                <div className="p-3.5 rounded-xl bg-[#132B1E] border border-[#1E4D30] text-xs text-[#85E0A3] flex items-center gap-2">
+                <div className="p-3.5 rounded-xl bg-[#E8F8F0] border border-[#BDE8CA] text-xs text-[#1E7E34] font-medium flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{terminationMessage}</span>
                 </div>
@@ -1112,20 +986,20 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
 
             {/* Recent Security Activity Panel */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[#0646AD] border border-white/10 space-y-4">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D9E2EC] shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-blue-200/70 text-[11px] tracking-[0.2em] uppercase font-mono block mb-1">
+                  <span className="text-[#0070E0] text-[11px] font-bold tracking-[0.15em] uppercase font-mono block mb-1">
                     Security Audit Trail
                   </span>
-                  <h2 className="text-lg font-medium text-white">
+                  <h2 className="text-lg font-bold text-[#050505]">
                     Recent Security Activity
                   </h2>
                 </div>
                 <button
                   onClick={fetchActivity}
                   disabled={isActivityLoading}
-                  className="text-xs text-blue-100 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="text-xs text-[#0070E0] hover:text-[#005BB5] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isActivityLoading ? "animate-spin" : ""}`} />
                   <span>Refresh</span>
@@ -1133,26 +1007,26 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               {activities.length === 0 ? (
-                <p className="text-xs text-blue-200/70 py-4">No recent security events logged.</p>
+                <p className="text-xs text-[#404854] py-4">No recent security events logged.</p>
               ) : (
                 <div className="space-y-2 max-h-56 overflow-y-auto pr-2">
                   {activities.slice(0, 8).map((act) => (
                     <div
                       key={act.id}
-                      className="flex items-center justify-between p-3 rounded-xl bg-[#083B8A] border border-white/10 text-xs"
+                      className="flex items-center justify-between p-3 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] text-xs"
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#777777] shrink-0" />
-                        <span className="font-mono text-white font-medium">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0070E0] shrink-0" />
+                        <span className="font-mono text-[#050505] font-semibold">
                           {act.event_type.replace(/_/g, " ")}
                         </span>
                         {act.source && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#083B8A] text-blue-100 border border-white/10 hidden sm:inline">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-white text-[#404854] border border-[#D9E2EC] hidden sm:inline font-mono">
                             {act.source}
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-4 text-blue-200/70 text-[11px] font-mono">
+                      <div className="flex items-center gap-4 text-[#404854] text-[11px] font-mono">
                         <span>{act.ip_address || "Client IP"}</span>
                         <span>
                           {new Date(act.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
@@ -1165,28 +1039,28 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
 
             {/* Audited Legal Acceptance Records Panel */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[#0646AD] border border-white/10 space-y-4">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#D9E2EC] shadow-sm space-y-4">
               <div>
-                <span className="text-blue-200/70 text-[11px] tracking-[0.2em] uppercase font-mono block mb-1">
+                <span className="text-[#0070E0] text-[11px] font-bold tracking-[0.15em] uppercase font-mono block mb-1">
                   Compliance &amp; Governance
                 </span>
-                <h2 className="text-lg font-medium text-white">
+                <h2 className="text-lg font-bold text-[#050505]">
                   Audited Legal Acceptance Records
                 </h2>
-                <p className="text-xs text-blue-100 mt-1">
+                <p className="text-xs text-[#404854] mt-1">
                   Timestamps and policy versions formally consented to upon registration.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs">
-                <div className="p-4 rounded-xl bg-[#083B8A] border border-white/10 space-y-2">
+                <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-white font-medium">Terms &amp; Conditions</span>
-                    <span className="text-[10px] font-mono text-white font-semibold">
+                    <span className="text-[#050505] font-semibold">Terms &amp; Conditions</span>
+                    <span className="text-[10px] font-mono text-[#0070E0] font-bold px-2 py-0.5 rounded bg-[#EAF5FF] border border-[#BCE0FD]">
                       {user?.terms_version || "v1.0"}
                     </span>
                   </div>
-                  <p className="text-[11px] text-blue-100">
+                  <p className="text-[11px] text-[#404854]">
                     Accepted on {user?.terms_accepted_at ? new Date(user.terms_accepted_at).toLocaleString() : "Registration"}
                   </p>
                   <a
@@ -1195,21 +1069,21 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       e.preventDefault();
                       onNavigate("/terms");
                     }}
-                    className="text-xs text-white hover:underline flex items-center gap-1 pt-1"
+                    className="text-xs text-[#0070E0] hover:text-[#005BB5] font-semibold flex items-center gap-1 pt-1 hover:underline"
                   >
                     <span>Read Terms of Service</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#083B8A] border border-white/10 space-y-2">
+                <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-white font-medium">Privacy Policy</span>
-                    <span className="text-[10px] font-mono text-white font-semibold">
+                    <span className="text-[#050505] font-semibold">Privacy Policy</span>
+                    <span className="text-[10px] font-mono text-[#0070E0] font-bold px-2 py-0.5 rounded bg-[#EAF5FF] border border-[#BCE0FD]">
                       {user?.privacy_version || "v1.0"}
                     </span>
                   </div>
-                  <p className="text-[11px] text-blue-100">
+                  <p className="text-[11px] text-[#404854]">
                     Acknowledged on {user?.privacy_acknowledged_at ? new Date(user.privacy_acknowledged_at).toLocaleString() : "Registration"}
                   </p>
                   <a
@@ -1218,7 +1092,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       e.preventDefault();
                       onNavigate("/privacy-policy");
                     }}
-                    className="text-xs text-white hover:underline flex items-center gap-1 pt-1"
+                    className="text-xs text-[#0070E0] hover:text-[#005BB5] font-semibold flex items-center gap-1 pt-1 hover:underline"
                   >
                     <span>Read Privacy Policy</span>
                     <ExternalLink className="w-3 h-3" />
@@ -1233,9 +1107,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       {/* ============================================================= */}
       {/* FOOTER: STATUTORY COMPLIANCE & LEGAL LINKS */}
       {/* ============================================================= */}
-      <footer className="border-t border-white/10 mt-16 py-8 px-6 text-xs text-blue-200/70">
+      <footer className="border-t border-[#D9E2EC] mt-16 py-8 px-6 text-xs text-[#404854] bg-[#F5F7FA]">
         <div className="max-w-[1440px] w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© {new Date().getFullYear()} WealthPass Technologies Pvt. Ltd. All rights reserved.</p>
+          <p className="text-[#404854]">© {new Date().getFullYear()} WealthPass Technologies Pvt. Ltd. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a
               href="/terms"
@@ -1243,28 +1117,28 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 e.preventDefault();
                 onNavigate("/terms");
               }}
-              className="text-blue-100 hover:text-white transition-colors"
+              className="text-[#404854] hover:text-[#0070E0] transition-colors font-medium"
             >
               Terms of Service
             </a>
-            <span className="text-[#333333]">•</span>
+            <span className="text-[#D9E2EC]">•</span>
             <a
               href="/privacy-policy"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate("/privacy-policy");
               }}
-              className="text-blue-100 hover:text-white transition-colors"
+              className="text-[#404854] hover:text-[#0070E0] transition-colors font-medium"
             >
               Privacy Policy
             </a>
-            <span className="text-[#333333]">•</span>
+            <span className="text-[#D9E2EC]">•</span>
             <button
               onClick={() => {
                 setActiveTab("settings");
                 onNavigate("/settings");
               }}
-              className="text-blue-100 hover:text-white transition-colors cursor-pointer"
+              className="text-[#404854] hover:text-[#0070E0] transition-colors cursor-pointer font-medium"
             >
               Security Settings
             </button>
@@ -1276,104 +1150,104 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       {/* MODAL: CASE BREAKDOWN & DETAILS */}
       {/* ============================================================= */}
       {selectedCase && (
-        <div className="fixed inset-0 z-50 bg-[#083B8A]/85 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl bg-[#0646AD] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-[#001C48]/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-2xl bg-white border border-[#D9E2EC] rounded-3xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setSelectedCase(null)}
-              className="absolute top-5 right-5 text-blue-100 hover:text-white p-1 rounded-full hover:bg-[#083B8A] transition-colors cursor-pointer"
+              className="absolute top-5 right-5 text-[#404854] hover:text-[#050505] p-2 rounded-full hover:bg-[#F5F7FA] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <span className="text-blue-200/70 text-[11px] tracking-[0.2em] uppercase font-mono block mb-1">
+            <span className="text-[#0070E0] text-[11px] font-bold tracking-[0.15em] uppercase font-mono block mb-1">
               Case Dossier
             </span>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <h2 className="text-xl sm:text-2xl font-medium text-white">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#050505]">
                 {selectedCase.deceased_name}
               </h2>
               <div className="text-right">
-                <span className="text-[10px] text-blue-200/70 uppercase tracking-wider block font-mono">Confirmed Capital</span>
-                <span className="text-sm font-semibold text-white">
+                <span className="text-[10px] text-[#404854] uppercase tracking-wider block font-mono font-semibold">Confirmed Capital</span>
+                <span className="text-base font-bold text-[#0070E0]">
                   {selectedCase.total_assets_found > 0
                     ? `₹${Number(selectedCase.total_assets_found).toLocaleString("en-IN")}`
                     : "Pending Branch Valuation"}
                 </span>
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-3 text-xs text-blue-100 mb-6 font-mono">
-              <span>PAN: {maskPan(selectedCase.deceased_pan)}</span>
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#404854] mb-6 font-mono">
+              <span>PAN: <strong className="text-[#050505]">{maskPan(selectedCase.deceased_pan)}</strong></span>
               <span>•</span>
-              <span>Claimant: {selectedCase.claimant_name} ({selectedCase.relation || "Legal Heir"})</span>
+              <span>Claimant: <strong className="text-[#050505]">{selectedCase.claimant_name} ({selectedCase.relation || "Legal Heir"})</strong></span>
               <span>•</span>
-              <span className="text-white font-semibold">{selectedCase.status.replace(/_/g, " ")}</span>
+              <span className="text-[#0070E0] font-bold px-2 py-0.5 rounded bg-[#EAF5FF] border border-[#BCE0FD]">{selectedCase.status.replace(/_/g, " ")}</span>
             </div>
 
             {/* Discovered Assets List */}
             <div className="space-y-4 mb-6">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs uppercase tracking-wider text-blue-200/70 font-semibold">
+                <h3 className="text-xs uppercase tracking-wider text-[#404854] font-bold">
                   Discovered Asset Matches ({selectedCase.assets?.length || 0})
                 </h3>
-                <span className="text-[11px] text-blue-200/70">
+                <span className="text-[11px] text-[#404854]">
                   {selectedCase.assets?.length || 0} Record(s) Logged
                 </span>
               </div>
 
               {isDetailLoading ? (
-                <div className="p-6 rounded-2xl bg-[#083B8A] border border-white/10 flex items-center justify-center gap-2 text-xs text-blue-100">
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                <div className="p-6 rounded-2xl bg-[#F5F7FA] border border-[#D9E2EC] flex items-center justify-center gap-2 text-xs text-[#404854]">
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#0070E0]" />
                   <span>Loading case assets...</span>
                 </div>
               ) : !selectedCase.assets || selectedCase.assets.length === 0 ? (
-                <div className="p-6 rounded-2xl bg-[#083B8A] border border-white/10 text-center text-xs text-blue-100 space-y-1">
-                  <p className="text-white font-medium">No confirmed asset disbursements logged yet.</p>
-                  <p className="text-blue-200/70">Statutory registry searches are actively in progress across official channels below.</p>
+                <div className="p-6 rounded-2xl bg-[#F5F7FA] border border-[#D9E2EC] text-center text-xs text-[#404854] space-y-1">
+                  <p className="text-[#050505] font-semibold">No confirmed asset disbursements logged yet.</p>
+                  <p className="text-[#404854]">Statutory registry searches are actively in progress across official channels below.</p>
                 </div>
               ) : (
                 selectedCase.assets.map((asset) => (
                   <div
                     key={asset.id}
-                    className="p-4 rounded-xl bg-[#083B8A] border border-white/10 space-y-3"
+                    className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-3"
                   >
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-medium text-white block">
+                          <span className="text-sm font-bold text-[#050505] block">
                             {asset.institution}
                           </span>
-                          <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#083B8A] border border-white/10 font-mono text-blue-100">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] bg-white border border-[#D9E2EC] font-mono font-semibold text-[#0070E0]">
                             {asset.verification_status || "UNVERIFIED"}
                           </span>
                         </div>
-                        <span className="text-xs text-blue-100">{asset.situation_label}</span>
+                        <span className="text-xs text-[#404854] font-medium">{asset.situation_label}</span>
                         {asset.masked_reference && (
-                          <span className="text-[11px] font-mono text-blue-200/70 block mt-0.5">
+                          <span className="text-[11px] font-mono text-[#404854] block mt-0.5">
                             Ref: {asset.masked_reference}
                           </span>
                         )}
                       </div>
                       <div className="text-right">
                         {asset.amount > 0 && !asset.is_amount_undisclosed ? (
-                          <span className="text-sm font-semibold text-white">
+                          <span className="text-base font-bold text-[#050505]">
                             ₹{Number(asset.amount).toLocaleString("en-IN")}
                           </span>
                         ) : (
-                          <span className="text-xs text-[#E0B252] font-medium bg-[#2D2106] border border-[#523C0A] px-2 py-0.5 rounded block">
+                          <span className="text-xs text-[#B45309] font-semibold bg-[#FEF3C7] border border-[#FDE68A] px-2 py-0.5 rounded block">
                             Valuation Pending Branch Verification
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <p className="text-xs text-blue-100 leading-relaxed">
+                    <p className="text-xs text-[#404854] leading-relaxed">
                       {asset.message}
                     </p>
 
                     {asset.documents_needed && asset.documents_needed.length > 0 && (
-                      <div className="text-[11px] text-blue-100 pt-2 border-t border-white/10">
-                        <strong className="text-white block mb-1">Required Documents:</strong>
-                        <ul className="list-disc list-inside space-y-0.5 text-blue-100">
+                      <div className="text-[11px] text-[#404854] pt-2 border-t border-[#D9E2EC]">
+                        <strong className="text-[#050505] block mb-1">Required Documents:</strong>
+                        <ul className="list-disc list-inside space-y-0.5 text-[#404854]">
                           {asset.documents_needed.map((doc, idx) => (
                             <li key={idx}>{doc}</li>
                           ))}
@@ -1386,12 +1260,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
 
             {/* Statutory Discovery Channels & Jobs */}
-            <div className="space-y-3 mb-6 pt-4 border-t border-white/10">
+            <div className="space-y-3 mb-6 pt-4 border-t border-[#D9E2EC]">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs uppercase tracking-wider text-blue-200/70 font-semibold">
+                <h3 className="text-xs uppercase tracking-wider text-[#404854] font-bold">
                   Statutory Discovery Registries ({selectedCase.source_jobs?.length || 0})
                 </h3>
-                <span className="text-[10px] text-blue-200/70 font-mono">
+                <span className="text-[10px] text-[#404854] font-mono font-semibold">
                   Official Channels
                 </span>
               </div>
@@ -1401,32 +1275,32 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   {selectedCase.source_jobs.map((job) => (
                     <div
                       key={job.id}
-                      className="p-3.5 rounded-xl bg-[#083B8A] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-3.5 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-xs font-medium text-white">
+                          <span className="text-xs font-bold text-[#050505]">
                             {job.provider_name || job.source_id}
                           </span>
-                          <span className="text-[10px] text-blue-200/70 font-mono">
+                          <span className="text-[10px] text-[#404854] font-mono">
                             ({job.asset_category})
                           </span>
                         </div>
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-blue-100">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#404854]">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-mono ${
+                            className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold ${
                               job.status === "COMPLETED"
-                                ? "bg-[#132B1E] text-[#85E0A3] border border-[#1E4D30]"
+                                ? "bg-[#E8F8F0] text-[#1E7E34] border border-[#BDE8CA]"
                                 : job.status === "NO_MATCHES_FOUND"
-                                ? "bg-[#1A1A1A] text-[#B8B8B8] border border-[#333333]"
-                                : "bg-[#2D2106] text-[#E0B252] border border-[#523C0A]"
+                                ? "bg-[#F5F7FA] text-[#404854] border border-[#D9E2EC]"
+                                : "bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A]"
                             }`}
                           >
                             {job.status.replace(/_/g, " ")}
                           </span>
 
                           {job.external_reference_number && (
-                            <span className="font-mono text-white">
+                            <span className="font-mono text-[#050505] font-semibold">
                               Ref: {job.external_reference_number}
                             </span>
                           )}
@@ -1436,7 +1310,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                               href={job.external_portal_url}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-blue-100 hover:text-white underline underline-offset-2"
+                              className="text-[#0070E0] hover:text-[#005BB5] font-semibold underline underline-offset-2"
                             >
                               Official Portal ↗
                             </a>
@@ -1447,7 +1321,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                               href={job.consent_url}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-[#E0B252] hover:text-white underline underline-offset-2"
+                              className="text-[#0070E0] hover:text-[#005BB5] font-semibold underline underline-offset-2"
                             >
                               Approve AA Consent ↗
                             </a>
@@ -1461,7 +1335,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             type="button"
                             onClick={() => handleCheckSetuStatus(selectedCase.id)}
                             disabled={isCheckingSetu}
-                            className="px-2.5 py-1 rounded-full bg-[#083B8A] hover:bg-[#0755C9] border border-white/10 text-[11px] text-white transition-colors cursor-pointer disabled:opacity-50"
+                            className="px-3 py-1.5 rounded-full bg-white hover:bg-[#F5F7FA] border border-[#D9E2EC] text-[11px] font-semibold text-[#0070E0] transition-colors cursor-pointer disabled:opacity-50 shadow-sm"
                           >
                             {isCheckingSetu ? "Checking..." : "Check AA Status"}
                           </button>
@@ -1474,7 +1348,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             setRecordCategory(job.asset_category);
                             setIsRecordRefModalOpen(true);
                           }}
-                          className="px-2.5 py-1 rounded-full bg-[#083B8A] hover:bg-[#0755C9] border border-white/10 text-[11px] text-white transition-colors cursor-pointer"
+                          className="px-3 py-1.5 rounded-full bg-white hover:bg-[#F5F7FA] border border-[#D9E2EC] text-[11px] font-semibold text-[#050505] hover:text-[#0070E0] transition-colors cursor-pointer shadow-sm"
                         >
                           + Record Reference
                         </button>
@@ -1483,29 +1357,29 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   ))}
                 </div>
               ) : (
-                <div className="p-4 rounded-xl bg-[#083B8A] border border-white/10 text-xs text-blue-200/70 text-center">
+                <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] text-xs text-[#404854] text-center">
                   Statutory search jobs queued for execution.
                 </div>
               )}
             </div>
 
             {/* Modal Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#D9E2EC]">
               <div className="flex items-center gap-2">
                 <a
                   href={`/print-forms/${selectedCase.id}/`}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3.5 py-2 rounded-full border border-white/10 bg-[#083B8A] hover:bg-[#0755C9] text-xs text-blue-100 hover:text-white transition-colors flex items-center gap-2"
+                  className="px-4 py-2 rounded-full border border-[#D9E2EC] bg-white hover:bg-[#F5F7FA] text-xs font-semibold text-[#050505] hover:text-[#0070E0] transition-colors flex items-center gap-2 shadow-sm"
                 >
-                  <FileText className="w-3.5 h-3.5 text-white" />
+                  <FileText className="w-3.5 h-3.5 text-[#0070E0]" />
                   <span>Download Pre-filled Claim Dossier</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={() => setIsRecordRefModalOpen(true)}
-                  className="px-3.5 py-2 rounded-full border border-white/10 bg-[#083B8A] hover:bg-[#0755C9] text-xs text-white transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-full border border-[#D9E2EC] bg-white hover:bg-[#F5F7FA] text-xs font-semibold text-[#050505] hover:text-[#0070E0] transition-colors cursor-pointer shadow-sm"
                 >
                   + Record Reference
                 </button>
@@ -1513,7 +1387,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
               <button
                 onClick={() => setSelectedCase(null)}
-                className="px-5 py-2 rounded-full bg-[#E5E0C9] text-[#102A56] font-semibold text-xs uppercase tracking-wider hover:bg-[#F1EEDC] transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-full bg-[#0070E0] text-white font-semibold text-xs tracking-wider hover:bg-[#005BB5] transition-colors cursor-pointer shadow-sm"
               >
                 Done
               </button>
@@ -1526,43 +1400,43 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       {/* MODAL: RECORD OFFICIAL SEARCH REFERENCE */}
       {/* ============================================================= */}
       {isRecordRefModalOpen && selectedCase && (
-        <div className="fixed inset-0 z-50 bg-[#083B8A]/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="w-full max-w-lg bg-[#0646AD] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 bg-[#001C48]/60 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="w-full max-w-lg bg-white border border-[#D9E2EC] rounded-3xl p-6 sm:p-8 shadow-2xl relative">
             <button
               onClick={() => {
                 setIsRecordRefModalOpen(false);
                 setRecordRefError(null);
                 setRecordRefSuccess(null);
               }}
-              className="absolute top-5 right-5 text-blue-100 hover:text-white p-1 rounded-full hover:bg-[#083B8A] transition-colors cursor-pointer"
+              className="absolute top-5 right-5 text-[#404854] hover:text-[#050505] p-2 rounded-full hover:bg-[#F5F7FA] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <span className="text-blue-200/70 text-[11px] tracking-[0.2em] uppercase font-mono block mb-1">
+            <span className="text-[#0070E0] text-[11px] font-bold tracking-[0.15em] uppercase font-mono block mb-1">
               Official Registry Record
             </span>
-            <h2 className="text-lg sm:text-xl font-medium text-white mb-1">
+            <h2 className="text-lg sm:text-xl font-bold text-[#050505] mb-1">
               Record External Search Reference
             </h2>
-            <p className="text-xs text-blue-100 mb-5 leading-relaxed">
+            <p className="text-xs text-[#404854] mb-5 leading-relaxed">
               Record reference code from official search (e.g. RBI UDGAM, IRDAI Bima Bharosa, SEBI MITRA, IEPF, or EPFO).
             </p>
 
             {recordRefError && (
-              <div className="p-3 rounded-xl bg-[#2A1515] border border-[#4A2020] text-[#E07A7A] text-xs mb-4">
+              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs mb-4 font-medium">
                 {recordRefError}
               </div>
             )}
             {recordRefSuccess && (
-              <div className="p-3 rounded-xl bg-[#132B1E] border border-[#1E4D30] text-[#85E0A3] text-xs mb-4">
+              <div className="p-3 rounded-xl bg-[#E8F8F0] border border-[#BDE8CA] text-[#1E7E34] text-xs mb-4 font-medium">
                 {recordRefSuccess}
               </div>
             )}
 
             <form onSubmit={handleRecordReferenceSubmit} className="space-y-4">
               <div>
-                <label className="text-xs text-blue-100 block mb-1">Discovery Source</label>
+                <label className="text-xs font-semibold text-[#050505] block mb-1">Discovery Source</label>
                 <select
                   value={recordSourceId}
                   onChange={(e) => {
@@ -1576,7 +1450,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     else if (src === "EPFO_SERVICES") setRecordCategory("PENSION_EPFO");
                     else setRecordCategory("OTHER_INVESTMENTS");
                   }}
-                  className="w-full px-3 py-2 rounded-xl bg-[#083B8A] border border-white/10 text-xs text-white focus:outline-none focus:border-white/60"
+                  className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D9E2EC] text-xs text-[#050505] focus:outline-none focus:ring-2 focus:ring-[#0070E0]"
                 >
                   <option value="RBI_UDGAM">RBI UDGAM (Unclaimed Bank Deposits)</option>
                   <option value="SETU_AA_DISCOVERY">Setu Account Aggregator Gateway</option>
@@ -1589,15 +1463,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               <div>
-                <label className="text-xs text-blue-100 block mb-1">Official Search Outcome</label>
+                <label className="text-xs font-semibold text-[#050505] block mb-1">Official Search Outcome</label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setRecordOutcome("MATCH_FOUND")}
-                    className={`px-3 py-2 rounded-xl text-xs font-medium border text-center transition-all cursor-pointer ${
+                    className={`px-3 py-2 rounded-xl text-xs font-semibold border text-center transition-all cursor-pointer ${
                       recordOutcome === "MATCH_FOUND"
-                        ? "bg-[#132B1E] border-[#1E4D30] text-[#85E0A3]"
-                        : "bg-[#083B8A] border-white/10 text-blue-100 hover:text-white"
+                        ? "bg-[#E8F8F0] border-[#BDE8CA] text-[#1E7E34]"
+                        : "bg-white border-[#D9E2EC] text-[#404854] hover:bg-[#F5F7FA]"
                     }`}
                   >
                     Match Found
@@ -1605,10 +1479,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setRecordOutcome("NO_MATCH_FOUND")}
-                    className={`px-3 py-2 rounded-xl text-xs font-medium border text-center transition-all cursor-pointer ${
+                    className={`px-3 py-2 rounded-xl text-xs font-semibold border text-center transition-all cursor-pointer ${
                       recordOutcome === "NO_MATCH_FOUND"
-                        ? "bg-[#1A1A1A] border-[#333333] text-[#B8B8B8]"
-                        : "bg-[#083B8A] border-white/10 text-blue-100 hover:text-white"
+                        ? "bg-[#F5F7FA] border-[#D9E2EC] text-[#050505]"
+                        : "bg-white border-[#D9E2EC] text-[#404854] hover:bg-[#F5F7FA]"
                     }`}
                   >
                     No Matches in Registry
@@ -1617,19 +1491,19 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               <div>
-                <label className="text-xs text-blue-100 block mb-1">Holding Institution Name</label>
+                <label className="text-xs font-semibold text-[#050505] block mb-1">Holding Institution Name</label>
                 <input
                   type="text"
                   placeholder="e.g. State Bank of India, HDFC Bank, LIC of India"
                   value={recordInstitution}
                   onChange={(e) => setRecordInstitution(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#083B8A] border border-white/10 text-xs text-white focus:outline-none focus:border-white/60"
+                  className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D9E2EC] text-xs text-[#050505] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#0070E0]"
                 />
               </div>
 
               {recordOutcome === "MATCH_FOUND" && (
                 <div>
-                  <label className="text-xs text-blue-100 block mb-1">
+                  <label className="text-xs font-semibold text-[#050505] block mb-1">
                     Official Reference / Acknowledgement Number *
                   </label>
                   <input
@@ -1638,26 +1512,26 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     placeholder="e.g. UDGAM-1049281, SRN-294812, etc."
                     value={recordRefNo}
                     onChange={(e) => setRecordRefNo(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-[#083B8A] border border-white/10 text-xs text-white font-mono focus:outline-none focus:border-white/60"
+                    className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D9E2EC] text-xs text-[#050505] font-mono placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#0070E0]"
                   />
-                  <span className="text-[10px] text-blue-200/70 mt-1 block">
+                  <span className="text-[10px] text-[#404854] mt-1 block">
                     UDGAM confirms account existence without publishing private balances. Recorded with undisclosed valuation.
                   </span>
                 </div>
               )}
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-white/10">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#D9E2EC]">
                 <button
                   type="button"
                   onClick={() => setIsRecordRefModalOpen(false)}
-                  className="px-4 py-2 rounded-full border border-white/10 bg-[#083B8A] hover:bg-[#0755C9] text-xs text-blue-100 hover:text-white transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-full border border-[#D9E2EC] bg-white hover:bg-[#F5F7FA] text-xs font-semibold text-[#050505] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isRecordingRef}
-                  className="px-5 py-2 rounded-full bg-[#E5E0C9] text-[#102A56] font-semibold text-xs hover:bg-[#F1EEDC] transition-colors cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 rounded-full bg-[#0070E0] text-white font-semibold text-xs hover:bg-[#005BB5] transition-colors cursor-pointer disabled:opacity-50 shadow-sm"
                 >
                   {isRecordingRef ? "Recording..." : "Save Reference"}
                 </button>
@@ -1671,39 +1545,39 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       {/* MODAL: CHANGE PASSWORD */}
       {/* ============================================================= */}
       {isPasswordModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#083B8A]/85 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-[#0646AD] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 bg-[#001C48]/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-white border border-[#D9E2EC] rounded-3xl p-6 sm:p-8 shadow-2xl relative">
             <button
               onClick={() => setIsPasswordModalOpen(false)}
-              className="absolute top-5 right-5 text-blue-100 hover:text-white p-1 rounded-full hover:bg-[#083B8A] transition-colors cursor-pointer"
+              className="absolute top-5 right-5 text-[#404854] hover:text-[#050505] p-2 rounded-full hover:bg-[#F5F7FA] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <span className="text-blue-200/70 text-[11px] tracking-[0.2em] uppercase font-mono block mb-1">
+            <span className="text-[#0070E0] text-[11px] font-bold tracking-[0.15em] uppercase font-mono block mb-1">
               Security Clearance
             </span>
-            <h2 className="text-xl font-medium text-white mb-2">
+            <h2 className="text-xl font-bold text-[#050505] mb-2">
               Update Account Password
             </h2>
-            <p className="text-blue-100 text-xs mb-6">
+            <p className="text-[#404854] text-xs mb-6">
               Changing your password will automatically invalidate all other sessions across devices.
             </p>
 
             {passwordError && (
-              <div className="p-3 rounded-xl bg-[#2A1515] border border-[#4A2020] text-[#E07A7A] text-xs mb-4">
+              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs mb-4 font-medium">
                 {passwordError}
               </div>
             )}
             {passwordSuccess && (
-              <div className="p-3 rounded-xl bg-[#132B1E] border border-[#1E4D30] text-[#85E0A3] text-xs mb-4">
+              <div className="p-3 rounded-xl bg-[#E8F8F0] border border-[#BDE8CA] text-[#1E7E34] text-xs mb-4 font-medium">
                 {passwordSuccess}
               </div>
             )}
 
             <form onSubmit={handleChangePassword} className="space-y-4">
               <div>
-                <label className="text-xs text-blue-100 font-medium block mb-1.5">
+                <label className="text-xs font-semibold text-[#050505] block mb-1.5">
                   Current Password
                 </label>
                 <input
@@ -1711,12 +1585,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   required
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/60"
+                  className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm text-[#050505] focus:outline-none focus:ring-2 focus:ring-[#0070E0]"
                 />
               </div>
 
               <div>
-                <label className="text-xs text-blue-100 font-medium block mb-1.5">
+                <label className="text-xs font-semibold text-[#050505] block mb-1.5">
                   New Password (min 8 chars, mixed case, number, symbol)
                 </label>
                 <input
@@ -1724,12 +1598,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/60"
+                  className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm text-[#050505] focus:outline-none focus:ring-2 focus:ring-[#0070E0]"
                 />
               </div>
 
               <div>
-                <label className="text-xs text-blue-100 font-medium block mb-1.5">
+                <label className="text-xs font-semibold text-[#050505] block mb-1.5">
                   Confirm New Password
                 </label>
                 <input
@@ -1737,22 +1611,22 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/60"
+                  className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm text-[#050505] focus:outline-none focus:ring-2 focus:ring-[#0070E0]"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#D9E2EC]">
                 <button
                   type="button"
                   onClick={() => setIsPasswordModalOpen(false)}
-                  className="px-4 py-2 rounded-full border border-white/10 bg-[#083B8A] hover:bg-[#0755C9] text-xs text-blue-100 hover:text-white transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-full border border-[#D9E2EC] bg-white hover:bg-[#F5F7FA] text-xs font-semibold text-[#050505] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isChangingPassword}
-                  className="px-6 py-2.5 rounded-full bg-[#E5E0C9] text-[#102A56] font-semibold text-xs uppercase tracking-wider hover:bg-[#F1EEDC] disabled:opacity-50 transition-all cursor-pointer flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white font-semibold text-xs tracking-wider disabled:opacity-50 transition-all cursor-pointer flex items-center gap-2 shadow-sm"
                 >
                   {isChangingPassword ? "Updating..." : "Update Password"}
                 </button>
@@ -1761,6 +1635,23 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </div>
         </div>
       )}
+
+      {/* EDIT PROFILE MODAL */}
+      <EditProfileModal
+        isOpen={isEditProfileModalOpen}
+        onClose={() => setIsEditProfileModalOpen(false)}
+        user={user}
+        onUserUpdated={onRefreshUser}
+        onNavigateToVerifyEmail={() => onNavigate("/verify-email")}
+      />
+
+      {/* FAMILY & CLAIMANT DETAILS MODAL */}
+      <FamilyDetailsModal
+        isOpen={isFamilyDetailsModalOpen}
+        onClose={() => setIsFamilyDetailsModalOpen(false)}
+        onNavigateToDiscover={() => onNavigate("/assets/discover")}
+        onUserUpdated={onRefreshUser}
+      />
     </div>
   );
 };

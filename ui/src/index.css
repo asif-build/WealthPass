@@ -2,18 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --fintech-primary: #009CDE;
+  --fintech-deep: #003087;
+  --fintech-sky: #60CDFF;
+  --fintech-pale: #EAF8FF;
+  --fintech-white: #FFFFFF;
+  --fintech-text-primary: #111111;
+  --fintech-text-secondary: #545D68;
+  --fintech-text-muted: #767676;
+  --fintech-bg-light: #F5F7FA;
+  --fintech-bg-soft: #EBEFF5;
+  --fintech-border: #D9E2EC;
+  --fintech-success: #108043;
+  --fintech-warning: #F5A623;
+  --fintech-error: #D20000;
+  --warm-ivory: #F5F0E8;
+  --warm-cream: #F9F6F0;
+  --warm-text-primary: #24211D;
+  --warm-text-secondary: #625D55;
+  --warm-border: #E4DDD2;
+}
+
 * {
-  font-family: 'Almarai', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
   box-sizing: border-box;
+}
+
+body, input, button, textarea, select {
+  font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.font-serif, .font-logo-serif {
+  font-family: 'Times New Roman', Times, 'Playfair Display', 'Prata', Georgia, serif !important;
+}
+
+.font-headline {
+  font-family: 'Instrument Serif', 'DM Serif Display', 'Playfair Display', Georgia, serif !important;
 }
 
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #0755C9;
-  color: #FFFFFF;
+  background-color: #F5F7FA;
+  color: #111111;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--fintech-primary);
+  outline-offset: 2px;
 }
 
 /* Custom CSS Utilities */
@@ -49,15 +90,47 @@ html, body {
   }
 }
 
+/* LogoTraceLoader Animations */
+@keyframes logo-trace-loader-loop {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes logo-trace-loader-close {
+  from {
+    stroke-dasharray: 0.16 0.84;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dasharray: 1 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logo-trace-loader-fill-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .font-editorial {
-  font-family: 'TT Norms Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   letter-spacing: -0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
   [style*="wp-marquee"] {
     animation: none !important;
     transform: none !important;
   }
 }
-

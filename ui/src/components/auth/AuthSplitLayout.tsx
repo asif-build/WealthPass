@@ -1,23 +1,27 @@
+"use client";
 import React from "react";
+import { motion } from "motion/react";
 import { ArrowLeft } from "lucide-react";
+import { LampContainer } from "../ui/lamp";
 
 interface AuthSplitLayoutProps {
   children: React.ReactNode;
   onNavigate: (path: string) => void;
+  title?: React.ReactNode;
 }
 
 export const AuthSplitLayout: React.FC<AuthSplitLayoutProps> = ({
   children,
   onNavigate,
+  title,
 }) => {
   return (
-    <div className="min-h-screen w-full bg-[#0755C9] text-white flex flex-col justify-between items-center px-4 py-6 sm:py-10 font-['Almarai'] selection:bg-primary selection:text-[#102A56]">
-      
-      {/* Minimal Top Navigation (No Logo) */}
-      <header className="w-full max-w-md flex items-center justify-between mb-4 sm:mb-6">
+    <LampContainer className="min-h-screen py-10" childrenClassName="-translate-y-40 sm:-translate-y-52 md:-translate-y-64 pb-20">
+      {/* Minimal Top Navigation */}
+      <header className="w-full max-w-md flex items-center justify-between mb-4">
         <button
           onClick={() => onNavigate("/")}
-          className="group flex items-center gap-2 text-xs uppercase tracking-wider text-blue-200 hover:text-white transition-colors cursor-pointer"
+          className="group flex items-center gap-2 text-xs uppercase tracking-wider text-slate-400 hover:text-cyan-400 font-semibold transition-colors cursor-pointer"
           aria-label="Back to home"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
@@ -25,37 +29,54 @@ export const AuthSplitLayout: React.FC<AuthSplitLayoutProps> = ({
         </button>
       </header>
 
+      {/* Lamp Animated Heading */}
+      <motion.h1
+        initial={{ opacity: 0.5, y: 100 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{
+          delay: 0.3,
+          duration: 0.8,
+          ease: "easeInOut",
+        }}
+        className="mt-4 mb-8 bg-gradient-to-br from-slate-200 to-slate-500 py-4 bg-clip-text text-center text-4xl font-medium tracking-tight text-transparent md:text-7xl"
+      >
+        {title || (
+          <>
+            Build lamps <br /> the right way
+          </>
+        )}
+      </motion.h1>
+
       {/* Centered Minimal Authentication Card */}
-      <main className="w-full max-w-md my-auto flex justify-center">
+      <main className="w-full max-w-md flex justify-center">
         {children}
       </main>
 
       {/* Minimal Footer */}
-      <footer className="w-full max-w-md mt-6 sm:mt-8 pt-4 text-center text-xs text-gray-500 flex justify-center items-center gap-4 border-t border-white/5">
+      <footer className="w-full max-w-md mt-8 pt-4 text-center text-xs text-slate-500 flex justify-center items-center gap-4 border-t border-slate-800/80">
         <a
           href="/terms"
           onClick={(e) => {
             e.preventDefault();
             onNavigate("/terms");
           }}
-          className="hover:text-primary transition-colors cursor-pointer"
+          className="hover:text-cyan-400 transition-colors cursor-pointer font-medium"
         >
           Terms &amp; Conditions
         </a>
-        <span className="text-white/20">•</span>
+        <span className="text-slate-700">•</span>
         <a
           href="/privacy-policy"
           onClick={(e) => {
             e.preventDefault();
             onNavigate("/privacy-policy");
           }}
-          className="hover:text-primary transition-colors cursor-pointer"
+          className="hover:text-cyan-400 transition-colors cursor-pointer font-medium"
         >
           Privacy Policy
         </a>
       </footer>
-
-    </div>
+    </LampContainer>
   );
 };
 

@@ -1,10 +1,15 @@
+import { CategoryDetailPage } from "./components/categories/CategoryDetailPage";
+import { CATEGORIES_DATA } from "./components/categories/categoryData";
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Mail, CheckCircle } from "lucide-react";
-import { WordsPullUp } from "./components/WordsPullUp";
-import { AboutSection } from "./components/AboutSection";
-import { FeaturesSection } from "./components/FeaturesSection";
-import { LegalSection } from "./components/LegalSection";
+import { FintechNavbar } from "./components/fintech/FintechNavbar";
+import { FintechHero } from "./components/fintech/FintechHero";
+import { EditorialStepsSection } from "./components/fintech/EditorialStepsSection";
+import { FintechComparisonSection } from "./components/fintech/FintechComparisonSection";
+import { FintechExploreGrid } from "./components/fintech/FintechExploreGrid";
+import { FintechTimelineJourney } from "./components/fintech/FintechTimelineJourney";
+import { FintechFAQSection } from "./components/fintech/FintechFAQSection";
+import { FintechFinalCTA } from "./components/fintech/FintechFinalCTA";
+import { FintechFooter } from "./components/fintech/FintechFooter";
 import { HowItWorksNavbar } from "./components/how-it-works/HowItWorksNavbar";
 import { VerifyMatchPage } from "./components/how-it-works/VerifyMatchPage";
 import { ClaimPreparationPage } from "./components/how-it-works/ClaimPreparationPage";
@@ -30,6 +35,7 @@ import { NotificationProvider, useNotifications } from "./components/notificatio
 import { DynamicIslandNotification } from "./components/notifications/DynamicIslandNotification";
 import { NotificationCenter } from "./components/notifications/NotificationCenter";
 import { EnergyDashboardPage } from "./components/energy/EnergyDashboardPage";
+import { SmoothScroll, smoothScrollTo } from "./components/motion/SmoothScroll";
 
 const VALID_PATHS = [
   "/how-it-works/verify-match",
@@ -50,6 +56,16 @@ const VALID_PATHS = [
   "/reset-password",
   "/terms",
   "/privacy-policy",
+  "/bank-account-search",
+  "/what-we-find/bank-accounts",
+  "/what-we-find/life-insurance",
+  "/what-we-find/credit-cards-debts",
+  "/what-we-find/retirement-accounts",
+  "/what-we-find/investment-accounts",
+  "/what-we-find/real-estate",
+  "/what-we-find/unclaimed-property",
+  "/what-we-find/vehicles",
+  "/what-we-find/business-ownership",
   "/dashboard",
   "/settings",
   "/assets/discover",
@@ -74,7 +90,7 @@ function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
     if (typeof window !== "undefined") {
       const p = window.location.pathname.replace(/\/$/, "");
-      if (VALID_PATHS.includes(p)) {
+      if (VALID_PATHS.includes(p) || p.startsWith("/what-we-find/")) {
         return p === "/how-it-works" ? "/how-it-works/verify-match" : p;
       }
       if (p !== "" && p !== "/") {
@@ -178,25 +194,18 @@ function App() {
     }
   };
 
-  const [contactName, setContactName] = useState("");
-  const [contactEmail, setContactEmail] = useState("");
-  const [contactMessage, setContactMessage] = useState("");
-  const [contactSubmitted, setContactSubmitted] = useState(false);
-  const [submittedName, setSubmittedName] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
   // Sync with browser Back and Forward history navigation
   useEffect(() => {
     const handlePopState = () => {
       const p = window.location.pathname.replace(/\/$/, "");
-      if (VALID_PATHS.includes(p)) {
+      if (VALID_PATHS.includes(p) || p.startsWith("/what-we-find/")) {
         setCurrentPath(p === "/how-it-works" ? "/how-it-works/verify-match" : p);
       } else {
         setCurrentPath("/");
       }
       // Re-verify session on navigation
       fetchCurrentUser();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      smoothScrollTo(0, { immediate: true });
     };
 
     window.addEventListener("popstate", handlePopState);
@@ -208,7 +217,7 @@ function App() {
     if (normalized === "" || normalized === "/") {
       window.history.pushState({}, "", "/");
       setCurrentPath("/");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      smoothScrollTo(0, { immediate: true });
       setTimeout(() => {
         const el = document.getElementById("features");
         if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -216,213 +225,20 @@ function App() {
     } else {
       window.history.pushState({}, "", normalized);
       setCurrentPath(normalized);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      smoothScrollTo(0, { immediate: true });
     }
-  };
-
-  const handleContactSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!contactName || !contactEmail || !contactMessage) return;
-
-    setIsSubmitting(true);
-
-    try {
-      await fetch("/api/contact/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: contactName,
-          email: contactEmail,
-          message: contactMessage,
-        }),
-      });
-    } catch (err) {
-      console.log("Backend submit attempt:", err);
-    }
-
-    const subject = encodeURIComponent(`WealthPass Search Inquiry from ${contactName}`);
-    const body = encodeURIComponent(
-      `Name: ${contactName}\nEmail: ${contactEmail}\n\nSearch Inquiry / Message:\n${contactMessage}`
-    );
-    const mailtoUrl = `mailto:wealthpass.official@gmail.com?subject=${subject}&body=${body}`;
-
-    window.location.href = mailtoUrl;
-
-    setSubmittedName(contactName);
-    setContactSubmitted(true);
-    setIsSubmitting(false);
-    setContactName("");
-    setContactEmail("");
-    setContactMessage("");
-  };
-
-  const navItems = [
-    { name: "Security Process", href: "#about" },
-    { name: "Legal Mandate", href: "#legal" },
-    { name: "Green AI Energy", href: "/energy" },
-    { name: "Inquiries", href: "#inquiries" },
-  ];
-
-  const customEase = [0.16, 1, 0.3, 1] as any;
-
-  const fadeUpVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: (delay: number) => ({
-      y: 0,
-      opacity: 1,
-      transition: {
-        ease: customEase,
-        duration: 1,
-        delay,
-      },
-    }),
   };
 
   // Reusable footer shared between homepage and How-It-Works views
   const renderFooter = () => (
-    <footer id="inquiries" className="relative pt-24 pb-16 px-6 sm:px-8 border-t border-white/10 bg-[#083B8A]">
-      <div className="w-full max-w-7xl mx-auto z-10 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
-          {/* Left Info Column */}
-          <div className="flex flex-col justify-between">
-            <div>
-              <span className="text-primary text-[10px] sm:text-xs uppercase tracking-[0.2em] mb-4 block font-medium">
-                Connect
-              </span>
-              <h3 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white mb-6 leading-none">
-                Let's secure your family's inheritance.
-              </h3>
-              <p className="text-[#EAF2FF] text-sm sm:text-base leading-relaxed max-w-md mb-8">
-                Have a claim, a question, or need assistance recovering family wealth? Reach out to our advisors directly. We are here to bring closure to your search.
-              </p>
-            </div>
-
-            {/* Contact details */}
-            <div className="flex flex-col gap-4 mt-8">
-              <a
-                href="mailto:wealthpass.official@gmail.com"
-                className="flex items-center gap-3 text-white hover:text-primary transition-colors text-sm sm:text-base"
-              >
-                <Mail className="w-5 h-5 text-primary" />
-                <span>wealthpass.official@gmail.com</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Contact Form Column */}
-          <div className="bg-[#0646AD] p-8 md:p-12 rounded-[2rem] border border-white/10 shadow-2xl">
-            {contactSubmitted ? (
-              <div className="flex flex-col items-center justify-center py-8 text-center gap-4">
-                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-2">
-                  <CheckCircle className="w-8 h-8" />
-                </div>
-                <h4 className="text-2xl font-medium text-white">Inquiry Sent!</h4>
-                <p className="text-[#EAF2FF] text-sm max-w-sm leading-relaxed">
-                  Thank you, <span className="text-white font-medium">{submittedName}</span>! Your inquiry has been submitted and your email client has opened to send to <span className="text-primary font-medium">wealthpass.official@gmail.com</span>. We will get back to you within 24 hours.
-                </p>
-                <button
-                  onClick={() => setContactSubmitted(false)}
-                  className="mt-4 px-6 py-2.5 rounded-full border border-white/10 text-xs uppercase tracking-widest text-[#EAF2FF] hover:text-white hover:border-white/30 transition-all cursor-pointer"
-                >
-                  Send Another Message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleContactSubmit} className="flex flex-col gap-6">
-                <div>
-                  <label className="text-xs uppercase tracking-widest text-[#EAF2FF] block mb-2 font-medium">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={contactName}
-                    onChange={(e) => setContactName(e.target.value)}
-                    placeholder="Enter your name"
-                    className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-blue-200/60 focus:outline-none focus:border-white/40 text-sm transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs uppercase tracking-widest text-[#EAF2FF] block mb-2 font-medium">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={contactEmail}
-                    onChange={(e) => setContactEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-blue-200/60 focus:outline-none focus:border-white/40 text-sm transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs uppercase tracking-widest text-[#EAF2FF] block mb-2 font-medium">
-                    Message
-                  </label>
-                  <textarea
-                    rows={4}
-                    required
-                    value={contactMessage}
-                    onChange={(e) => setContactMessage(e.target.value)}
-                    placeholder="How can we help? Tell us what you are looking for..."
-                    className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-blue-200/60 focus:outline-none focus:border-white/40 text-sm transition-colors resize-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full group flex items-center justify-between p-1.5 pl-6 pr-1.5 rounded-full bg-primary text-[#102A56] font-medium transition-all duration-300 text-sm sm:text-base hover:bg-white disabled:opacity-50 cursor-pointer"
-                >
-                  <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
-                  <div className="bg-[#083B8A] rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
-                  </div>
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-
-        <div className="border-t border-white/10 mt-16 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-blue-200/70">
-          <p>© {new Date().getFullYear()} WealthPass Technologies Pvt. Ltd. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <a
-              href="/terms"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavigate("/terms");
-              }}
-              className="text-blue-200/70 hover:text-white transition-colors cursor-pointer"
-            >
-              Terms &amp; Conditions
-            </a>
-            <span className="text-white/20">•</span>
-            <a
-              href="/privacy-policy"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavigate("/privacy-policy");
-              }}
-              className="text-blue-200/70 hover:text-white transition-colors cursor-pointer"
-            >
-              Privacy Policy
-            </a>
-            <span className="text-white/20">•</span>
-            <span className="text-primary/90">RBI Aligned</span>
-            <span className="text-primary/90">IRDAI Compliant</span>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <FintechFooter onNavigate={handleNavigate} />
   );
 
   const renderScreen = () => {
     // ROUTE 1: CARD 01 - VERIFY & MATCH
     if (currentPath === "/how-it-works/verify-match") {
     return (
-      <div className="bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56] min-h-screen">
+      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
         <HowItWorksNavbar currentPath={currentPath} onNavigate={handleNavigate} />
         <main>
           <VerifyMatchPage onNavigate={handleNavigate} />
@@ -435,7 +251,7 @@ function App() {
   // ROUTE 2: CARD 02 - CLAIM PREPARATION
   if (currentPath === "/how-it-works/claim-preparation") {
     return (
-      <div className="bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56] min-h-screen">
+      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
         <HowItWorksNavbar currentPath={currentPath} onNavigate={handleNavigate} />
         <main>
           <ClaimPreparationPage onNavigate={handleNavigate} />
@@ -448,7 +264,7 @@ function App() {
   // ROUTE 3: CARD 03 - INSTANT LIQUIDITY
   if (currentPath === "/how-it-works/instant-liquidity") {
     return (
-      <div className="bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56] min-h-screen">
+      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
         <HowItWorksNavbar currentPath={currentPath} onNavigate={handleNavigate} />
         <main>
           <InstantLiquidityPage onNavigate={handleNavigate} />
@@ -461,7 +277,7 @@ function App() {
   // ROUTE 4: PRIVACY-PRESERVING IDENTITY VERIFICATION (/verify)
   if (currentPath === "/verify") {
     return (
-      <div className="bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56] min-h-screen">
+      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
         <VerifyPage
           onVerificationComplete={(res) => {
             setVerificationResult(res);
@@ -477,7 +293,7 @@ function App() {
   // ROUTE 5: CLAIMANT RELATIONSHIP & EVIDENCE (/relationship)
   if (currentPath === "/relationship") {
     return (
-      <div className="bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56] min-h-screen">
+      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
         <RelationshipVerification
           verificationResult={verificationResult}
           onProceedToDiscovery={(relData) => {
@@ -494,7 +310,7 @@ function App() {
   // ROUTE 6: SOURCE TRANSPARENCY REGISTRY (/sources)
   if (currentPath === "/sources") {
     return (
-      <div className="bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56] min-h-screen">
+      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
         <SourcesPage
           onNavigateHome={() => handleNavigate("/")}
           onNavigateVerify={() => handleNavigate("/verify")}
@@ -507,7 +323,7 @@ function App() {
   // ROUTE: GREEN AI DOCUMENT INTELLIGENCE & ENERGY TELEMETRY (/energy)
   if (currentPath === "/energy" || currentPath === "/document-intelligence") {
     return (
-      <div className="bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56] min-h-screen">
+      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
         <EnergyDashboardPage onNavigateHome={() => handleNavigate("/")} />
         {renderFooter()}
       </div>
@@ -517,7 +333,7 @@ function App() {
   // ROUTE 7: CLAIM PREPARATION DOSSIER (/claim, /discover-assets)
   if (currentPath === "/claim" || currentPath === "/discover-assets") {
     return (
-      <div className="bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56] min-h-screen">
+      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
         <ClaimPreparationView
           selectedAsset={selectedAsset}
           verificationResult={verificationResult}
@@ -570,6 +386,40 @@ function App() {
   // ROUTE: PRIVACY POLICY (/privacy-policy)
   if (currentPath === "/privacy-policy") {
     return <PrivacyPolicyPage onNavigate={handleNavigate} />;
+  }
+
+  // ROUTE: BANK ACCOUNT SEARCH (INDIA) (/bank-account-search)
+  if (currentPath === "/bank-account-search") {
+    return (
+      <div className="bg-[#FAF7F2] text-[#24211D] min-h-screen font-sans selection:bg-[#E4DDD2] selection:text-[#24211D]">
+        <FintechNavbar
+          currentPath={currentPath}
+          onNavigate={handleNavigate}
+          currentUser={currentUser}
+        />
+        <main>
+          <FintechFAQSection />
+          <FintechFinalCTA onNavigate={handleNavigate} />
+        </main>
+        <FintechFooter onNavigate={handleNavigate} />
+      </div>
+    );
+  }
+
+    // ROUTE: WHAT WE FIND - DEDICATED CATEGORY PAGES (/what-we-find/:slug)
+  if (currentPath.startsWith("/what-we-find/")) {
+    const slug = currentPath.replace("/what-we-find/", "").replace(/\/$/, "");
+    const categoryInfo = CATEGORIES_DATA[slug];
+    if (categoryInfo) {
+      return (
+        <CategoryDetailPage
+          category={categoryInfo}
+          onNavigate={handleNavigate}
+          currentUser={currentUser}
+        />
+      );
+    }
+    return <NotFoundPage onNavigate={handleNavigate} />;
   }
 
   // ROUTE: AUTHENTICATED DASHBOARD & SETTINGS (/dashboard, /settings)
@@ -646,133 +496,54 @@ function App() {
     return <NotFoundPage onNavigate={handleNavigate} />;
   }
 
-  // DEFAULT ROUTE: HOMEPAGE (Preserved exactly as existing)
+  // DEFAULT ROUTE: HOMEPAGE (Premium Emotional Editorial Fintech Experience)
   return (
-    <div className="bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56] min-h-screen">
-      {/* SECTION 1: HERO */}
-      <section className="h-screen w-full p-4 md:p-6 relative box-border overflow-hidden">
-        <div className="w-full h-full rounded-2xl md:rounded-[2rem] overflow-hidden relative border border-white/10">
-          {/* Background Video */}
-          <video
-            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover z-0"
-          />
+    <div className="bg-[#F5F0E8] text-[#24211D] min-h-screen font-sans selection:bg-[#E4DDD2] selection:text-[#24211D]">
+      {/* 1. Clean Understated Navbar */}
+      <FintechNavbar
+        currentPath={currentPath}
+        onNavigate={handleNavigate}
+        currentUser={currentUser}
+      />
 
-          {/* Noise Overlay */}
-          <div className="absolute inset-0 noise-overlay opacity-[0.7] mix-blend-overlay pointer-events-none z-10" />
+      <main>
+        {/* 2. Emotional Editorial Hero Section */}
+        <FintechHero
+          onNavigate={handleNavigate}
+        />
 
-          {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0755C9]/40 via-transparent to-[#0755C9]/85 z-10" />
+        {/* 2b. Minimal Feature Section: Every step, a little clearer */}
+        <EditorialStepsSection onNavigate={handleNavigate} />
 
-          {/* Navbar */}
-          <nav className="absolute top-0 left-1/2 -translate-x-1/2 z-30 w-auto">
-            <div className="bg-[#083B8A] rounded-b-2xl md:rounded-b-3xl px-5 py-2.5 md:px-8 md:py-3.5 flex items-center justify-center gap-4 sm:gap-6 md:gap-8 border-x border-b border-white/10 shadow-2xl">
-              {navItems.map((item, idx) => (
-                <a
-                  key={idx}
-                  href={item.href}
-                  className="text-[10px] sm:text-xs md:text-sm font-medium tracking-wider uppercase transition-colors duration-300 text-white/90 hover:text-white"
-                >
-                  {item.name}
-                </a>
-              ))}
-              <div className="h-4 w-[1px] bg-white/15 hidden sm:block" />
-              {currentUser ? (
-                <a
-                  href="/dashboard"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigate("/dashboard");
-                  }}
-                  className="text-[10px] sm:text-xs md:text-sm font-medium tracking-wider uppercase text-primary hover:text-white transition-colors"
-                >
-                  Dashboard
-                </a>
-              ) : (
-                <a
-                  href="/login"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigate("/login");
-                  }}
-                  className="text-[10px] sm:text-xs md:text-sm font-medium tracking-wider uppercase text-primary hover:text-white transition-colors"
-                >
-                  Sign In
-                </a>
-              )}
-            </div>
-          </nav>
+        {/* 2c. Premium Editorial Comparison: There's a clearer way */}
+        <FintechComparisonSection onNavigate={handleNavigate} />
 
-          {/* Hero Content (bottom-aligned) */}
-          <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 md:p-12 lg:p-16 z-20">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end w-full max-w-7xl mx-auto">
-              {/* Giant Heading */}
-              <div className="lg:col-span-8 flex flex-col justify-end overflow-visible select-none">
-                <WordsPullUp
-                  text="WealthPass"
-                  showAsterisk={true}
-                  className="text-[14vw] sm:text-[13vw] md:text-[11vw] lg:text-[9.5vw] xl:text-[9vw] 2xl:text-[8.5vw] font-medium leading-[0.85] tracking-[-0.07em] text-white justify-start"
-                />
-              </div>
+        {/* 2d. Asset Exploration Grid: What We Help You Explore */}
+        <FintechExploreGrid onNavigate={handleNavigate} />
 
-              {/* Description & CTA */}
-              <div className="lg:col-span-4 flex flex-col gap-5 sm:gap-6 items-start lg:pb-3">
-                <motion.p
-                  custom={0.5}
-                  variants={fadeUpVariants}
-                  initial="hidden"
-                  animate="visible"
-                  className="text-white text-xs sm:text-sm md:text-base leading-[1.4] tracking-wide max-w-sm drop-shadow-sm font-normal"
-                >
-                  <strong className="text-primary font-semibold">WealthPass</strong> is an RBI-grounded platform helping Indian families discover <strong className="text-white font-semibold">₹1 Lakh Crore</strong> in unclaimed assets, navigate statutory recovery, and obtain <strong className="text-white font-semibold">0% bridge advance</strong> liquidity.
-                </motion.p>
 
-                <motion.a
-                  custom={0.7}
-                  variants={fadeUpVariants}
-                  initial="hidden"
-                  animate="visible"
-                  href={currentUser ? "/dashboard" : "/register"}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigate(currentUser ? "/dashboard" : "/register");
-                  }}
-                  className="group flex items-center gap-2 hover:gap-3 p-1.5 pl-6 pr-1.5 rounded-full bg-primary text-[#102A56] font-semibold transition-all duration-300 text-sm sm:text-base hover:bg-white cursor-pointer shadow-lg shadow-black/20"
-                >
-                  <span>Get Started</span>
-                  <div className="bg-[#083B8A] rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
-                  </div>
-                </motion.a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        {/* 2e. 5-Step Timeline Journey: A Clearer Path Forward */}
+        <FintechTimelineJourney onNavigate={handleNavigate} />
 
-      {/* About Section */}
-      <AboutSection />
+        {/* 2f. Thoughtful Editorial FAQ Section (5 Main Questions) */}
+        <FintechFAQSection />
 
-      {/* Features Section (Interactive 4-Card Section) */}
-      <FeaturesSection onNavigate={handleNavigate} />
+        {/* 3. Editorial Pre-Footer Call to Action Card: Take care of what they left behind */}
+        <FintechFinalCTA onNavigate={handleNavigate} />
+      </main>
 
-      {/* Legal Section */}
-      <LegalSection />
-
-      {/* Footer / Contact Section */}
-      {renderFooter()}
+      {/* 10. Comprehensive Footer */}
+      <FintechFooter onNavigate={handleNavigate} />
     </div>
   );
   };
 
   return (
     <NotificationProvider user={currentUser}>
+      <SmoothScroll currentPath={currentPath}>
       <NotificationOverlay onNavigate={handleNavigate} />
       {renderScreen()}
+      </SmoothScroll>
     </NotificationProvider>
   );
 }

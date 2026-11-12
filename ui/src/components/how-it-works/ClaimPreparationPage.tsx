@@ -10,7 +10,7 @@ interface ClaimPreparationPageProps {
 
 export const ClaimPreparationPage: React.FC<ClaimPreparationPageProps> = ({ onNavigate }) => {
   return (
-    <div className="bg-[#0755C9] text-white min-h-screen">
+    <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
       {/* HERO */}
       <HowItWorksHero
         stepNumber="02"
@@ -30,23 +30,23 @@ export const ClaimPreparationPage: React.FC<ClaimPreparationPageProps> = ({ onNa
         disclaimer="This overview is provided for general informational purposes only and does not constitute formal legal advice. Legal requirements, succession protocols, and document thresholds depend on the relevant institution, asset class, and applicable Indian succession laws."
       >
         <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between border-b border-white/5 pb-2">
-            <span className="text-[10px] uppercase tracking-widest text-primary/70 font-semibold">
+          <div className="flex items-center justify-between border-b border-[#D9E2EC] pb-2">
+            <span className="text-[10px] uppercase tracking-widest text-[#0070E0] font-bold">
               Recovery Path Decision Tree
             </span>
-            <GitBranch className="w-4 h-4 text-primary" />
+            <GitBranch className="w-4 h-4 text-[#0070E0]" />
           </div>
 
           {/* Visual Decision Tree */}
           <div className="flex flex-col items-center gap-2 text-xs">
             {/* 1. ASSET IDENTIFIED */}
-            <div className="w-full max-w-xs bg-[#083B8A] p-2.5 rounded-xl border border-white/10 text-center font-medium text-white">
+            <div className="w-full max-w-xs bg-[#F5F7FA] p-2.5 rounded-xl border border-[#D9E2EC] text-center font-bold text-[#050505]">
               ASSET IDENTIFIED
             </div>
-            <ArrowDown className="w-3.5 h-3.5 text-primary/60" />
+            <ArrowDown className="w-3.5 h-3.5 text-[#404854]" />
 
             {/* 2. IS A NOMINEE REGISTERED? */}
-            <div className="w-full max-w-xs bg-[#0646AD] p-2.5 rounded-xl border border-white/20 text-center font-semibold text-white">
+            <div className="w-full max-w-xs bg-[#EAF5FF] p-2.5 rounded-xl border border-[#0070E0]/30 text-center font-bold text-[#003087]">
               IS A NOMINEE REGISTERED?
             </div>
 
@@ -54,13 +54,13 @@ export const ClaimPreparationPage: React.FC<ClaimPreparationPageProps> = ({ onNa
             <div className="w-full grid grid-cols-2 gap-3 mt-1">
               {/* Branch YES */}
               <div className="flex flex-col items-center gap-2">
-                <span className="text-[10px] uppercase font-bold text-emerald-300 bg-emerald-500/20 px-2.5 py-0.5 rounded-full border border-emerald-400/30">
+                <span className="text-[10px] uppercase font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                   YES
                 </span>
-                <ArrowDown className="w-3 h-3 text-emerald-300/60" />
-                <div className="w-full bg-[#083B8A] p-3 rounded-xl border border-emerald-400/30 text-center">
-                  <p className="font-semibold text-emerald-300 text-xs mb-1">NOMINEE PATH</p>
-                  <p className="text-[10px] text-blue-100 leading-tight">
+                <ArrowDown className="w-3 h-3 text-[#404854]" />
+                <div className="w-full bg-[#F5F7FA] p-3 rounded-xl border border-emerald-200 text-center">
+                  <p className="font-bold text-emerald-800 text-xs mb-1">NOMINEE PATH</p>
+                  <p className="text-[10px] text-[#404854] leading-tight">
                     Nominee claim form, death cert, KYC. Typically fast-track settlement.
                   </p>
                 </div>
@@ -68,13 +68,13 @@ export const ClaimPreparationPage: React.FC<ClaimPreparationPageProps> = ({ onNa
 
               {/* Branch NO */}
               <div className="flex flex-col items-center gap-2">
-                <span className="text-[10px] uppercase font-bold text-amber-300 bg-amber-500/20 px-2.5 py-0.5 rounded-full border border-amber-400/30">
+                <span className="text-[10px] uppercase font-bold text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
                   NO
                 </span>
-                <ArrowDown className="w-3 h-3 text-amber-300/60" />
-                <div className="w-full bg-[#083B8A] p-3 rounded-xl border border-amber-400/30 text-center">
-                  <p className="font-semibold text-amber-300 text-xs mb-1">LEGAL-HEIR / SUCCESSION</p>
-                  <p className="text-[10px] text-blue-100 leading-tight">
+                <ArrowDown className="w-3 h-3 text-[#404854]" />
+                <div className="w-full bg-[#F5F7FA] p-3 rounded-xl border border-amber-200 text-center">
+                  <p className="font-bold text-amber-900 text-xs mb-1">LEGAL-HEIR / SUCCESSION</p>
+                  <p className="text-[10px] text-[#404854] leading-tight">
                     Requires succession certificate, family tree NOC, or legal heir cert.
                   </p>
                 </div>
@@ -93,37 +93,37 @@ export const ClaimPreparationPage: React.FC<ClaimPreparationPageProps> = ({ onNa
         description="Where appropriate, WealthPass can reduce repetitive data entry by using already verified information to pre-fill relevant claim forms across insurance corporations, banks, and registries, leaving only signature authorizations to be finalized."
       >
         <div className="flex flex-col gap-3">
-          <span className="text-[10px] uppercase tracking-widest text-primary/70 font-semibold mb-2">
-            Pre-Fill & Submission Pipeline
+          <span className="text-[10px] uppercase tracking-widest text-[#0070E0] font-bold mb-2">
+            Pre-Fill &amp; Submission Pipeline
           </span>
 
           <div className="flex flex-col items-center gap-2 text-xs">
-            <div className="w-full max-w-sm bg-[#083B8A] px-4 py-2 rounded-xl border border-white/10 text-center text-white">
+            <div className="w-full max-w-sm bg-[#F5F7FA] px-4 py-2 rounded-xl border border-[#D9E2EC] text-center font-bold text-[#050505]">
               VERIFIED PROFILE
             </div>
-            <ArrowDown className="w-3 h-3 text-primary/60" />
+            <ArrowDown className="w-3 h-3 text-[#404854]" />
 
-            <div className="w-full max-w-sm bg-[#083B8A] px-4 py-2 rounded-xl border border-white/10 text-center text-white">
+            <div className="w-full max-w-sm bg-[#F5F7FA] px-4 py-2 rounded-xl border border-[#D9E2EC] text-center font-bold text-[#050505]">
               RELEVANT INFORMATION
             </div>
-            <ArrowDown className="w-3 h-3 text-primary/60" />
+            <ArrowDown className="w-3 h-3 text-[#404854]" />
 
-            <div className="w-full max-w-sm bg-[#0646AD] px-4 py-2 rounded-xl border border-white/20 text-center font-medium text-white">
+            <div className="w-full max-w-sm bg-[#EAF5FF] px-4 py-2 rounded-xl border border-[#0070E0]/30 text-center font-bold text-[#003087]">
               FORM PRE-FILL
             </div>
-            <ArrowDown className="w-3 h-3 text-primary/60" />
+            <ArrowDown className="w-3 h-3 text-[#404854]" />
 
-            <div className="w-full max-w-sm bg-[#083B8A] px-4 py-2 rounded-xl border border-white/10 text-center text-white">
+            <div className="w-full max-w-sm bg-[#F5F7FA] px-4 py-2 rounded-xl border border-[#D9E2EC] text-center font-bold text-[#050505]">
               USER REVIEW
             </div>
-            <ArrowDown className="w-3 h-3 text-primary/60" />
+            <ArrowDown className="w-3 h-3 text-[#404854]" />
 
-            <div className="w-full max-w-sm bg-primary text-[#102A56] px-4 py-2 rounded-xl text-center font-semibold">
+            <div className="w-full max-w-sm bg-[#0070E0] text-white px-4 py-2 rounded-xl text-center font-bold shadow-md">
               SUBMIT
             </div>
           </div>
 
-          <p className="text-[11px] text-[#EAF2FF]/80 text-center mt-2 italic">
+          <p className="text-[11px] text-[#404854] text-center mt-2 italic">
             * Eliminates multi-day paperwork overhead and reduces rejection risk from minor clerical errors.
           </p>
         </div>
@@ -144,29 +144,29 @@ export const ClaimPreparationPage: React.FC<ClaimPreparationPageProps> = ({ onNa
         ]}
       >
         <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between border-b border-white/5 pb-2">
-            <span className="text-[10px] uppercase tracking-widest text-primary/70 font-semibold">
+          <div className="flex items-center justify-between border-b border-[#D9E2EC] pb-2">
+            <span className="text-[10px] uppercase tracking-widest text-[#0070E0] font-bold">
               Document Kit Templates
             </span>
-            <FileText className="w-4 h-4 text-primary" />
+            <FileText className="w-4 h-4 text-[#0070E0]" />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div className="bg-[#083B8A] p-3 rounded-xl border border-white/10">
-              <span className="text-[10px] font-bold text-primary block mb-1">01. Checklist Kit</span>
-              <p className="text-[11px] text-[#EAF2FF]">Detailed requirements mapped to each financial institution.</p>
+            <div className="bg-[#F5F7FA] p-3 rounded-xl border border-[#D9E2EC]">
+              <span className="text-[10px] font-bold text-[#0070E0] block mb-1">01. Checklist Kit</span>
+              <p className="text-[11px] text-[#404854]">Detailed requirements mapped to each financial institution.</p>
             </div>
-            <div className="bg-[#083B8A] p-3 rounded-xl border border-white/10">
-              <span className="text-[10px] font-bold text-primary block mb-1">02. Family NOC</span>
-              <p className="text-[11px] text-[#EAF2FF]">Format for co-heir relinquishment or endorsement.</p>
+            <div className="bg-[#F5F7FA] p-3 rounded-xl border border-[#D9E2EC]">
+              <span className="text-[10px] font-bold text-[#0070E0] block mb-1">02. Family NOC</span>
+              <p className="text-[11px] text-[#404854]">Format for co-heir relinquishment or endorsement.</p>
             </div>
-            <div className="bg-[#083B8A] p-3 rounded-xl border border-white/10">
-              <span className="text-[10px] font-bold text-primary block mb-1">03. Indemnity Bond</span>
-              <p className="text-[11px] text-[#EAF2FF]">Standardized affidavit for non-nominated bank balances.</p>
+            <div className="bg-[#F5F7FA] p-3 rounded-xl border border-[#D9E2EC]">
+              <span className="text-[10px] font-bold text-[#0070E0] block mb-1">03. Indemnity Bond</span>
+              <p className="text-[11px] text-[#404854]">Standardized affidavit for non-nominated bank balances.</p>
             </div>
-            <div className="bg-[#083B8A] p-3 rounded-xl border border-white/10">
-              <span className="text-[10px] font-bold text-primary block mb-1">04. Submission Guide</span>
-              <p className="text-[11px] text-[#EAF2FF]">Branch & postal routing details for claim submissions.</p>
+            <div className="bg-[#F5F7FA] p-3 rounded-xl border border-[#D9E2EC]">
+              <span className="text-[10px] font-bold text-[#0070E0] block mb-1">04. Submission Guide</span>
+              <p className="text-[11px] text-[#404854]">Branch &amp; postal routing details for claim submissions.</p>
             </div>
           </div>
         </div>
@@ -181,11 +181,11 @@ export const ClaimPreparationPage: React.FC<ClaimPreparationPageProps> = ({ onNa
         description="A structured milestone UI ensures you know exactly when your case is prepared for institutional submission, preventing premature filings that could lead to delays."
       >
         <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between border-b border-white/5 pb-2">
-            <span className="text-[10px] uppercase tracking-widest text-primary/70 font-semibold">
+          <div className="flex items-center justify-between border-b border-[#D9E2EC] pb-2">
+            <span className="text-[10px] uppercase tracking-widest text-[#0070E0] font-bold">
               Readiness Status Scorecard
             </span>
-            <span className="text-[10px] text-[#EAF2FF]/70 uppercase tracking-wider">
+            <span className="text-[10px] text-[#404854] uppercase tracking-wider font-semibold">
               Live Evaluation
             </span>
           </div>
@@ -193,39 +193,39 @@ export const ClaimPreparationPage: React.FC<ClaimPreparationPageProps> = ({ onNa
           {/* Premium Checklist UI */}
           <div className="flex flex-col gap-2.5">
             {/* Item 1 */}
-            <div className="bg-[#083B8A] px-4 py-3 rounded-xl border border-emerald-400/30 flex items-center justify-between">
+            <div className="bg-emerald-50 px-4 py-3 rounded-xl border border-emerald-200 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="w-4 h-4 text-emerald-300" />
-                <span className="text-xs font-semibold text-white tracking-wider">IDENTITY</span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <span className="text-xs font-bold text-emerald-900 tracking-wider">IDENTITY</span>
               </div>
-              <span className="text-xs text-emerald-300 font-medium">✓ Verified</span>
+              <span className="text-xs text-emerald-700 font-bold">✓ Verified</span>
             </div>
 
             {/* Item 2 */}
-            <div className="bg-[#083B8A] px-4 py-3 rounded-xl border border-emerald-400/30 flex items-center justify-between">
+            <div className="bg-emerald-50 px-4 py-3 rounded-xl border border-emerald-200 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="w-4 h-4 text-emerald-300" />
-                <span className="text-xs font-semibold text-white tracking-wider">ASSET</span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <span className="text-xs font-bold text-emerald-900 tracking-wider">ASSET</span>
               </div>
-              <span className="text-xs text-emerald-300 font-medium">✓ Matched</span>
+              <span className="text-xs text-emerald-700 font-bold">✓ Matched</span>
             </div>
 
             {/* Item 3 */}
-            <div className="bg-[#083B8A] px-4 py-3 rounded-xl border border-amber-400/30 flex items-center justify-between">
+            <div className="bg-amber-50 px-4 py-3 rounded-xl border border-amber-200 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <AlertCircle className="w-4 h-4 text-amber-300" />
-                <span className="text-xs font-semibold text-white tracking-wider">DOCUMENTS</span>
+                <AlertCircle className="w-4 h-4 text-amber-600" />
+                <span className="text-xs font-bold text-amber-900 tracking-wider">DOCUMENTS</span>
               </div>
-              <span className="text-xs text-amber-300 font-medium">● Review required</span>
+              <span className="text-xs text-amber-800 font-bold">● Review required</span>
             </div>
 
             {/* Item 4 */}
-            <div className="bg-[#083B8A] px-4 py-3 rounded-xl border border-white/10 flex items-center justify-between opacity-85">
+            <div className="bg-[#F5F7FA] px-4 py-3 rounded-xl border border-[#D9E2EC] flex items-center justify-between opacity-85">
               <div className="flex items-center gap-3">
-                <Clock className="w-4 h-4 text-blue-200" />
-                <span className="text-xs font-semibold text-blue-100 tracking-wider">CLAIM</span>
+                <Clock className="w-4 h-4 text-[#404854]" />
+                <span className="text-xs font-bold text-[#404854] tracking-wider">CLAIM</span>
               </div>
-              <span className="text-xs text-blue-200 font-medium">○ Ready after documentation</span>
+              <span className="text-xs text-[#404854] font-medium">○ Ready after documentation</span>
             </div>
           </div>
         </div>

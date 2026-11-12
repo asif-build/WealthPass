@@ -1,3 +1,5 @@
+import os
+import secrets
 import json
 import re
 from datetime import timedelta
@@ -775,11 +777,20 @@ def api_me(request):
     except Exception:
         pass
 
+    avatar_url = profile.avatar.url if (profile and profile.avatar) else None
+    completion = profile.get_profile_completion() if profile else {'percentage': 0, 'steps': [], 'missing': []}
+
     return JsonResponse({
         'isAuthenticated': True,
         'user': {
             'id': user.id,
+            'username': user.username,
             'full_name': user.get_full_name() or user.username,
+            'preferred_name': profile.preferred_name if profile else '',
+            'bio': profile.bio if profile else '',
+            'preferred_language': profile.preferred_language if profile else 'English',
+            'avatar_url': avatar_url,
+            'profile_completion': completion,
             'email': user.email,
             'phone': profile.phone_e164 if profile else '',
             'is_email_verified': profile.is_email_verified if profile else False,
@@ -985,3 +996,195 @@ def api_user_activity(request):
     return JsonResponse({'success': True, 'activity': activity[:50]})
 
 
+
+
+
+def api_update_profile(request):
+    """
+    POST /api/profile/update/
+    Updates editable profile fields: full_name, preferred_name, bio, preferred_language, and phone.
+    Enforces server-side validation, anti-tampering, and records an audit log.
+    """
+    if not request.user.is_authenticated:
+        return JsonResponse({'success': False, 'error': 'Authentication required. Please sign in.'}, status=401)
+
+    if request.method != 'POST':
+        return JsonResponse({'success': False, 'error': 'Method not allowed'}, status=405)
+
+    data = parse_json_body(request)
+    user = request.user
+    profile, _ = UserProfile.objects.get_or_create(user=user)
+
+    full_name = data.get('full_name', '').strip()
+    preferred_name = data.get('preferred_name', '').strip()
+    bio = data.get('bio', '').strip()
+    preferred_language = data.get('preferred_language', '').strip()
+    phone = data.get('phone', '').strip()
+
+    # Name validation
+    if full_name:
+        if len(full_name) > 150:
+            return JsonResponse({'success': False, 'error': 'Full name cannot exceed 150 characters.'}, status=400)
+        parts = full_name.split(' ', 1)
+        user.first_name = parts[0]
+        user.last_name = parts[1] if len(parts) > 1 else ''
+        user.save(update_fields=['first_name', 'last_name'])
+
+    if preferred_name is not None:
+        if len(preferred_name) > 150:
+            return JsonResponse({'success': False, 'error': 'Preferred name cannot exceed 150 characters.'}, status=400)
+        profile.preferred_name = preferred_name
+
+    if bio is not None:
+        if len(bio) > 500:
+            return JsonResponse({'success': False, 'error': 'Bio cannot exceed 500 characters.'}, status=400)
+        profile.bio = bio
+
+    if preferred_language:
+        if len(preferred_language) > 50:
+            return JsonResponse({'success': False, 'error': 'Preferred language cannot exceed 50 characters.'}, status=400)
+        profile.preferred_language = preferred_language
+
+    # Phone number change validation
+    phone_changed = False
+    if phone:
+        is_phone_valid, phone_e164, phone_err = validate_and_normalize_indian_phone(phone)
+        if not is_phone_valid:
+            return JsonResponse({'success': False, 'error': phone_err}, status=400)
+
+        if profile.phone_e164 != phone_e164:
+            # Check uniqueness against other accounts
+            if UserProfile.objects.filter(phone_e164=phone_e164).exclude(user=user).exists():
+                return JsonResponse({'success': False, 'error': 'This mobile number is already registered to another account.'}, status=400)
+
+            profile.phone_e164 = phone_e164
+            # Require re-verification if phone changed
+            profile.is_phone_verified = False
+            profile.phone_verified_at = None
+            phone_changed = True
+
+    profile.save()
+
+    ip_address = get_client_ip(request)
+    AuthAuditLog.objects.create(
+        user=user,
+        event_type='PROFILE_UPDATED',
+        ip_address=ip_address,
+        details={
+            'full_name': user.get_full_name(),
+            'preferred_name': profile.preferred_name,
+            'phone_changed': phone_changed,
+        }
+    )
+
+    avatar_url = profile.avatar.url if profile.avatar else None
+
+    return JsonResponse({
+        'success': True,
+        'message': 'Profile updated successfully.',
+        'user': {
+            'id': user.id,
+            'username': user.username,
+            'full_name': user.get_full_name() or user.username,
+            'preferred_name': profile.preferred_name,
+            'email': user.email,
+            'phone': profile.phone_e164 or '',
+            'bio': profile.bio,
+            'preferred_language': profile.preferred_language,
+            'avatar_url': avatar_url,
+            'is_phone_verified': profile.is_phone_verified,
+            'profile_completion': profile.get_profile_completion(),
+        }
+    })
+
+
+def api_upload_avatar(request):
+    """
+    POST/DELETE /api/profile/avatar/
+    Uploads or removes user's profile avatar.
+    Strictly validates MIME type, magic bytes via Pillow, file size (<= 5MB),
+    and prevents directory traversal or executable injection.
+    """
+    import os
+    if not request.user.is_authenticated:
+        return JsonResponse({'success': False, 'error': 'Authentication required.'}, status=401)
+
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+
+    if request.method == 'DELETE':
+        if profile.avatar:
+            try:
+                profile.avatar.delete(save=False)
+            except Exception:
+                pass
+            profile.avatar = None
+            profile.save(update_fields=['avatar'])
+
+        AuthAuditLog.objects.create(
+            user=request.user,
+            event_type='AVATAR_REMOVED',
+            ip_address=get_client_ip(request)
+        )
+        return JsonResponse({
+            'success': True,
+            'message': 'Profile photo removed successfully.',
+            'avatar_url': None,
+            'profile_completion': profile.get_profile_completion(),
+        })
+
+    if request.method != 'POST':
+        return JsonResponse({'success': False, 'error': 'Method not allowed'}, status=405)
+
+    uploaded_file = request.FILES.get('avatar')
+    if not uploaded_file:
+        return JsonResponse({'success': False, 'error': 'Please select an image file to upload.'}, status=400)
+
+    # 5 MB max limit
+    MAX_SIZE = 5 * 1024 * 1024
+    if uploaded_file.size > MAX_SIZE:
+        return JsonResponse({'success': False, 'error': 'Image file size must not exceed 5 MB.'}, status=400)
+
+    # Validate file extension
+    ext = os.path.splitext(uploaded_file.name)[1].lower()
+    if ext not in ['.jpg', '.jpeg', '.png', '.webp']:
+        return JsonResponse({
+            'success': False,
+            'error': 'Unsupported file format. Please upload a JPEG, PNG, or WebP image.'
+        }, status=400)
+
+    # Validate image data integrity using PIL
+    try:
+        from PIL import Image
+        img = Image.open(uploaded_file)
+        img.verify()
+        if img.format.lower() not in ['jpeg', 'png', 'webp']:
+            return JsonResponse({'success': False, 'error': 'Corrupt or unsupported image content.'}, status=400)
+    except Exception:
+        return JsonResponse({'success': False, 'error': 'Uploaded file is not a valid image.'}, status=400)
+
+    uploaded_file.seek(0)
+
+    # Delete previous avatar file if exists
+    if profile.avatar:
+        try:
+            profile.avatar.delete(save=False)
+        except Exception:
+            pass
+
+    # Generate secure random filename
+    safe_filename = f"avatar_u{request.user.id}_{secrets.token_hex(8)}{ext}"
+    profile.avatar.save(safe_filename, uploaded_file, save=True)
+
+    AuthAuditLog.objects.create(
+        user=request.user,
+        event_type='AVATAR_UPLOADED',
+        ip_address=get_client_ip(request),
+        details={'filename': safe_filename, 'size': uploaded_file.size}
+    )
+
+    return JsonResponse({
+        'success': True,
+        'message': 'Profile photo updated successfully.',
+        'avatar_url': profile.avatar.url,
+        'profile_completion': profile.get_profile_completion(),
+    })

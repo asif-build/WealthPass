@@ -39,9 +39,59 @@ class UserProfile(models.Model):
     )
     failed_login_attempts = models.IntegerField(default=0)
     locked_until = models.DateTimeField(null=True, blank=True)
+
+    avatar = models.ImageField(upload_to='avatars/', null=True, blank=True)
+    preferred_name = models.CharField(max_length=150, blank=True, default='')
+    bio = models.TextField(blank=True, default='')
+    preferred_language = models.CharField(max_length=50, blank=True, default='English')
     
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    def get_profile_completion(self) -> dict:
+        """
+        Calculates genuine completion percentage based on actual user profile data.
+        """
+        steps = [
+            {
+                'key': 'name',
+                'label': 'Full Name',
+                'completed': bool(self.user.get_full_name() or self.user.first_name),
+                'weight': 20,
+            },
+            {
+                'key': 'email',
+                'label': 'Email Verification',
+                'completed': bool(self.is_email_verified),
+                'weight': 20,
+            },
+            {
+                'key': 'phone',
+                'label': 'Mobile Number',
+                'completed': bool(self.phone_e164),
+                'weight': 20,
+            },
+            {
+                'key': 'details',
+                'label': 'Preferred Name or Bio',
+                'completed': bool(self.preferred_name or self.bio),
+                'weight': 20,
+            },
+            {
+                'key': 'avatar',
+                'label': 'Profile Photo',
+                'completed': bool(self.avatar),
+                'weight': 20,
+            },
+        ]
+        percentage = sum(s['weight'] for s in steps if s['completed'])
+        missing = [s['label'] for s in steps if not s['completed']]
+        return {
+            'percentage': percentage,
+            'steps': steps,
+            'missing': missing,
+            'is_complete': percentage == 100,
+        }
 
     def is_locked(self) -> bool:
         if self.locked_until and timezone.now() < self.locked_until:

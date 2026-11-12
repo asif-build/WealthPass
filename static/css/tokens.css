@@ -38,14 +38,34 @@
 }
 
 :root {
-  /* --- Brand Palette --- */
-  --wp-ink-navy: #0D1B3D;       /* Dominant text & deep surfaces */
-  --wp-trust-blue: #1B5FD1;     /* Primary interactive actions */
-  --wp-trust-blue-hover: #144BB0;
-  --wp-trust-blue-light: #EBF2FD;
-  --wp-mist: #F4F7FC;           /* Neutral section backgrounds */
+  /* --- PayPal-Inspired Design Tokens --- */
+  --wp-blue-primary: #0070E0;
+  --wp-blue-deep: #003087;
+  --wp-blue-secondary: #009CDE;
+  --wp-blue-soft: #EAF5FF;
+
+  --wp-white: #FFFFFF;
+  --wp-black: #050505;
+
+  --wp-text-on-blue: #FFFFFF;
+  --wp-text-on-light: #050505;
+  --wp-text-secondary-light: #404854;
+  --wp-text-secondary-dark: #E2EAF4;
+
+  --wp-surface-light: #FFFFFF;
+  --wp-surface-soft: #F5F7FA;
+
+  --wp-border-light: #D9E2EC;
+  --wp-focus-ring: #0070E0;
+
+  /* --- Backwards Compatibility Aliases --- */
+  --wp-ink-navy: #003087;       /* Deep surfaces & anchors */
+  --wp-trust-blue: #0070E0;     /* Primary interactive actions */
+  --wp-trust-blue-hover: #005BB5;
+  --wp-trust-blue-light: #EAF5FF;
+  --wp-mist: #F5F7FA;           /* Neutral section backgrounds */
   --wp-surface-white: #FFFFFF;  /* Card and dialog surfaces */
-  --wp-warm-accent: #F2B705;    /* Sparing highlights */
+  --wp-warm-accent: #009CDE;    /* Subtle highlight */
   
   /* --- Functional Status Colors --- */
   --wp-success: #138A5B;
@@ -56,11 +76,11 @@
   --wp-danger-light: #FDE8E8;
 
   /* --- Text & Border --- */
-  --wp-text-primary: #0D1B3D;
-  --wp-text-muted: #5B6B8A;
-  --wp-text-subtle: #8A99B5;
-  --wp-border: #DCE3F0;
-  --wp-border-subtle: #EDF2FA;
+  --wp-text-primary: #050505;
+  --wp-text-muted: #404854;
+  --wp-text-subtle: #6B7280;
+  --wp-border: #D9E2EC;
+  --wp-border-subtle: #E5EDF5;
 
   /* --- Typography Scale (Desktop) --- */
   --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

@@ -5,7 +5,6 @@ import {
   Upload, Trash2, RefreshCw, Landmark, Save, Check
 } from "lucide-react";
 import { apiFetch } from "../../services/apiClient";
-import BorderGlow from "../BorderGlow/BorderGlow";
 import { ClaimSuccessBadge } from "../claim/ClaimSuccessBadge";
 
 interface UserProfile {
@@ -411,103 +410,91 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
   // =========================================================================
   if (submittedCase) {
     return (
-      <div className="min-h-screen bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56] py-12 px-4 sm:px-6">
+      <div className="min-h-screen bg-[#F5F7FA] text-[#050505] selection:bg-[#0070E0] selection:text-white py-12 px-4 sm:px-6">
         <div className="max-w-3xl mx-auto">
-          <BorderGlow
-            edgeSensitivity={30}
-            glowColor="40 80 80"
-            backgroundColor="#0646AD"
-            borderRadius={28}
-            glowRadius={40}
-            glowIntensity={1.0}
-            coneSpread={25}
-            animated={false}
-            colors={["#c084fc", "#f472b6", "#38bdf8"]}
-          >
-            <div className="p-8 sm:p-12 text-center flex flex-col items-center">
-              {/* Glossy Blue Verification Badge with Raised White Checkmark */}
-              <div className="mb-6 flex items-center justify-center">
-                <div className="hidden sm:block">
-                  <ClaimSuccessBadge size={156} />
-                </div>
-                <div className="block sm:hidden">
-                  <ClaimSuccessBadge size={120} />
-                </div>
+          <div className="w-full bg-white border border-[#D9E2EC] rounded-3xl p-8 sm:p-12 shadow-sm text-center flex flex-col items-center">
+            {/* Glossy Blue Verification Badge with Raised White Checkmark */}
+            <div className="mb-6 flex items-center justify-center">
+              <div className="hidden sm:block">
+                <ClaimSuccessBadge size={156} />
               </div>
-
-              <span className="text-[11px] font-mono tracking-widest text-[#EAF2FF] uppercase block mb-1">
-                Official Case Intake Registered
-              </span>
-              <h1 className="text-2xl sm:text-3xl font-normal sm:font-medium text-white tracking-tight mb-3">
-                Claim Submitted
-              </h1>
-              <p className="text-[#EAF2FF] text-xs sm:text-sm max-w-lg mx-auto leading-relaxed mb-8">
-                Your asset discovery dossier for <strong className="text-white">{submittedCase.deceased_name}</strong> has been logged in our secure registry and queued for statutory checking across official regulatory repositories.
-              </p>
-
-              <div className="w-full bg-[#083B8A] border border-white/10 rounded-2xl p-6 text-left max-w-xl mx-auto mb-8 space-y-3 font-mono text-xs">
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span className="text-[#EAF2FF]">Case Reference:</span>
-                  <span className="text-white font-bold">WP-CASE-{submittedCase.id.slice(0, 8).toUpperCase()}</span>
-                </div>
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span className="text-[#EAF2FF]">Deceased Person:</span>
-                  <span className="text-white">{submittedCase.deceased_name}</span>
-                </div>
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span className="text-[#EAF2FF]">Claimant:</span>
-                  <span className="text-white">{submittedCase.claimant_name} ({submittedCase.relation})</span>
-                </div>
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span className="text-[#EAF2FF]">Verification State:</span>
-                  <span className="px-2 py-0.5 rounded text-[10px] bg-[#142132] text-[#8CB4E2] border border-[#223954]">
-                    UNDER_REVIEW
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-[#EAF2FF]">Statutory Registries:</span>
-                  <span className="text-white">RBI UDGAM, IRDAI, SEBI, IEPF</span>
-                </div>
-              </div>
-
-              <div className="w-full p-4 rounded-xl bg-[#083B8A]/80 border border-amber-400/30 text-left max-w-xl mx-auto mb-8 text-xs text-amber-200 leading-relaxed">
-                <strong className="block mb-1 text-amber-300 font-semibold">Separation of Verification &amp; Statutory Process</strong>
-                Creating a discovery case initiates official procedural guidance and checks. It does not automatically guarantee that assets exist, nor does it replace the statutory adjudication conducted by custodian banks and authorities.
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3 justify-center w-full">
-                <a
-                  href={`/print-forms/${submittedCase.id}/`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-6 py-2.5 rounded-full bg-[#E5E0C9] text-[#102A56] font-semibold text-xs sm:text-sm hover:bg-[#F1EEDC] transition-all cursor-pointer shadow-sm flex items-center justify-center gap-2"
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>View Claim Dossier</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("/dashboard")}
-                  className="px-6 py-2.5 rounded-full border border-white/20 bg-[#083B8A] hover:bg-[#0755C9] text-xs sm:text-sm text-white hover:text-white transition-colors cursor-pointer"
-                >
-                  Back to Dashboard
-                </button>
+              <div className="block sm:hidden">
+                <ClaimSuccessBadge size={120} />
               </div>
             </div>
-          </BorderGlow>
+
+            <span className="text-[11px] font-mono tracking-widest text-[#0070E0] font-bold uppercase block mb-1">
+              Official Case Intake Registered
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#050505] tracking-tight mb-3">
+              Claim Submitted
+            </h1>
+            <p className="text-[#404854] text-xs sm:text-sm max-w-lg mx-auto leading-relaxed mb-8">
+              Your asset discovery dossier for <strong className="text-[#050505]">{submittedCase.deceased_name}</strong> has been logged in our secure registry and queued for statutory checking across official regulatory repositories.
+            </p>
+
+            <div className="w-full bg-[#F5F7FA] border border-[#D9E2EC] rounded-2xl p-6 text-left max-w-xl mx-auto mb-8 space-y-3 font-mono text-xs">
+              <div className="flex justify-between items-center pb-2 border-b border-[#D9E2EC]">
+                <span className="text-[#404854]">Case Reference:</span>
+                <span className="text-[#0070E0] font-bold">WP-CASE-{submittedCase.id.slice(0, 8).toUpperCase()}</span>
+              </div>
+              <div className="flex justify-between items-center pb-2 border-b border-[#D9E2EC]">
+                <span className="text-[#404854]">Deceased Person:</span>
+                <span className="text-[#050505] font-semibold">{submittedCase.deceased_name}</span>
+              </div>
+              <div className="flex justify-between items-center pb-2 border-b border-[#D9E2EC]">
+                <span className="text-[#404854]">Claimant:</span>
+                <span className="text-[#050505] font-semibold">{submittedCase.claimant_name} ({submittedCase.relation})</span>
+              </div>
+              <div className="flex justify-between items-center pb-2 border-b border-[#D9E2EC]">
+                <span className="text-[#404854]">Verification State:</span>
+                <span className="px-2.5 py-0.5 rounded text-[10px] bg-[#EAF5FF] text-[#0070E0] border border-[#BCE0FD] font-semibold">
+                  UNDER_REVIEW
+                </span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-[#404854]">Statutory Registries:</span>
+                <span className="text-[#050505] font-medium">RBI UDGAM, IRDAI, SEBI, IEPF</span>
+              </div>
+            </div>
+
+            <div className="w-full p-4 rounded-xl bg-amber-50 border border-amber-200 text-left max-w-xl mx-auto mb-8 text-xs text-amber-900 leading-relaxed">
+              <strong className="block mb-1 text-amber-950 font-bold">Separation of Verification &amp; Statutory Process</strong>
+              Creating a discovery case initiates official procedural guidance and checks. It does not automatically guarantee that assets exist, nor does it replace the statutory adjudication conducted by custodian banks and authorities.
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 justify-center w-full">
+              <a
+                href={`/print-forms/${submittedCase.id}/`}
+                target="_blank"
+                rel="noreferrer"
+                className="px-6 py-2.5 rounded-full bg-[#0070E0] text-white font-semibold text-xs sm:text-sm hover:bg-[#005BB5] transition-all cursor-pointer shadow-sm flex items-center justify-center gap-2"
+              >
+                <FileText className="w-4 h-4" />
+                <span>View Claim Dossier</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => onNavigate("/dashboard")}
+                className="px-6 py-2.5 rounded-full border border-[#D9E2EC] bg-white hover:bg-[#F5F7FA] text-xs sm:text-sm font-semibold text-[#050505] transition-colors cursor-pointer shadow-sm"
+              >
+                Back to Dashboard
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0755C9] text-white selection:bg-primary selection:text-[#102A56] py-8 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#F5F7FA] text-[#050505] selection:bg-[#0070E0] selection:text-white py-8 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         {/* TOP BAR / NAVIGATION */}
-        <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+        <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-[#D9E2EC]">
           <button
             onClick={() => onNavigate("/dashboard")}
-            className="flex items-center gap-2 text-xs text-gray-400 hover:text-white transition-colors cursor-pointer"
+            className="flex items-center gap-2 text-xs font-semibold text-[#404854] hover:text-[#0070E0] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Dashboard</span>
@@ -515,7 +502,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
 
           <div className="flex items-center gap-3">
             {draftSaveStatus && (
-              <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
+              <span className="text-[11px] font-mono font-semibold text-emerald-700 flex items-center gap-1">
                 <Check className="w-3 h-3" />
                 {draftSaveStatus}
               </span>
@@ -523,10 +510,10 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
             <button
               onClick={() => handleSaveDraft()}
               disabled={isSavingDraft}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-xs text-gray-300 hover:text-white transition-all cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#D9E2EC] bg-white hover:bg-[#F5F7FA] text-xs font-semibold text-[#050505] transition-all cursor-pointer disabled:opacity-50 shadow-sm"
               title="Save progress and resume anytime"
             >
-              <Save className="w-3.5 h-3.5" />
+              <Save className="w-3.5 h-3.5 text-[#0070E0]" />
               <span>{isSavingDraft ? "Saving..." : "Save Draft"}</span>
             </button>
           </div>
@@ -534,13 +521,13 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
 
         {/* HEADER */}
         <div className="mb-8 text-left">
-          <span className="text-primary text-[10px] tracking-[0.25em] uppercase font-mono block mb-1">
+          <span className="text-[#0070E0] text-[10px] tracking-[0.25em] uppercase font-mono font-bold block mb-1">
             Dedicated Intake Engine
           </span>
-          <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#050505] tracking-tight">
             Asset Discovery &amp; Recovery Workflow
           </h1>
-          <p className="text-gray-400 text-xs sm:text-sm mt-1 leading-relaxed max-w-2xl">
+          <p className="text-[#404854] text-xs sm:text-sm mt-1 leading-relaxed max-w-2xl">
             Systematically scan statutory registries (RBI UDGAM, IRDAI Bima Bharosa, SEBI, and IEPF) with auditable evidence verification and zero fabricated balances.
           </p>
         </div>
@@ -560,34 +547,34 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                     disabled={!isPast && !isActive}
                     className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left transition-all ${
                       isActive
-                        ? "bg-primary/10 border border-primary/50 text-white shadow-sm"
+                        ? "bg-[#EAF5FF] border border-[#0070E0] text-[#0070E0] shadow-sm"
                         : isPast
-                        ? "bg-white/[0.04] border border-white/10 text-gray-300 hover:text-white cursor-pointer"
-                        : "opacity-40 border border-transparent text-gray-500 cursor-not-allowed"
+                        ? "bg-white border border-[#D9E2EC] text-[#050505] hover:bg-[#F5F7FA] cursor-pointer shadow-xs"
+                        : "opacity-40 border border-transparent text-[#888888] cursor-not-allowed"
                     }`}
                   >
                     <div
                       className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-semibold ${
                         isActive
-                          ? "bg-primary text-[#102A56]"
+                          ? "bg-[#0070E0] text-white"
                           : isPast
-                          ? "bg-emerald-950 text-emerald-400 border border-emerald-500/40"
-                          : "bg-white/10 text-gray-400"
+                          ? "bg-[#E8F8F0] text-[#1E7E34] border border-[#BDE8CA]"
+                          : "bg-gray-100 text-[#888888]"
                       }`}
                     >
                       {isPast ? <Check className="w-3.5 h-3.5" /> : s.num}
                     </div>
                     <div>
-                      <span className="text-[11px] font-semibold block leading-tight">
+                      <span className="text-[11px] font-bold block leading-tight">
                         {s.title}
                       </span>
-                      <span className="text-[9px] text-gray-400 block leading-tight">
+                      <span className="text-[9px] text-[#404854] block leading-tight">
                         {s.desc}
                       </span>
                     </div>
                   </button>
                   {idx < STEPS_LIST.length - 1 && (
-                    <div className="w-4 h-px bg-white/10 shrink-0" />
+                    <div className="w-4 h-px bg-[#D9E2EC] shrink-0" />
                   )}
                 </React.Fragment>
               );
@@ -597,25 +584,14 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
 
         {/* FORM ERROR BANNER */}
         {formError && (
-          <div className="mb-6 p-4 rounded-xl bg-red-950/50 border border-red-500/40 flex items-start gap-3 text-red-200 text-xs leading-relaxed">
-            <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+          <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 flex items-start gap-3 text-red-700 text-xs leading-relaxed font-medium">
+            <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
             <span>{formError}</span>
           </div>
         )}
 
         {/* MAIN MULTI-STEP CARD */}
-        <BorderGlow
-          edgeSensitivity={30}
-          glowColor="40 80 80"
-          backgroundColor="#0646AD"
-          borderRadius={24}
-          glowRadius={40}
-          glowIntensity={1.0}
-          coneSpread={25}
-          animated={false}
-          colors={["#c084fc", "#f472b6", "#38bdf8"]}
-          className="w-full"
-        >
+        <div className="w-full bg-white border border-[#D9E2EC] rounded-2xl sm:rounded-3xl shadow-sm">
           <div className="p-6 sm:p-10">
             {/* ============================================================= */}
             {/* STEP 1: DECEASED PERSON */}
@@ -627,11 +603,11 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                 transition={{ duration: 0.3 }}
                 className="space-y-6"
               >
-                <div className="border-b border-white/10 pb-4">
-                  <h2 className="text-lg font-medium text-white">
+                <div className="border-b border-[#D9E2EC] pb-4">
+                  <h2 className="text-lg font-bold text-[#050505]">
                     Step 1: Deceased Person Details
                   </h2>
-                  <p className="text-gray-400 text-xs mt-1">
+                  <p className="text-[#404854] text-xs mt-1">
                     Enter the legal identity information required to scan central statutory registries.
                   </p>
                 </div>
@@ -639,7 +615,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                 <div className="space-y-4">
                   {/* Full Legal Name */}
                   <div>
-                    <label className="text-xs text-gray-300 font-medium block mb-1.5">
+                    <label className="text-xs text-[#050505] font-semibold block mb-1.5">
                       Full Legal Name of Deceased Person *
                     </label>
                     <input
@@ -648,9 +624,9 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                       value={deceasedName}
                       onChange={(e) => setDeceasedName(e.target.value)}
                       placeholder="e.g. Late Ramesh Chandra Sharma"
-                      className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-blue-200/60 focus:outline-none focus:border-primary/60 transition-colors"
+                      className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm text-[#050505] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#0070E0] focus:border-[#0070E0] transition-colors"
                     />
-                    <span className="text-[11px] text-gray-500 mt-1 block">
+                    <span className="text-[11px] text-[#404854] mt-1 block">
                       Must match the name printed on death certificate or government records.
                     </span>
                   </div>
@@ -658,7 +634,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                   {/* Date of Death & Unknown toggle */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs text-gray-300 font-medium block mb-1.5">
+                      <label className="text-xs text-[#050505] font-semibold block mb-1.5">
                         Date of Death (if known)
                       </label>
                       <input
@@ -666,7 +642,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                         disabled={dateOfDeathUnknown}
                         value={dateOfDeath}
                         onChange={(e) => setDateOfDeath(e.target.value)}
-                        className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-blue-200/60 focus:outline-none focus:border-primary/60 transition-colors disabled:opacity-40"
+                        className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm text-[#050505] focus:outline-none focus:ring-2 focus:ring-[#0070E0] focus:border-[#0070E0] transition-colors disabled:opacity-40"
                       />
                       <label className="flex items-center gap-2 mt-2 cursor-pointer">
                         <input
@@ -676,9 +652,9 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                             setDateOfDeathUnknown(e.target.checked);
                             if (e.target.checked) setDateOfDeath("");
                           }}
-                          className="accent-primary rounded"
+                          className="accent-[#0070E0] rounded"
                         />
-                        <span className="text-[11px] text-gray-400">
+                        <span className="text-[11px] text-[#404854]">
                           Exact date of death is unconfirmed / unknown
                         </span>
                       </label>
@@ -686,33 +662,33 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
 
                     {/* Last known State */}
                     <div>
-                      <label className="text-xs text-gray-300 font-medium block mb-1.5">
+                      <label className="text-xs text-[#050505] font-semibold block mb-1.5">
                         Last Known State / Jurisdiction
                       </label>
                       <select
                         value={lastKnownState}
                         onChange={(e) => setLastKnownState(e.target.value)}
-                        className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-primary/60 transition-colors"
+                        className="w-full bg-white border border-[#D9E2EC] rounded-xl px-3 py-2.5 text-sm text-[#050505] focus:outline-none focus:ring-2 focus:ring-[#0070E0] focus:border-[#0070E0] transition-colors"
                       >
                         <option value="">Select State / UT (Optional)</option>
                         {INDIAN_STATES.map((s) => (
                           <option key={s} value={s}>{s}</option>
                         ))}
                       </select>
-                      <span className="text-[11px] text-gray-500 mt-1 block">
+                      <span className="text-[11px] text-[#404854] mt-1 block">
                         Used to narrow municipal registries and regional bank circles.
                       </span>
                     </div>
                   </div>
 
                   {/* PAN & Unknown toggle */}
-                  <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
+                  <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-3">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs text-gray-300 font-medium">
+                      <label className="text-xs text-[#050505] font-semibold">
                         Permanent Account Number (PAN) *
                       </label>
                       {deceasedPan && !panUnknown && (
-                        <span className="text-[11px] font-mono text-primary">
+                        <span className="text-[11px] font-mono font-bold text-[#0070E0]">
                           Masked: {getMaskedPan(deceasedPan.toUpperCase())}
                         </span>
                       )}
@@ -724,7 +700,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                       value={deceasedPan}
                       onChange={(e) => setDeceasedPan(e.target.value.toUpperCase())}
                       placeholder="e.g. ABCDE1234F"
-                      className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-2.5 text-sm font-mono text-white placeholder-blue-200/60 focus:outline-none focus:border-primary/60 uppercase disabled:opacity-40 transition-colors"
+                      className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm font-mono text-[#050505] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#0070E0] focus:border-[#0070E0] uppercase disabled:opacity-40 transition-colors"
                     />
                     <div className="flex items-center justify-between">
                       <label className="flex items-center gap-2 cursor-pointer">
@@ -735,25 +711,25 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                             setPanUnknown(e.target.checked);
                             if (e.target.checked) setDeceasedPan("");
                           }}
-                          className="accent-primary rounded"
+                          className="accent-[#0070E0] rounded"
                         />
-                        <span className="text-[11px] text-gray-400">
+                        <span className="text-[11px] text-[#404854]">
                           PAN is unavailable / unknown for deceased
                         </span>
                       </label>
-                      <span className="text-[10px] text-gray-500">
+                      <span className="text-[10px] text-[#404854]">
                         10 alphanumeric characters
                       </span>
                     </div>
                   </div>
 
                   {/* Death Certificate Upload Section */}
-                  <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
+                  <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-3">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs text-gray-300 font-medium">
+                      <label className="text-xs text-[#050505] font-semibold">
                         Death Certificate (Optional for initial discovery, required for claim)
                       </label>
-                      <span className="text-[10px] font-mono text-gray-500">PDF, PNG, JPG &le; 5MB</span>
+                      <span className="text-[10px] font-mono text-[#404854]">PDF, PNG, JPG &le; 5MB</span>
                     </div>
 
                     <div className="flex items-center gap-3">
@@ -762,7 +738,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                         value={deathCertNo}
                         onChange={(e) => setCaseCertNo(e.target.value)}
                         placeholder="Certificate / Registration Number (e.g. MCGM/2023/88912)"
-                        className="flex-1 bg-[#083B8A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-blue-200/60 focus:outline-none focus:border-primary/60 transition-colors"
+                        className="flex-1 bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm text-[#050505] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#0070E0] focus:border-[#0070E0] transition-colors"
                       />
                       <input
                         type="file"
@@ -778,9 +754,9 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                         type="button"
                         onClick={() => deathCertInputRef.current?.click()}
                         disabled={uploadingDocType === "DEATH_CERTIFICATE" && processingStatus === "working"}
-                        className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs text-gray-300 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+                        className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#D9E2EC] bg-white hover:bg-[#F5F7FA] text-xs font-semibold text-[#050505] transition-all cursor-pointer whitespace-nowrap shadow-sm"
                       >
-                        <Upload className="w-3.5 h-3.5" />
+                        <Upload className="w-3.5 h-3.5 text-[#0070E0]" />
                         <span>Upload File</span>
                       </button>
                     </div>
@@ -789,25 +765,25 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                     {uploadedDocuments.filter(d => d.document_type === "DEATH_CERTIFICATE").map((doc) => (
                       <div
                         key={doc.id}
-                        className="p-3.5 rounded-xl bg-[#083B8A] border border-white/10 flex items-center justify-between gap-3 text-xs"
+                        className="p-3.5 rounded-xl bg-white border border-[#D9E2EC] flex items-center justify-between gap-3 text-xs shadow-xs"
                       >
                         <div className="flex items-center gap-2.5 overflow-hidden">
-                          <FileText className="w-4 h-4 text-primary shrink-0" />
+                          <FileText className="w-4 h-4 text-[#0070E0] shrink-0" />
                           <div className="truncate">
-                            <span className="text-white font-medium block truncate">{doc.filename}</span>
-                            <span className="text-[10px] text-gray-400 block font-mono">
+                            <span className="text-[#050505] font-bold block truncate">{doc.filename}</span>
+                            <span className="text-[10px] text-[#404854] block font-mono">
                               {doc.issuing_authority || "Civil Authority"} &bull; {doc.document_reference_no || "Ref extracted"}
                             </span>
                           </div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#E8F8F0] text-[#1E7E34] border border-[#BDE8CA] font-semibold">
                             EXTRACTION_COMPLETED
                           </span>
                           <button
                             type="button"
                             onClick={() => handleDeleteDocument(doc.id)}
-                            className="p-1 rounded text-gray-400 hover:text-red-400 hover:bg-white/5 transition-colors cursor-pointer"
+                            className="p-1 rounded text-[#404854] hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                             title="Remove document"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -830,11 +806,11 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                 transition={{ duration: 0.3 }}
                 className="space-y-6"
               >
-                <div className="border-b border-white/10 pb-4">
-                  <h2 className="text-lg font-medium text-white">
+                <div className="border-b border-[#D9E2EC] pb-4">
+                  <h2 className="text-lg font-bold text-[#050505]">
                     Step 2: Claimant Details &amp; Relationship
                   </h2>
-                  <p className="text-gray-400 text-xs mt-1">
+                  <p className="text-[#404854] text-xs mt-1">
                     Confirm your information as the claimant seeking asset discovery and subsequent recovery.
                   </p>
                 </div>
@@ -842,7 +818,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                 <div className="space-y-4">
                   {/* Claimant Name */}
                   <div>
-                    <label className="text-xs text-gray-300 font-medium block mb-1.5">
+                    <label className="text-xs text-[#050505] font-semibold block mb-1.5">
                       Your Full Legal Name *
                     </label>
                     <input
@@ -851,9 +827,9 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                       value={claimantName}
                       onChange={(e) => setClaimantName(e.target.value)}
                       placeholder="e.g. Arun Mehta"
-                      className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-blue-200/60 focus:outline-none focus:border-primary/60 transition-colors"
+                      className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm text-[#050505] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#0070E0] focus:border-[#0070E0] transition-colors"
                     />
-                    <span className="text-[11px] text-gray-500 mt-1 block">
+                    <span className="text-[11px] text-[#404854] mt-1 block">
                       Pre-filled from your authenticated WealthPass profile. Confirm or correct for formal filings.
                     </span>
                   </div>
@@ -861,7 +837,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                   {/* Contact Details */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs text-gray-300 font-medium block mb-1.5">
+                      <label className="text-xs text-[#050505] font-semibold block mb-1.5">
                         Your Mobile Number *
                       </label>
                       <input
@@ -870,15 +846,15 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                         value={claimantPhone}
                         onChange={(e) => setClaimantPhone(e.target.value)}
                         placeholder="+91 98765 43210"
-                        className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-blue-200/60 focus:outline-none focus:border-primary/60 transition-colors"
+                        className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm text-[#050505] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#0070E0] focus:border-[#0070E0] transition-colors"
                       />
-                      <span className="text-[11px] text-gray-500 mt-1 block">
+                      <span className="text-[11px] text-[#404854] mt-1 block">
                         Used for secure OTP updates and bank liaison.
                       </span>
                     </div>
 
                     <div>
-                      <label className="text-xs text-gray-300 font-medium block mb-1.5">
+                      <label className="text-xs text-[#050505] font-semibold block mb-1.5">
                         Your Email Address
                       </label>
                       <input
@@ -886,9 +862,9 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                         value={claimantEmail}
                         onChange={(e) => setClaimantEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-blue-200/60 focus:outline-none focus:border-primary/60 transition-colors"
+                        className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm text-[#050505] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#0070E0] focus:border-[#0070E0] transition-colors"
                       />
-                      <span className="text-[11px] text-gray-500 mt-1 block">
+                      <span className="text-[11px] text-[#404854] mt-1 block">
                         Dossier packets and status reports will be dispatched here.
                       </span>
                     </div>
@@ -896,13 +872,13 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
 
                   {/* Relationship claimed */}
                   <div>
-                    <label className="text-xs text-gray-300 font-medium block mb-1.5">
+                    <label className="text-xs text-[#050505] font-semibold block mb-1.5">
                       Your Relationship with the Deceased *
                     </label>
                     <select
                       value={relation}
                       onChange={(e) => setRelation(e.target.value)}
-                      className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-primary/60 transition-colors"
+                      className="w-full bg-white border border-[#D9E2EC] rounded-xl px-3 py-2.5 text-sm text-[#050505] focus:outline-none focus:ring-2 focus:ring-[#0070E0] focus:border-[#0070E0] transition-colors"
                     >
                       <option value="Son">Son (Class 1 Legal Heir)</option>
                       <option value="Daughter">Daughter (Class 1 Legal Heir)</option>
@@ -918,9 +894,9 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                   </div>
 
                   {/* Statutory Heirship Explanatory Note */}
-                  <div className="p-4 rounded-xl bg-amber-950/20 border border-amber-500/20 text-xs text-amber-200/90 leading-relaxed">
-                    <div className="flex items-center gap-2 mb-1 text-amber-300 font-semibold">
-                      <Shield className="w-3.5 h-3.5" />
+                  <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+                    <div className="flex items-center gap-2 mb-1 text-amber-950 font-bold">
+                      <Shield className="w-3.5 h-3.5 text-[#0070E0]" />
                       <span>Statutory Succession Hierarchy Guidance</span>
                     </div>
                     Under the Hindu Succession Act and Indian Succession Act, Class 1 legal heirs (children, spouse, mother) hold concurrent, equal rights to intestate estate proceeds. Nomination on a bank deposit grants custody to collect, while ultimate beneficial distribution belongs to legal heirs.
@@ -928,7 +904,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
 
                   {/* Claimant Notes */}
                   <div>
-                    <label className="text-xs text-gray-300 font-medium block mb-1.5">
+                    <label className="text-xs text-[#050505] font-semibold block mb-1.5">
                       Additional Claim Notes / Family Context (Optional)
                     </label>
                     <textarea
@@ -936,7 +912,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                       value={claimantNotes}
                       onChange={(e) => setClaimantNotes(e.target.value)}
                       placeholder="Mention known bank branches, policy numbers, or family circumstances..."
-                      className="w-full bg-[#083B8A] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-blue-200/60 focus:outline-none focus:border-primary/60 transition-colors"
+                      className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-xs text-[#050505] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#0070E0] focus:border-[#0070E0] transition-colors"
                     />
                   </div>
                 </div>
@@ -963,31 +939,31 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                 </div>
 
                 {/* Dynamic guidance based on claimed relationship */}
-                <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 text-xs leading-relaxed space-y-2">
-                  <span className="text-primary font-mono text-[11px] uppercase tracking-wider block font-semibold">
+                <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] text-xs leading-relaxed space-y-2">
+                  <span className="text-[#0070E0] font-mono text-[11px] uppercase tracking-wider block font-bold">
                     Recommended Evidence for: {relation}
                   </span>
                   {["Son", "Daughter"].includes(relation) && (
-                    <p className="text-gray-300">
+                    <p className="text-[#404854]">
                       Civil birth certificate naming the deceased as parent, school leaving certificate, or Tehsildar Legal Heir Certificate.
                     </p>
                   )}
                   {relation === "Spouse" && (
-                    <p className="text-gray-300">
+                    <p className="text-[#404854]">
                       Marriage registration certificate, joint bank account passbook, or ration card record.
                     </p>
                   )}
                   {["Brother", "Sister"].includes(relation) && (
-                    <p className="text-gray-300">
+                    <p className="text-[#404854]">
                       Family tree affidavit / Class 2 heir documentation, or court-issued Succession Certificate if no Class 1 heirs exist.
                     </p>
                   )}
                   {relation.includes("Legal Heir") && (
-                    <p className="text-gray-300">
+                    <p className="text-[#404854]">
                       Civil Court Succession Certificate, Letters of Administration, or probated Will.
                     </p>
                   )}
-                  <p className="text-[11px] text-gray-500 italic">
+                  <p className="text-[11px] text-[#404854] italic">
                     Not all documents are mandatory at intake; you can upload preliminary records now and provide court decrees later.
                   </p>
                 </div>
@@ -995,12 +971,12 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                 {/* Upload Slots */}
                 <div className="space-y-4">
                   {/* Slot 1: Primary Kinship Document */}
-                  <div className="p-4 rounded-xl bg-[#083B8A] border border-white/10 space-y-2">
+                  <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-white">
+                      <span className="text-xs font-semibold text-[#050505]">
                         Primary Kinship Evidence (Birth / Marriage Certificate)
                       </span>
-                      <span className="text-[10px] text-gray-500 font-mono">PDF, JPG, PNG &le; 5MB</span>
+                      <span className="text-[10px] text-[#404854] font-mono">PDF, JPG, PNG &le; 5MB</span>
                     </div>
                     <input
                       type="file"
@@ -1016,20 +992,20 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                       type="button"
                       onClick={() => kinshipInputRef.current?.click()}
                       disabled={uploadingDocType === "RELATIONSHIP_CERTIFICATE" && processingStatus === "working"}
-                      className="w-full py-3 rounded-xl border border-dashed border-white/20 bg-white/[0.02] hover:bg-white/[0.05] text-xs text-gray-300 hover:text-white transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 rounded-xl border border-dashed border-[#0070E0]/40 bg-white hover:bg-[#EAF5FF]/50 text-xs font-semibold text-[#0070E0] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                     >
-                      <Upload className="w-4 h-4 text-primary" />
+                      <Upload className="w-4 h-4 text-[#0070E0]" />
                       <span>Upload Primary Kinship Evidence</span>
                     </button>
                   </div>
 
                   {/* Slot 2: Succession / Legal Heir / Court Order */}
-                  <div className="p-4 rounded-xl bg-[#083B8A] border border-white/10 space-y-2">
+                  <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-white">
+                      <span className="text-xs font-semibold text-[#050505]">
                         Succession / Legal Heir Certificate / Nomination Record
                       </span>
-                      <span className="text-[10px] text-gray-500 font-mono">PDF, JPG, PNG &le; 5MB</span>
+                      <span className="text-[10px] text-[#404854] font-mono">PDF, JPG, PNG &le; 5MB</span>
                     </div>
                     <input
                       type="file"
@@ -1045,9 +1021,9 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                       type="button"
                       onClick={() => successionInputRef.current?.click()}
                       disabled={uploadingDocType === "SUCCESSION_CERTIFICATE" && processingStatus === "working"}
-                      className="w-full py-3 rounded-xl border border-dashed border-white/20 bg-white/[0.02] hover:bg-white/[0.05] text-xs text-gray-300 hover:text-white transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 rounded-xl border border-dashed border-[#0070E0]/40 bg-white hover:bg-[#EAF5FF]/50 text-xs font-semibold text-[#0070E0] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                     >
-                      <Upload className="w-4 h-4 text-primary" />
+                      <Upload className="w-4 h-4 text-[#0070E0]" />
                       <span>Upload Succession / Legal Heir Document</span>
                     </button>
                   </div>
@@ -1055,31 +1031,31 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                   {/* Uploaded Documents List */}
                   {uploadedDocuments.length > 0 && (
                     <div className="space-y-2.5 pt-2">
-                      <span className="text-xs font-medium text-gray-300 block">
+                      <span className="text-xs font-semibold text-[#050505] block">
                         Uploaded Case Evidence ({uploadedDocuments.length})
                       </span>
                       {uploadedDocuments.map((doc) => (
                         <div
                           key={doc.id}
-                          className="p-3.5 rounded-xl bg-[#083B8A] border border-white/10 flex items-center justify-between gap-3 text-xs"
+                          className="p-3.5 rounded-xl bg-white border border-[#D9E2EC] flex items-center justify-between gap-3 text-xs shadow-xs"
                         >
                           <div className="flex items-center gap-2.5 overflow-hidden">
-                            <FileText className="w-4 h-4 text-primary shrink-0" />
+                            <FileText className="w-4 h-4 text-[#0070E0] shrink-0" />
                             <div className="truncate">
-                              <span className="text-white font-medium block truncate">{doc.filename}</span>
-                              <span className="text-[10px] text-gray-400 block font-mono">
+                              <span className="text-[#050505] font-bold block truncate">{doc.filename}</span>
+                              <span className="text-[10px] text-[#404854] block font-mono">
                                 {doc.document_type.replace(/_/g, " ")} &bull; {doc.issuing_authority || "Civil Record"}
                               </span>
                             </div>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#E8F8F0] text-[#1E7E34] border border-[#BDE8CA] font-semibold">
                               EXTRACTION_COMPLETED
                             </span>
                             <button
                               type="button"
                               onClick={() => handleDeleteDocument(doc.id)}
-                              className="p-1 rounded text-gray-400 hover:text-red-400 hover:bg-white/5 transition-colors cursor-pointer"
+                              className="p-1 rounded text-[#404854] hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                               title="Delete evidence document"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1091,8 +1067,8 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                   )}
 
                   {/* Disclaimer on verification */}
-                  <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/10 text-[11px] text-gray-400 leading-relaxed">
-                    <strong className="text-gray-300 block mb-0.5">Civil Record Storage Security:</strong>
+                  <div className="p-3.5 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] text-[11px] text-[#404854] leading-relaxed">
+                    <strong className="text-[#050505] block mb-0.5">Civil Record Storage Security:</strong>
                     Documents are stored in encrypted private storage accessible only by your authenticated account. OCR field extraction compares textual consistency but does not constitute official legal adjudication.
                   </div>
                 </div>
@@ -1109,11 +1085,11 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                 transition={{ duration: 0.3 }}
                 className="space-y-6"
               >
-                <div className="border-b border-white/10 pb-4">
-                  <h2 className="text-lg font-medium text-white">
+                <div className="border-b border-[#D9E2EC] pb-4">
+                  <h2 className="text-lg font-bold text-[#050505]">
                     Step 4: Statutory Asset Discovery Scope
                   </h2>
-                  <p className="text-gray-400 text-xs mt-1">
+                  <p className="text-[#404854] text-xs mt-1">
                     Select which financial categories to query across statutory portals and registry repositories.
                   </p>
                 </div>
@@ -1133,8 +1109,8 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                         }}
                         className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-4 ${
                           isSelected
-                            ? "bg-primary/[0.08] border-primary/50 text-white shadow-sm"
-                            : "bg-white/[0.02] border-white/10 text-gray-300 hover:border-white/20"
+                            ? "bg-[#EAF5FF] border-[#0070E0] text-[#050505] shadow-sm"
+                            : "bg-white border-[#D9E2EC] text-[#404854] hover:bg-[#F5F7FA]"
                         }`}
                       >
                         <div className="flex items-start gap-3">
@@ -1142,23 +1118,23 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => {}} // Handled by parent div
-                            className="accent-primary rounded mt-1 cursor-pointer"
+                            className="accent-[#0070E0] rounded mt-1 cursor-pointer"
                           />
                           <div>
                             <div className="flex items-center gap-2 mb-1">
-                              <h3 className="text-sm font-medium text-white">{cat.title}</h3>
-                              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/10 text-gray-300 border border-white/10">
+                              <h3 className="text-sm font-bold text-[#050505]">{cat.title}</h3>
+                              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-white text-[#404854] border border-[#D9E2EC] font-semibold">
                                 {cat.badge}
                               </span>
                             </div>
-                            <p className="text-xs text-gray-400 leading-normal mb-1.5">{cat.subtitle}</p>
-                            <span className="text-[11px] font-mono text-primary/90 block">
+                            <p className="text-xs text-[#404854] leading-normal mb-1.5">{cat.subtitle}</p>
+                            <span className="text-[11px] font-mono text-[#0070E0] font-semibold block">
                               Source: {cat.source}
                             </span>
                           </div>
                         </div>
 
-                        <span className="px-2 py-1 rounded text-[10px] font-mono bg-amber-950/60 text-amber-300 border border-amber-500/30 shrink-0">
+                        <span className="px-2.5 py-1 rounded text-[10px] font-mono bg-amber-50 text-amber-800 border border-amber-200 font-semibold shrink-0">
                           {cat.status}
                         </span>
                       </div>
@@ -1166,9 +1142,9 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                   })}
                 </div>
 
-                <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 text-xs text-gray-400 space-y-2">
-                  <div className="flex items-center gap-2 text-white font-medium">
-                    <Landmark className="w-4 h-4 text-primary" />
+                <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] text-xs text-[#404854] space-y-2">
+                  <div className="flex items-center gap-2 text-[#050505] font-bold">
+                    <Landmark className="w-4 h-4 text-[#0070E0]" />
                     <span>Statutory Transparency Policy</span>
                   </div>
                   <p className="leading-relaxed">
@@ -1188,11 +1164,11 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                 transition={{ duration: 0.3 }}
                 className="space-y-6"
               >
-                <div className="border-b border-white/10 pb-4">
-                  <h2 className="text-lg font-medium text-white">
+                <div className="border-b border-[#D9E2EC] pb-4">
+                  <h2 className="text-lg font-bold text-[#050505]">
                     Step 5: Review Discovery Dossier &amp; Submit Case
                   </h2>
-                  <p className="text-gray-400 text-xs mt-1">
+                  <p className="text-[#404854] text-xs mt-1">
                     Carefully review all submitted details before initializing formal discovery and evidence evaluation.
                   </p>
                 </div>
@@ -1200,105 +1176,105 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                 {/* Review Cards */}
                 <div className="space-y-4">
                   {/* Card 1: Deceased Person */}
-                  <div className="p-4 rounded-xl bg-[#083B8A] border border-white/10 space-y-2 text-xs">
-                    <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                      <span className="font-semibold text-white uppercase tracking-wider text-[11px]">
+                  <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-2 text-xs">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#D9E2EC]">
+                      <span className="font-bold text-[#050505] uppercase tracking-wider text-[11px]">
                         Deceased Person Details
                       </span>
                       <button
                         type="button"
                         onClick={() => setCurrentStep(1)}
-                        className="text-primary hover:underline text-[11px] cursor-pointer"
+                        className="text-[#0070E0] hover:underline font-semibold text-[11px] cursor-pointer"
                       >
                         Edit Step 1
                       </button>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-300">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#404854]">
                       <div>
-                        <span className="text-gray-500 block">Legal Name:</span>
-                        <strong className="text-white">{deceasedName || "Not provided"}</strong>
+                        <span className="text-[#404854] block">Legal Name:</span>
+                        <strong className="text-[#050505]">{deceasedName || "Not provided"}</strong>
                       </div>
                       <div>
-                        <span className="text-gray-500 block">Date of Death:</span>
-                        <span className="text-white">
+                        <span className="text-[#404854] block">Date of Death:</span>
+                        <span className="text-[#050505] font-medium">
                           {dateOfDeathUnknown ? "Unconfirmed / Unknown" : (dateOfDeath || "Not specified")}
                         </span>
                       </div>
                       <div>
-                        <span className="text-gray-500 block">Permanent Account Number (PAN):</span>
-                        <span className="font-mono text-white">
+                        <span className="text-[#404854] block">Permanent Account Number (PAN):</span>
+                        <span className="font-mono font-semibold text-[#050505]">
                           {panUnknown ? "Unknown / Not recorded" : getMaskedPan(deceasedPan)}
                         </span>
                       </div>
                       <div>
-                        <span className="text-gray-500 block">Jurisdiction / State:</span>
-                        <span className="text-white">{lastKnownState || "National circle"}</span>
+                        <span className="text-[#404854] block">Jurisdiction / State:</span>
+                        <span className="text-[#050505] font-medium">{lastKnownState || "National circle"}</span>
                       </div>
                       <div>
-                        <span className="text-gray-500 block">Death Certificate Number:</span>
-                        <span className="font-mono text-white">{deathCertNo || "Pending upload"}</span>
+                        <span className="text-[#404854] block">Death Certificate Number:</span>
+                        <span className="font-mono text-[#050505] font-medium">{deathCertNo || "Pending upload"}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 2: Claimant Details */}
-                  <div className="p-4 rounded-xl bg-[#083B8A] border border-white/10 space-y-2 text-xs">
-                    <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                      <span className="font-semibold text-white uppercase tracking-wider text-[11px]">
+                  <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-2 text-xs">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#D9E2EC]">
+                      <span className="font-bold text-[#050505] uppercase tracking-wider text-[11px]">
                         Claimant &amp; Kinship
                       </span>
                       <button
                         type="button"
                         onClick={() => setCurrentStep(2)}
-                        className="text-primary hover:underline text-[11px] cursor-pointer"
+                        className="text-[#0070E0] hover:underline font-semibold text-[11px] cursor-pointer"
                       >
                         Edit Step 2
                       </button>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-300">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#404854]">
                       <div>
-                        <span className="text-gray-500 block">Claimant Legal Name:</span>
-                        <strong className="text-white">{claimantName}</strong>
+                        <span className="text-[#404854] block">Claimant Legal Name:</span>
+                        <strong className="text-[#050505]">{claimantName}</strong>
                       </div>
                       <div>
-                        <span className="text-gray-500 block">Claimed Relationship:</span>
-                        <span className="text-primary font-semibold">{relation}</span>
+                        <span className="text-[#404854] block">Claimed Relationship:</span>
+                        <span className="text-[#0070E0] font-bold">{relation}</span>
                       </div>
                       <div>
-                        <span className="text-gray-500 block">Mobile Contact:</span>
-                        <span className="text-white">{claimantPhone}</span>
+                        <span className="text-[#404854] block">Mobile Contact:</span>
+                        <span className="text-[#050505] font-medium">{claimantPhone}</span>
                       </div>
                       <div>
-                        <span className="text-gray-500 block">Email Address:</span>
-                        <span className="text-white">{claimantEmail}</span>
+                        <span className="text-[#404854] block">Email Address:</span>
+                        <span className="text-[#050505] font-medium">{claimantEmail}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 3: Evidence Documents */}
-                  <div className="p-4 rounded-xl bg-[#083B8A] border border-white/10 space-y-2 text-xs">
-                    <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                      <span className="font-semibold text-white uppercase tracking-wider text-[11px]">
+                  <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-2 text-xs">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#D9E2EC]">
+                      <span className="font-bold text-[#050505] uppercase tracking-wider text-[11px]">
                         Uploaded Evidence ({uploadedDocuments.length})
                       </span>
                       <button
                         type="button"
                         onClick={() => setCurrentStep(3)}
-                        className="text-primary hover:underline text-[11px] cursor-pointer"
+                        className="text-[#0070E0] hover:underline font-semibold text-[11px] cursor-pointer"
                       >
                         Edit Step 3
                       </button>
                     </div>
                     {uploadedDocuments.length === 0 ? (
-                      <span className="text-gray-500 italic block py-1">
+                      <span className="text-[#404854] italic block py-1">
                         No civil evidence documents attached yet. Documents can be uploaded subsequently before claim filing.
                       </span>
                     ) : (
                       <div className="space-y-1.5">
                         {uploadedDocuments.map((doc) => (
-                          <div key={doc.id} className="flex items-center justify-between py-1 border-b border-white/5 last:border-none">
-                            <span className="text-gray-300 truncate">{doc.filename} ({doc.document_type})</span>
-                            <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
+                          <div key={doc.id} className="flex items-center justify-between py-1 border-b border-[#D9E2EC] last:border-none">
+                            <span className="text-[#050505] font-medium truncate">{doc.filename} ({doc.document_type})</span>
+                            <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#E8F8F0] text-[#1E7E34] border border-[#BDE8CA] font-semibold">
                               EXTRACTION_COMPLETED
                             </span>
                           </div>
@@ -1308,15 +1284,15 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                   </div>
 
                   {/* Card 4: Categories */}
-                  <div className="p-4 rounded-xl bg-[#083B8A] border border-white/10 space-y-2 text-xs">
-                    <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                      <span className="font-semibold text-white uppercase tracking-wider text-[11px]">
+                  <div className="p-4 rounded-xl bg-[#F5F7FA] border border-[#D9E2EC] space-y-2 text-xs">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#D9E2EC]">
+                      <span className="font-bold text-[#050505] uppercase tracking-wider text-[11px]">
                         Target Asset Categories ({selectedCategories.length})
                       </span>
                       <button
                         type="button"
                         onClick={() => setCurrentStep(4)}
-                        className="text-primary hover:underline text-[11px] cursor-pointer"
+                        className="text-[#0070E0] hover:underline font-semibold text-[11px] cursor-pointer"
                       >
                         Edit Step 4
                       </button>
@@ -1325,7 +1301,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                       {selectedCategories.map((catId) => {
                         const item = ASSET_CATEGORIES.find(c => c.id === catId);
                         return (
-                          <span key={catId} className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-white text-[11px]">
+                          <span key={catId} className="px-2.5 py-1 rounded-lg bg-white border border-[#D9E2EC] text-[#050505] font-medium text-[11px] shadow-xs">
                             {item?.title || catId}
                           </span>
                         );
@@ -1334,15 +1310,15 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                   </div>
 
                   {/* Explicit Statutory Consent Declaration */}
-                  <div className="p-4 rounded-xl bg-primary/[0.04] border border-primary/30 space-y-3">
+                  <div className="p-4 rounded-xl bg-[#EAF5FF] border border-[#0070E0]/30 space-y-3">
                     <label className="flex items-start gap-3 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={statutoryConsent}
                         onChange={(e) => setStatutoryConsent(e.target.checked)}
-                        className="accent-primary rounded mt-1 shrink-0"
+                        className="accent-[#0070E0] rounded mt-1 shrink-0"
                       />
-                      <span className="text-xs text-gray-200 leading-relaxed">
+                      <span className="text-xs text-[#050505] font-medium leading-relaxed">
                         I explicitly declare that I am authorized to request discovery of the deceased person&apos;s assets under applicable succession laws. I authorize WealthPass to scan statutory portals (RBI UDGAM, IRDAI, SEBI, IEPF), store uploaded civil records in private storage, and generate official institutional claim packets.
                       </span>
                     </label>
@@ -1352,12 +1328,12 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
             )}
 
             {/* ACTION FOOTER */}
-            <div className="flex items-center justify-between pt-8 mt-8 border-t border-white/10">
+            <div className="flex items-center justify-between pt-8 mt-8 border-t border-[#D9E2EC]">
               {currentStep > 1 ? (
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="px-5 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-xs text-gray-300 hover:text-white transition-all cursor-pointer flex items-center gap-1.5"
+                  className="px-5 py-2.5 rounded-full border border-[#D9E2EC] bg-white hover:bg-[#F5F7FA] text-xs font-semibold text-[#050505] transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Previous Step</span>
@@ -1371,7 +1347,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="px-6 py-2.5 rounded-full bg-primary text-[#102A56] font-semibold text-xs uppercase tracking-wider hover:bg-white transition-all cursor-pointer flex items-center gap-2 shadow-lg"
+                    className="px-6 py-2.5 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 shadow-sm"
                   >
                     <span>Continue to Step {currentStep + 1}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1381,7 +1357,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                     type="button"
                     onClick={handleSubmitFinal}
                     disabled={isSubmitting || !statutoryConsent}
-                    className="px-7 py-2.5 rounded-full bg-primary text-[#102A56] font-semibold text-xs uppercase tracking-wider hover:bg-white disabled:opacity-50 transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-primary/20"
+                    className="px-7 py-2.5 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white font-semibold text-xs uppercase tracking-wider disabled:opacity-50 transition-all cursor-pointer flex items-center gap-2 shadow-sm"
                   >
                     {isSubmitting ? (
                       <>
@@ -1399,7 +1375,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
               </div>
             </div>
           </div>
-        </BorderGlow>
+        </div>
       </div>
     </div>
   );

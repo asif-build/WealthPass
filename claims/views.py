@@ -29,7 +29,7 @@ from notifications.services import NotificationService
 
 
 @ensure_csrf_cookie
-def landing(request, step=None):
+def landing(request, step=None, category=None, *args, **kwargs):
     # Server-side route guard: If an unauthenticated user directly navigates or refreshes /dashboard, /settings, or /assets/discover, redirect to /login
     if request.path.rstrip('/') in ('/dashboard', '/settings', '/assets/discover') and not request.user.is_authenticated:
         return redirect(f'/login/?next={request.path}')
@@ -578,15 +578,59 @@ def api_consent(request):
 
 def api_relationship(request):
     """
-    POST /api/relationship/
-    Records declared claimant relationship.
-    Initializes 7-stage state machine in DOCUMENTS_REQUIRED state.
+    GET /api/relationship/ or /api/user/family/
+    POST /api/relationship/ or /api/user/family/
+    Records or retrieves declared claimant and family relationships.
     """
     if not request.user.is_authenticated:
         return JsonResponse({'success': False, 'error': 'Authentication required. Please sign in.'}, status=401)
 
+    if request.method == 'GET':
+        records = ClaimantRelationshipRecord.objects.filter(user=request.user).order_by('-created_at')
+        sessions = ClaimSession.objects.filter(user=request.user).order_by('-created_at')
+
+        family_members = []
+        known_relatives = set()
+        for r in records:
+            name_key = (r.deceased_name or '').strip().lower()
+            known_relatives.add(name_key)
+            family_members.append({
+                'id': str(r.relationship_id),
+                'claimant_name': r.claimant_name,
+                'deceased_name': r.deceased_name,
+                'relationship': r.claimant_relationship,
+                'status': r.status,
+                'evidence_status': r.evidence_status,
+                'supporting_documents': r.supporting_documents or [],
+                'created_at': r.created_at.isoformat(),
+            })
+
+        for s in sessions:
+            name_key = (s.deceased_name or '').strip().lower()
+            if name_key and name_key not in known_relatives:
+                known_relatives.add(name_key)
+                family_members.append({
+                    'id': f"sess-{s.id}",
+                    'claimant_name': s.claimant_name or request.user.get_full_name() or request.user.username,
+                    'deceased_name': s.deceased_name,
+                    'relationship': s.relation or 'Legal Heir',
+                    'status': s.relationship_verification_status or 'DOCUMENTS_REQUIRED',
+                    'evidence_status': 'PENDING INSTITUTIONAL VERIFICATION',
+                    'supporting_documents': ['Death Certificate', 'Kinship Proof'],
+                    'created_at': s.created_at.isoformat(),
+                })
+
+        return JsonResponse({
+            'success': True,
+            'family_members': family_members,
+            'total_count': len(family_members),
+            'statutory_relationships': [
+                'Son', 'Daughter', 'Spouse', 'Father', 'Mother', 'Brother', 'Sister', 'Grandson', 'Granddaughter', 'Legal Heir'
+            ]
+        })
+
     if request.method != 'POST':
-        return JsonResponse({'success': False, 'error': 'POST required'}, status=405)
+        return JsonResponse({'success': False, 'error': 'GET or POST required'}, status=405)
 
     try:
         data = json.loads(request.body.decode('utf-8'))
@@ -3052,4 +3096,4 @@ def api_copilot_progress(request, session_id):
             'status': progress.status,
             'status_display': progress.get_status_display()
         })
-
+
