@@ -126,7 +126,7 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
 
   return (
     <div
-      className={`relative w-full max-w-[380px] mx-auto bg-white rounded-[32px] p-6 sm:p-7 border border-[#E5E7EB] shadow-[0_12px_40px_-15px_rgba(0,48,135,0.08)] transition-all hover:shadow-[0_20px_50px_-15px_rgba(0,48,135,0.12)] flex flex-col justify-between ${className}`}
+      className={`relative w-full max-w-[380px] mx-auto bg-[#F9F6F0] rounded-[32px] p-6 sm:p-7 border border-[#E4DDD2] shadow-[0_12px_40px_-15px_rgba(36,33,29,0.06)] transition-all hover:shadow-[0_20px_50px_-15px_rgba(36,33,29,0.10)] flex flex-col justify-between ${className}`}
     >
       {/* Hidden file input for avatar upload */}
       <input
@@ -140,14 +140,14 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
 
       {/* TOP HEADER: Name & Live Status indicator */}
       <div className="text-center space-y-1 mb-5">
-        <h2 className="text-2xl sm:text-[26px] font-bold text-[#050505] tracking-tight font-sans truncate">
+        <h2 className="text-2xl sm:text-[28px] font-bold text-[#24211D] tracking-tight font-headline truncate">
           {displayName}
         </h2>
         
         {/* Status Line */}
-        <div className="flex items-center justify-center gap-1.5 text-xs text-[#545D68] font-medium">
+        <div className="flex items-center justify-center gap-1.5 text-xs text-[#625D55] font-medium">
           {isUploading ? (
-            <span className="flex items-center gap-1.5 text-[#0070E0]">
+            <span className="flex items-center gap-1.5 text-[#24211D]">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
               <span>Updating photo...</span>
             </span>
@@ -160,11 +160,11 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
               <button
                 type="button"
                 onClick={() => setShowCompletionDetails(!showCompletionDetails)}
-                className="hover:text-[#0070E0] transition-colors cursor-pointer flex items-center gap-1"
+                className="hover:text-[#24211D] transition-colors cursor-pointer flex items-center gap-1"
                 title="View profile completion breakdown"
               >
                 <span>{isComplete ? "Profile Complete" : `${completionPercent}% Complete`}</span>
-                <span className="text-[#9CA3AF]">•</span>
+                <span className="text-[#A39D93]">•</span>
                 <span className="text-emerald-700 font-semibold">Active</span>
               </button>
             </div>
@@ -173,16 +173,16 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
 
         {/* Completion Breakdown Tooltip / Drawer */}
         {showCompletionDetails && user?.profile_completion && (
-          <div className="mt-3 p-3.5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] text-left text-xs space-y-2 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between font-bold text-[#050505]">
+          <div className="mt-3 p-3.5 rounded-2xl bg-white border border-[#E4DDD2] text-left text-xs space-y-2 animate-in fade-in zoom-in-95 duration-200 shadow-sm">
+            <div className="flex items-center justify-between font-bold text-[#24211D]">
               <span>Profile Health</span>
-              <span className="font-mono text-[#0070E0]">{completionPercent}%</span>
+              <span className="font-mono text-[#24211D]">{completionPercent}%</span>
             </div>
             
             {/* Progress bar */}
-            <div className="w-full h-1.5 rounded-full bg-[#E5E7EB] overflow-hidden">
+            <div className="w-full h-1.5 rounded-full bg-[#E4DDD2] overflow-hidden">
               <div
-                className="h-full bg-[#0070E0] rounded-full transition-all duration-500"
+                className="h-full bg-[#24211D] rounded-full transition-all duration-500"
                 style={{ width: `${completionPercent}%` }}
               />
             </div>
@@ -190,13 +190,13 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
             <div className="space-y-1 pt-1">
               {user.profile_completion.steps.map((s) => (
                 <div key={s.key} className="flex items-center justify-between text-[11px]">
-                  <span className={s.completed ? "text-[#545D68]" : "text-[#050505] font-semibold"}>
+                  <span className={s.completed ? "text-[#625D55]" : "text-[#24211D] font-semibold"}>
                     {s.label}
                   </span>
                   {s.completed ? (
                     <span className="text-emerald-600 font-bold">✓</span>
                   ) : (
-                    <span className="text-amber-600 font-semibold">Pending</span>
+                    <span className="text-amber-700 font-semibold">Pending</span>
                   )}
                 </div>
               ))}
@@ -207,7 +207,7 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
                 setShowCompletionDetails(false);
                 onEditProfile();
               }}
-              className="w-full mt-2 py-1.5 text-center text-[11px] font-bold text-[#0070E0] hover:text-[#003087] bg-white rounded-lg border border-[#D9E2EC] cursor-pointer"
+              className="w-full mt-2 py-1.5 text-center text-[11px] font-bold text-[#24211D] hover:text-black bg-[#F5F0E8] rounded-lg border border-[#E4DDD2] cursor-pointer"
             >
               Complete Missing Items
             </button>
@@ -225,7 +225,7 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
       </div>
 
       {/* CENTER PORTRAIT / AVATAR FRAME (Inspired by Reference Screenshot) */}
-      <div className="relative group rounded-3xl overflow-hidden aspect-[4/4.2] bg-gradient-to-b from-[#F0F4F8] to-[#E2E8F0] border border-[#E5E7EB] shadow-inner flex items-center justify-center">
+      <div className="relative group rounded-3xl overflow-hidden aspect-[4/4.2] bg-gradient-to-b from-[#EDE7DF] to-[#E2DAD0] border border-[#E4DDD2] shadow-inner flex items-center justify-center">
         {user?.avatar_url ? (
           <img
             src={user.avatar_url}
@@ -233,14 +233,14 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
             className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          /* High-quality monogram fallback */
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none bg-gradient-to-tr from-[#003087] via-[#005BB5] to-[#0070E0] text-white">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/15 border-2 border-white/30 backdrop-blur-sm flex items-center justify-center shadow-lg mb-3">
-              <span className="text-3xl sm:text-4xl font-bold font-sans tracking-tight text-white">
+          /* High-quality monogram fallback in luxurious editorial styling */
+          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none bg-gradient-to-tr from-[#1E1C18] via-[#2A2621] to-[#1E1C18] border border-[#38332B] text-[#F9F6F0]">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/10 border-2 border-white/20 backdrop-blur-sm flex items-center justify-center shadow-lg mb-3">
+              <span className="text-3xl sm:text-4xl font-bold font-sans tracking-tight text-[#F9F6F0]">
                 {getInitials(displayName)}
               </span>
             </div>
-            <span className="text-xs font-semibold text-[#EAF5FF] tracking-wide">
+            <span className="text-xs font-semibold text-[#D8CFC2] tracking-wide font-sans">
               WealthPass Account Member
             </span>
           </div>
@@ -252,9 +252,9 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#050505] font-semibold text-xs shadow-lg hover:bg-[#F5F7FA] transition-all cursor-pointer transform hover:scale-105"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5F0E8] text-[#24211D] font-semibold text-xs shadow-lg hover:bg-white transition-all cursor-pointer transform hover:scale-105"
           >
-            <Camera className="w-3.5 h-3.5 text-[#0070E0]" />
+            <Camera className="w-3.5 h-3.5 text-[#24211D]" />
             <span>{user?.avatar_url ? "Change Photo" : "Upload Photo"}</span>
           </button>
         </div>
@@ -264,14 +264,14 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
           type="button"
           onClick={() => fileInputRef.current?.click()}
           aria-label="Upload or update profile photo"
-          className="absolute bottom-3 right-3 sm:hidden p-2 rounded-full bg-white text-[#050505] shadow-md border border-[#E5E7EB]"
+          className="absolute bottom-3 right-3 sm:hidden p-2 rounded-full bg-white text-[#24211D] shadow-md border border-[#E4DDD2]"
         >
-          <Camera className="w-4 h-4 text-[#0070E0]" />
+          <Camera className="w-4 h-4 text-[#24211D]" />
         </button>
       </div>
 
       {/* BOTTOM FOOTER BAR (Faithful adaptation of screenshot layout) */}
-      <div className="mt-5 pt-4 border-t border-[#F0F2F5] flex items-center justify-between gap-3">
+      <div className="mt-5 pt-4 border-t border-[#E4DDD2] flex items-center justify-between gap-3">
         {/* Left: Small user chip with active dot and handle */}
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="relative shrink-0">
@@ -279,10 +279,10 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
               <img
                 src={user.avatar_url}
                 alt=""
-                className="w-8 h-8 rounded-full object-cover border border-[#D9E2EC]"
+                className="w-8 h-8 rounded-full object-cover border border-[#E4DDD2]"
               />
             ) : (
-              <div className="w-8 h-8 rounded-full bg-[#003087] text-white flex items-center justify-center text-[11px] font-bold">
+              <div className="w-8 h-8 rounded-full bg-[#1E1C18] text-[#F9F6F0] flex items-center justify-center text-[11px] font-bold">
                 {getInitials(displayName).slice(0, 1)}
               </div>
             )}
@@ -290,10 +290,10 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
           </div>
 
           <div className="truncate text-left">
-            <span className="text-xs font-bold text-[#050505] block truncate">
+            <span className="text-xs font-bold text-[#24211D] block truncate">
               {userHandle}
             </span>
-            <span className="text-[10px] text-[#545D68] block">
+            <span className="text-[10px] text-[#625D55] block">
               Active now
             </span>
           </div>
@@ -304,7 +304,7 @@ export const PersonalizedProfileCard: React.FC<PersonalizedProfileCardProps> = (
           <button
             type="button"
             onClick={onOpenFamilyDetails}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] hover:bg-[#252525] text-white text-xs font-semibold transition-all cursor-pointer shadow-sm hover:scale-102"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#24211D] hover:bg-[#111111] text-white text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer shadow-sm hover:scale-102"
           >
             <Plus className="w-3.5 h-3.5 text-white" />
             <span>Add member</span>

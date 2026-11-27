@@ -194,20 +194,20 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
       aria-modal="true"
       aria-labelledby="edit-profile-title"
     >
-      <div className="relative w-full max-w-xl bg-white rounded-3xl border border-[#E5E7EB] shadow-2xl p-6 sm:p-8 space-y-6 my-8 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-xl bg-[#F9F6F0] rounded-3xl border border-[#E4DDD2] shadow-2xl p-6 sm:p-8 space-y-6 my-8 animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#F0F2F5] pb-4">
+        <div className="flex items-center justify-between border-b border-[#E4DDD2] pb-4">
           <div>
-            <h2 id="edit-profile-title" className="text-xl font-bold text-[#050505]">
+            <h2 id="edit-profile-title" className="text-xl font-bold text-[#24211D] font-headline">
               Edit Profile
             </h2>
-            <p className="text-xs text-[#545D68] mt-0.5">
+            <p className="text-xs text-[#625D55] mt-0.5">
               Update your personal details, display name, and preferences.
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-[#F5F7FA] text-[#545D68] transition-colors cursor-pointer"
+            className="p-2 rounded-full hover:bg-black/5 text-[#625D55] transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -216,8 +216,8 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
 
         {/* Feedback alerts */}
         {saveSuccess && (
-          <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2 font-medium">
-            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="p-3.5 rounded-2xl bg-[#E5EFE4] border border-[#CADDC7] text-[#236335] text-xs flex items-center gap-2 font-medium">
+            <Check className="w-4 h-4 text-[#236335] shrink-0" />
             <span>{saveSuccess}</span>
           </div>
         )}
@@ -235,8 +235,8 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
         )}
 
         {/* Avatar editing section */}
-        <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB]">
-          <div className="relative w-16 h-16 rounded-full overflow-hidden bg-[#003087] text-white flex items-center justify-center font-bold text-xl shrink-0 border-2 border-white shadow-sm">
+        <div className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#E4DDD2]">
+          <div className="relative w-16 h-16 rounded-full overflow-hidden bg-[#1E1C18] text-[#F9F6F0] flex items-center justify-center font-bold text-xl shrink-0 border-2 border-[#E4DDD2] shadow-sm">
             {user?.avatar_url ? (
               <img src={user.avatar_url} alt="" className="w-full h-full object-cover" />
             ) : (
@@ -436,19 +436,19 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#F0F2F5]">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E4DDD2]">
             <button
               type="button"
               onClick={onClose}
               disabled={isSaving}
-              className="px-5 py-2.5 rounded-full border border-[#D9E2EC] hover:bg-[#F5F7FA] text-xs font-semibold text-[#545D68] transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-full border border-[#E4DDD2] hover:bg-white text-xs font-semibold text-[#625D55] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSaving}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white text-xs font-bold shadow-md transition-all cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#24211D] hover:bg-[#111111] text-white text-xs font-medium uppercase tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50"
             >
               {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               <span>{isSaving ? "Saving..." : "Save Changes"}</span>

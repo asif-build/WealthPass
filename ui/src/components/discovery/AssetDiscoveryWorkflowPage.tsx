@@ -410,33 +410,33 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
   // =========================================================================
   if (submittedCase) {
     return (
-      <div className="min-h-screen bg-[#F5F7FA] text-[#050505] selection:bg-[#0070E0] selection:text-white py-12 px-4 sm:px-6">
+      <div className="min-h-screen bg-[#F5F0E8] text-[#24211D] selection:bg-[#E4DDD2] py-12 px-6 sm:px-8">
         <div className="max-w-3xl mx-auto">
-          <div className="w-full bg-white border border-[#D9E2EC] rounded-3xl p-8 sm:p-12 shadow-sm text-center flex flex-col items-center">
-            {/* Glossy Blue Verification Badge with Raised White Checkmark */}
+          <div className="w-full bg-white border border-[#E4DDD2] rounded-3xl p-8 sm:p-12 shadow-sm text-center flex flex-col items-center">
+            {/* Clean Verification Badge */}
             <div className="mb-6 flex items-center justify-center">
               <div className="hidden sm:block">
-                <ClaimSuccessBadge size={156} />
+                <ClaimSuccessBadge size={140} />
               </div>
               <div className="block sm:hidden">
-                <ClaimSuccessBadge size={120} />
+                <ClaimSuccessBadge size={110} />
               </div>
             </div>
 
-            <span className="text-[11px] font-mono tracking-widest text-[#0070E0] font-bold uppercase block mb-1">
-              Official Case Intake Registered
+            <span className="text-[11px] font-mono tracking-widest text-[#625D55] font-semibold uppercase block mb-1">
+              Statutory Intake Cleared
             </span>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#050505] tracking-tight mb-3">
-              Claim Submitted
+            <h1 className="font-headline text-3xl sm:text-4xl font-normal text-[#1C1A17] tracking-tight mb-3">
+              Claim Dossier Submitted
             </h1>
-            <p className="text-[#404854] text-xs sm:text-sm max-w-lg mx-auto leading-relaxed mb-8">
-              Your asset discovery dossier for <strong className="text-[#050505]">{submittedCase.deceased_name}</strong> has been logged in our secure registry and queued for statutory checking across official regulatory repositories.
+            <p className="text-[#625D55] text-xs sm:text-sm max-w-lg mx-auto leading-relaxed mb-8 font-sans">
+              Your asset discovery dossier for <strong className="text-[#1C1A17]">{submittedCase.deceased_name}</strong> has been logged in our secure registry and queued for statutory inquiry across official regulatory repositories.
             </p>
 
-            <div className="w-full bg-[#F5F7FA] border border-[#D9E2EC] rounded-2xl p-6 text-left max-w-xl mx-auto mb-8 space-y-3 font-mono text-xs">
-              <div className="flex justify-between items-center pb-2 border-b border-[#D9E2EC]">
-                <span className="text-[#404854]">Case Reference:</span>
-                <span className="text-[#0070E0] font-bold">WP-CASE-{submittedCase.id.slice(0, 8).toUpperCase()}</span>
+            <div className="w-full bg-[#FAF7F2] border border-[#E4DDD2] rounded-2xl p-6 text-left max-w-xl mx-auto mb-8 space-y-3 font-mono text-xs">
+              <div className="flex justify-between items-center pb-2 border-b border-[#E4DDD2]">
+                <span className="text-[#625D55]">Case Reference:</span>
+                <span className="text-[#1C1A17] font-semibold">WP-CASE-{submittedCase.id.slice(0, 8).toUpperCase()}</span>
               </div>
               <div className="flex justify-between items-center pb-2 border-b border-[#D9E2EC]">
                 <span className="text-[#404854]">Deceased Person:</span>
@@ -488,13 +488,13 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#050505] selection:bg-[#0070E0] selection:text-white py-8 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#F5F0E8] text-[#24211D] selection:bg-[#E4DDD2] py-8 px-6 sm:px-8">
       <div className="max-w-4xl mx-auto">
         {/* TOP BAR / NAVIGATION */}
-        <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-[#D9E2EC]">
+        <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E4DDD2]">
           <button
             onClick={() => onNavigate("/dashboard")}
-            className="flex items-center gap-2 text-xs font-semibold text-[#404854] hover:text-[#0070E0] transition-colors cursor-pointer"
+            className="flex items-center gap-2 text-xs font-medium text-[#625D55] hover:text-[#1C1A17] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Dashboard</span>
@@ -502,7 +502,7 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
 
           <div className="flex items-center gap-3">
             {draftSaveStatus && (
-              <span className="text-[11px] font-mono font-semibold text-emerald-700 flex items-center gap-1">
+              <span className="text-[11px] font-mono font-medium text-[#108043] flex items-center gap-1">
                 <Check className="w-3 h-3" />
                 {draftSaveStatus}
               </span>
@@ -510,10 +510,10 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
             <button
               onClick={() => handleSaveDraft()}
               disabled={isSavingDraft}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#D9E2EC] bg-white hover:bg-[#F5F7FA] text-xs font-semibold text-[#050505] transition-all cursor-pointer disabled:opacity-50 shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#E4DDD2] bg-white hover:bg-[#FAF7F2] text-xs font-medium text-[#1C1A17] transition-all cursor-pointer disabled:opacity-50 shadow-sm"
               title="Save progress and resume anytime"
             >
-              <Save className="w-3.5 h-3.5 text-[#0070E0]" />
+              <Save className="w-3.5 h-3.5 text-[#1C1A17]" />
               <span>{isSavingDraft ? "Saving..." : "Save Draft"}</span>
             </button>
           </div>
@@ -521,14 +521,14 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
 
         {/* HEADER */}
         <div className="mb-8 text-left">
-          <span className="text-[#0070E0] text-[10px] tracking-[0.25em] uppercase font-mono font-bold block mb-1">
-            Dedicated Intake Engine
+          <span className="text-[#8C8275] text-[10.5px] tracking-[0.2em] uppercase font-mono font-medium block mb-1">
+            Intake Engine
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#050505] tracking-tight">
+          <h1 className="font-headline text-3xl sm:text-4xl font-normal text-[#1C1A17] tracking-tight">
             Asset Discovery &amp; Recovery Workflow
           </h1>
-          <p className="text-[#404854] text-xs sm:text-sm mt-1 leading-relaxed max-w-2xl">
-            Systematically scan statutory registries (RBI UDGAM, IRDAI Bima Bharosa, SEBI, and IEPF) with auditable evidence verification and zero fabricated balances.
+          <p className="text-[#625D55] text-xs sm:text-sm mt-1 leading-relaxed max-w-2xl font-sans font-normal">
+            Systematically scan statutory repositories (RBI UDGAM, IRDAI Bima Bharosa, SEBI, and IEPF) with auditable evidence verification.
           </p>
         </div>
 
@@ -547,28 +547,28 @@ export const AssetDiscoveryWorkflowPage: React.FC<AssetDiscoveryWorkflowPageProp
                     disabled={!isPast && !isActive}
                     className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left transition-all ${
                       isActive
-                        ? "bg-[#EAF5FF] border border-[#0070E0] text-[#0070E0] shadow-sm"
+                        ? "bg-white border border-[#1C1A17] text-[#1C1A17] shadow-sm"
                         : isPast
-                        ? "bg-white border border-[#D9E2EC] text-[#050505] hover:bg-[#F5F7FA] cursor-pointer shadow-xs"
-                        : "opacity-40 border border-transparent text-[#888888] cursor-not-allowed"
+                        ? "bg-white border border-[#E4DDD2] text-[#4A453E] hover:bg-[#FAF7F2] cursor-pointer"
+                        : "opacity-40 border border-transparent text-[#8C8275] cursor-not-allowed"
                     }`}
                   >
                     <div
-                      className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-semibold ${
+                      className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-medium ${
                         isActive
-                          ? "bg-[#0070E0] text-white"
+                          ? "bg-[#1C1A17] text-white"
                           : isPast
-                          ? "bg-[#E8F8F0] text-[#1E7E34] border border-[#BDE8CA]"
-                          : "bg-gray-100 text-[#888888]"
+                          ? "bg-[#EAF5EC] text-[#108043] border border-[#D1EBD6]"
+                          : "bg-[#FAF7F2] text-[#8C8275]"
                       }`}
                     >
                       {isPast ? <Check className="w-3.5 h-3.5" /> : s.num}
                     </div>
                     <div>
-                      <span className="text-[11px] font-bold block leading-tight">
+                      <span className="text-[11px] font-semibold block leading-tight">
                         {s.title}
                       </span>
-                      <span className="text-[9px] text-[#404854] block leading-tight">
+                      <span className="text-[9px] text-[#8C8275] block leading-tight">
                         {s.desc}
                       </span>
                     </div>

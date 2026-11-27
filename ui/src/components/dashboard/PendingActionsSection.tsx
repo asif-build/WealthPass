@@ -99,36 +99,36 @@ export const PendingActionsSection: React.FC<PendingActionsSectionProps> = ({
     <div className={`space-y-3 ${className}`}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h3 className="text-xs uppercase tracking-widest text-[#404854] font-bold">
+          <h3 className="text-xs uppercase tracking-[0.22em] text-[#6D685F] font-semibold font-sans">
             Pending Actions
           </h3>
           {pendingItems.length > 0 ? (
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF3E1] text-[#9E6500] border border-[#EADCB6]">
               {pendingItems.length} Required
             </span>
           ) : (
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E5EFE4] text-[#236335] border border-[#CADDC7] flex items-center gap-1">
+              <CheckCircle2 className="w-3 h-3 text-[#236335]" />
               All Clear
             </span>
           )}
         </div>
-        <span className="text-[11px] text-[#545D68] hidden sm:inline">
+        <span className="text-[11px] text-[#625D55] hidden sm:inline">
           Statutory compliance checklist
         </span>
       </div>
 
       {pendingItems.length === 0 ? (
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-between gap-4 shadow-sm">
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#F9F6F0] border border-[#E4DDD2] flex items-center justify-between gap-4 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
+            <div className="w-9 h-9 rounded-xl bg-[#E5EFE4] border border-[#CADDC7] flex items-center justify-center text-[#236335]">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm font-bold text-[#050505]">
+              <h4 className="text-sm font-bold text-[#24211D]">
                 All compliance actions completed
               </h4>
-              <p className="text-xs text-[#545D68]">
+              <p className="text-xs text-[#625D55]">
                 Your account credentials and case requirements are up to date.
               </p>
             </div>
@@ -142,23 +142,23 @@ export const PendingActionsSection: React.FC<PendingActionsSectionProps> = ({
             return (
               <div
                 key={item.id}
-                className="p-4 rounded-2xl bg-white border border-[#E5E7EB] hover:border-[#0070E0]/60 transition-all shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 rounded-2xl bg-[#F9F6F0] hover:bg-white border border-[#E4DDD2] hover:border-[#24211D]/40 transition-all shadow-[0_2px_12px_rgba(36,33,29,0.03)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="flex items-start gap-3">
                   <div
                     className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 ${
                       isHigh
-                        ? "bg-amber-50 border-amber-200 text-amber-700"
-                        : "bg-[#EAF5FF] border-[#D9E2EC] text-[#0070E0]"
+                        ? "bg-[#FAF3E1] border-[#EADCB6] text-[#9E6500]"
+                        : "bg-[#EDE7DF] border-[#E4DDD2] text-[#24211D]"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="space-y-0.5">
-                    <h4 className="text-xs sm:text-sm font-bold text-[#050505]">
+                    <h4 className="text-xs sm:text-sm font-bold text-[#24211D]">
                       {item.title}
                     </h4>
-                    <p className="text-xs text-[#545D68] leading-relaxed max-w-xl">
+                    <p className="text-xs text-[#625D55] leading-relaxed max-w-xl">
                       {item.description}
                     </p>
                   </div>
@@ -168,7 +168,7 @@ export const PendingActionsSection: React.FC<PendingActionsSectionProps> = ({
                   <button
                     type="button"
                     onClick={item.onClick}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer hover:scale-102"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#24211D] hover:bg-[#111111] text-white text-xs font-semibold tracking-wider uppercase shadow-sm transition-all cursor-pointer hover:scale-102"
                   >
                     <span>{item.actionLabel}</span>
                     <ChevronRight className="w-3.5 h-3.5" />

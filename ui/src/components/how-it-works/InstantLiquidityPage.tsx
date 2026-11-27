@@ -15,7 +15,7 @@ export const InstantLiquidityPage: React.FC<InstantLiquidityPageProps> = ({ onNa
       <HowItWorksHero
         stepNumber="03"
         stepLabel="HOW IT WORKS — STEP 03"
-        title="INSTANT LIQUIDITY."
+        title="Instant Liquidity"
         quote="Bridge the gap between identifying an asset and receiving its recovery proceeds."
         supportingText="Understand how WealthPass can structure a potential liquidity pathway while the underlying recovery process continues."
       />

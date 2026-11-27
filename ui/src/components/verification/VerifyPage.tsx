@@ -43,23 +43,23 @@ export function VerifyPage({ onVerificationComplete, onNavigateHome }: VerifyPag
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#050505] font-sans selection:bg-[#EAF5FF] selection:text-[#0070E0]">
+    <div className="min-h-screen bg-[#F5F0E8] text-[#24211D] font-sans selection:bg-[#E4DDD2]">
       {/* Top Header */}
-      <header className="sticky top-0 z-40 bg-[#003087] text-white border-b border-[#002B7A] px-6 py-4 shadow-sm">
+      <header className="sticky top-0 z-40 bg-[#1C1A17] text-[#EDE7DF] border-b border-[#2E2A24] px-6 py-4 shadow-sm">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={onNavigateHome}
-              className="text-xs text-white/80 hover:text-white transition-colors flex items-center gap-1.5 group cursor-pointer font-semibold"
+              className="text-xs text-[#D5CEC4] hover:text-white transition-colors flex items-center gap-1.5 group cursor-pointer font-medium"
             >
               <span className="group-hover:text-white">← Home</span>
             </button>
-            <span className="text-white/30">/</span>
-            <span className="text-sm text-white font-bold tracking-wide">Identity Verification</span>
+            <span className="text-[#38332B]">/</span>
+            <span className="text-xs font-mono uppercase tracking-wider text-white">Identity Verification</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 bg-white/10 text-white text-xs font-mono font-medium">
-            <Shield className="w-3.5 h-3.5 text-emerald-300" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#38332B] bg-[#25221E] text-white text-xs font-mono font-medium">
+            <Shield className="w-3.5 h-3.5 text-emerald-400" />
             Statutory Data Minimization
           </div>
         </div>
@@ -73,33 +73,33 @@ export function VerifyPage({ onVerificationComplete, onNavigateHome }: VerifyPag
           transition={{ duration: 0.5 }}
           className="text-center max-w-2xl mx-auto mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF5FF] border border-[#0070E0]/20 text-xs font-mono tracking-widest uppercase text-[#0070E0] font-bold mb-4">
-            <Shield className="w-3.5 h-3.5 text-[#0070E0]" /> Safe &amp; Private
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E4DDD2] text-xs font-mono tracking-widest uppercase text-[#625D55] font-medium mb-4">
+            <Shield className="w-3.5 h-3.5 text-[#1C1A17]" /> Safe &amp; Private
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#050505] mb-4">
-            Claimant <span className="font-serif italic text-[#0070E0]">Identity</span>
+          <h1 className="font-headline text-3xl sm:text-5xl font-normal tracking-tight text-[#1C1A17] mb-4">
+            Claimant Identity Verification
           </h1>
-          <p className="text-[#404854] text-sm sm:text-base leading-relaxed">
+          <p className="text-[#625D55] text-sm sm:text-base leading-relaxed font-sans">
             Verify claimant identity safely without storing full Aadhaar numbers, biometric payloads, or private OTPs.
           </p>
         </motion.div>
 
         {/* Essential Statutory Separation Principles */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-8">
-          <div className="p-4 rounded-xl border border-[#D9E2EC] bg-white text-xs shadow-sm">
-            <span className="text-[#0070E0] font-mono font-bold block mb-1">RULE 01</span>
-            <div className="font-bold text-[#050505] mb-1">Phone ≠ Identity</div>
-            <p className="text-[#404854] leading-relaxed">Phone OTP confirms possession of SIM, never legal identity or entitlement.</p>
+          <div className="p-4 rounded-xl border border-[#E4DDD2] bg-white text-xs shadow-sm">
+            <span className="text-[#1C1A17] font-mono font-semibold block mb-1">RULE 01</span>
+            <div className="font-semibold text-[#1C1A17] mb-1">Phone ≠ Identity</div>
+            <p className="text-[#625D55] leading-relaxed">Phone OTP confirms possession of SIM, never legal identity or entitlement.</p>
           </div>
-          <div className="p-4 rounded-xl border border-[#D9E2EC] bg-white text-xs shadow-sm">
-            <span className="text-[#0070E0] font-mono font-bold block mb-1">RULE 02</span>
-            <div className="font-bold text-[#050505] mb-1">Identity ≠ Kinship</div>
-            <p className="text-[#404854] leading-relaxed">Government ID proves who you are, but does not prove family relationship to the deceased.</p>
+          <div className="p-4 rounded-xl border border-[#E4DDD2] bg-white text-xs shadow-sm">
+            <span className="text-[#1C1A17] font-mono font-semibold block mb-1">RULE 02</span>
+            <div className="font-semibold text-[#1C1A17] mb-1">Identity ≠ Kinship</div>
+            <p className="text-[#625D55] leading-relaxed">Government ID proves who you are, but does not prove family relationship to the deceased.</p>
           </div>
-          <div className="p-4 rounded-xl border border-[#D9E2EC] bg-white text-xs shadow-sm">
-            <span className="text-[#0070E0] font-mono font-bold block mb-1">RULE 03</span>
-            <div className="font-bold text-[#050505] mb-1">Kinship ≠ Entitlement</div>
-            <p className="text-[#404854] leading-relaxed">Legal entitlement is established only by official nomination, succession decree, or statutory class.</p>
+          <div className="p-4 rounded-xl border border-[#E4DDD2] bg-white text-xs shadow-sm">
+            <span className="text-[#1C1A17] font-mono font-semibold block mb-1">RULE 03</span>
+            <div className="font-semibold text-[#1C1A17] mb-1">Kinship ≠ Entitlement</div>
+            <p className="text-[#625D55] leading-relaxed">Legal entitlement is established only by official nomination, succession decree, or statutory class.</p>
           </div>
         </div>
 
@@ -109,7 +109,7 @@ export function VerifyPage({ onVerificationComplete, onNavigateHome }: VerifyPag
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="bg-white border border-[#D9E2EC] rounded-2xl p-6 sm:p-10 shadow-sm relative overflow-hidden text-[#050505]"
+            className="bg-white border border-[#E4DDD2] rounded-2xl p-6 sm:p-10 shadow-sm relative overflow-hidden text-[#1C1A17]"
           >
             <div className="space-y-8">
               {/* Provider Selection */}
@@ -308,11 +308,11 @@ export function VerifyPage({ onVerificationComplete, onNavigateHome }: VerifyPag
             </div>
 
             {/* CTA */}
-            <div className="pt-6 border-t border-[#D9E2EC] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="pt-6 border-t border-[#E4DDD2] flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 type="button"
                 onClick={() => setVerificationResult(null)}
-                className="text-xs text-[#0070E0] hover:text-[#003087] font-semibold transition-colors cursor-pointer"
+                className="text-xs text-[#625D55] hover:text-[#1C1A17] font-medium transition-colors cursor-pointer"
               >
                 ← Change Verification Channel
               </button>
@@ -320,9 +320,9 @@ export function VerifyPage({ onVerificationComplete, onNavigateHome }: VerifyPag
               <button
                 type="button"
                 onClick={() => onVerificationComplete(verificationResult)}
-                className="w-full sm:w-auto py-3.5 px-8 rounded-full bg-[#0070E0] hover:bg-[#003087] text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                className="w-full sm:w-auto py-3 px-7 rounded-xl bg-[#1C1A17] hover:bg-black text-white font-medium text-xs sm:text-sm tracking-wide uppercase transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer active:scale-[0.98]"
               >
-                Proceed to Relationship Verification
+                <span>Proceed to Relationship Verification</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>

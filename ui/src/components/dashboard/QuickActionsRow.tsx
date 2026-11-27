@@ -28,7 +28,7 @@ export const QuickActionsRow: React.FC<QuickActionsRowProps> = ({
       icon: User,
       onClick: onEditProfile,
       badge: null,
-      color: "text-[#0070E0] bg-[#EAF5FF] border-[#D9E2EC]",
+      color: "text-[#24211D] bg-[#EDE7DF] border-[#E4DDD2]",
     },
     {
       id: "family-details",
@@ -37,7 +37,7 @@ export const QuickActionsRow: React.FC<QuickActionsRowProps> = ({
       icon: Users,
       onClick: onOpenFamilyDetails,
       badge: null,
-      color: "text-[#003087] bg-[#EBF0FA] border-[#D9E2EC]",
+      color: "text-[#24211D] bg-[#EDE7DF] border-[#E4DDD2]",
     },
     {
       id: "my-cases",
@@ -46,7 +46,7 @@ export const QuickActionsRow: React.FC<QuickActionsRowProps> = ({
       icon: Briefcase,
       onClick: onViewCases,
       badge: casesCount > 0 ? `${casesCount} Active` : null,
-      color: "text-[#108043] bg-[#E8F8EE] border-[#C8EAD4]",
+      color: casesCount > 0 ? "text-[#236335] bg-[#E5EFE4] border-[#CADDC7]" : "text-[#24211D] bg-[#EDE7DF] border-[#E4DDD2]",
     },
     {
       id: "security",
@@ -55,17 +55,17 @@ export const QuickActionsRow: React.FC<QuickActionsRowProps> = ({
       icon: Shield,
       onClick: onOpenSecurity,
       badge: null,
-      color: "text-[#404854] bg-[#F5F7FA] border-[#D9E2EC]",
+      color: "text-[#625D55] bg-[#EDE7DF] border-[#E4DDD2]",
     },
   ];
 
   return (
     <div className={`space-y-3 ${className}`}>
       <div className="flex items-center justify-between">
-        <h3 className="text-xs uppercase tracking-widest text-[#404854] font-bold">
+        <h3 className="text-xs uppercase tracking-[0.22em] text-[#6D685F] font-semibold font-sans">
           Quick Actions
         </h3>
-        <span className="text-[11px] text-[#545D68] hidden sm:inline">
+        <span className="text-[11px] text-[#625D55] hidden sm:inline">
           Manage profile &amp; recovery tools
         </span>
       </div>
@@ -78,7 +78,7 @@ export const QuickActionsRow: React.FC<QuickActionsRowProps> = ({
               key={act.id}
               type="button"
               onClick={act.onClick}
-              className="group p-4 sm:p-5 rounded-2xl bg-white border border-[#E5E7EB] hover:border-[#0070E0]/60 hover:shadow-md transition-all shadow-sm text-left flex flex-col justify-between cursor-pointer space-y-3 focus:outline-none focus:ring-2 focus:ring-[#0070E0]/30"
+              className="group p-4 sm:p-5 rounded-2xl bg-[#F9F6F0] hover:bg-white border border-[#E4DDD2] hover:border-[#24211D]/40 hover:shadow-md transition-all shadow-[0_2px_12px_rgba(36,33,29,0.03)] text-left flex flex-col justify-between cursor-pointer space-y-3 focus:outline-none focus:ring-2 focus:ring-[#24211D]/20"
               aria-label={act.title}
             >
               <div className="flex items-start justify-between">
@@ -88,19 +88,19 @@ export const QuickActionsRow: React.FC<QuickActionsRowProps> = ({
                   <Icon className="w-5 h-5" />
                 </div>
                 {act.badge ? (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EAF5FF] text-[#003087] border border-[#D9E2EC]">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBE5DA] text-[#24211D] border border-[#E4DDD2]">
                     {act.badge}
                   </span>
                 ) : (
-                  <ChevronRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#0070E0] group-hover:translate-x-0.5 transition-all" />
+                  <ChevronRight className="w-4 h-4 text-[#A39D93] group-hover:text-[#24211D] group-hover:translate-x-0.5 transition-all" />
                 )}
               </div>
 
               <div>
-                <h4 className="text-sm font-bold text-[#050505] group-hover:text-[#0070E0] transition-colors">
+                <h4 className="text-sm font-bold text-[#24211D] group-hover:text-[#003087] transition-colors">
                   {act.title}
                 </h4>
-                <p className="text-[11px] text-[#545D68] line-clamp-1 mt-0.5">
+                <p className="text-[11px] text-[#625D55] line-clamp-1 mt-0.5">
                   {act.subtitle}
                 </p>
               </div>

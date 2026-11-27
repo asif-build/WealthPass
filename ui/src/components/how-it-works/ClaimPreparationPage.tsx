@@ -15,7 +15,7 @@ export const ClaimPreparationPage: React.FC<ClaimPreparationPageProps> = ({ onNa
       <HowItWorksHero
         stepNumber="02"
         stepLabel="HOW IT WORKS — STEP 02"
-        title="CLAIM PREPARATION."
+        title="Claim Preparation"
         quote="Turn an identified asset into a structured recovery journey."
         supportingText="Understand the information, documents and decision paths that may be required before submitting a claim."
       />

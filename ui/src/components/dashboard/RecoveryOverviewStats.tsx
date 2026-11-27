@@ -51,38 +51,38 @@ export const RecoveryOverviewStats: React.FC<RecoveryOverviewStatsProps> = ({
       value: totalCases.toString(),
       subtext: totalCases === 1 ? "1 active dossier" : `${totalCases} active dossiers`,
       icon: Briefcase,
-      color: "text-[#0070E0] bg-[#EAF5FF]",
+      color: "text-[#24211D] bg-[#EDE7DF] border border-[#E4DDD2]",
     },
     {
       title: "Potential Asset Matches",
       value: totalAssetsIdentified.toString(),
       subtext: "Across statutory registries",
       icon: Landmark,
-      color: "text-[#003087] bg-[#EBF0FA]",
+      color: "text-[#24211D] bg-[#EDE7DF] border border-[#E4DDD2]",
     },
     {
       title: "Identified Asset Value",
       value: totalRecoverableAmount > 0 ? formatCurrency(totalRecoverableAmount) : "Pending Search",
       subtext: totalBridgeAvailable > 0 ? `${formatCurrency(totalBridgeAvailable)} bridge eligible` : "Awaiting search results",
       icon: ArrowUpRight,
-      color: "text-[#108043] bg-[#E8F8EE]",
+      color: "text-[#236335] bg-[#E5EFE4] border border-[#CADDC7]",
     },
     {
       title: "Claimant Clearance",
       value: isIdentityVerified ? "Verified" : "Pending",
       subtext: relationshipStatus === "VERIFIED" ? "Kinship substantiated" : "Awaiting civil records",
       icon: ShieldCheck,
-      color: isIdentityVerified ? "text-emerald-700 bg-emerald-50" : "text-amber-700 bg-amber-50",
+      color: isIdentityVerified ? "text-[#236335] bg-[#E5EFE4] border border-[#CADDC7]" : "text-[#9E6500] bg-[#FAF3E1] border border-[#EADCB6]",
     },
   ];
 
   return (
     <div className={`space-y-3 ${className}`}>
       <div className="flex items-center justify-between">
-        <h3 className="text-xs uppercase tracking-widest text-[#404854] font-bold">
+        <h3 className="text-xs uppercase tracking-[0.22em] text-[#6D685F] font-semibold font-sans">
           Recovery Overview
         </h3>
-        <span className="text-[11px] text-[#545D68] hidden sm:inline">
+        <span className="text-[11px] text-[#625D55] hidden sm:inline">
           Aggregated case metrics
         </span>
       </div>
@@ -93,10 +93,10 @@ export const RecoveryOverviewStats: React.FC<RecoveryOverviewStatsProps> = ({
           return (
             <div
               key={i}
-              className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E5E7EB] shadow-sm space-y-2 flex flex-col justify-between"
+              className="p-4 sm:p-5 rounded-2xl bg-[#F9F6F0] hover:bg-white border border-[#E4DDD2] shadow-[0_2px_12px_rgba(36,33,29,0.03)] space-y-2 flex flex-col justify-between transition-all"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-[#545D68] uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#6D685F] uppercase tracking-wider font-sans">
                   {st.title}
                 </span>
                 <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${st.color}`}>
@@ -105,10 +105,10 @@ export const RecoveryOverviewStats: React.FC<RecoveryOverviewStatsProps> = ({
               </div>
 
               <div>
-                <span className="text-xl sm:text-2xl font-bold text-[#050505] tracking-tight block">
+                <span className="text-xl sm:text-2xl font-bold text-[#24211D] tracking-tight block font-headline">
                   {st.value}
                 </span>
-                <span className="text-[11px] text-[#6B7280] block mt-0.5 font-medium">
+                <span className="text-[11px] text-[#625D55] block mt-0.5 font-medium">
                   {st.subtext}
                 </span>
               </div>

@@ -84,7 +84,7 @@ class WealthPassAuthenticationTests(TestCase):
         payload["confirm_password"] = "weak"
         res = self.client.post("/api/auth/register/", data=payload, content_type="application/json")
         self.assertEqual(res.status_code, 400)
-        self.assertIn("at least 8 characters", res.json()["error"])
+        self.assertIn("at least 12 characters", res.json()["error"])
 
     def test_03_reject_duplicate_registration(self):
         """3. Reject duplicate account registration safely."""

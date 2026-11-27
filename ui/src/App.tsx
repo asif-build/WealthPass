@@ -18,8 +18,8 @@ import { VerifyPage } from "./components/verification/VerifyPage";
 import { RelationshipVerification } from "./components/verification/RelationshipVerification";
 import { SourcesPage } from "./components/sources/SourcesPage";
 import { ClaimPreparationView } from "./components/claim/ClaimPreparationView";
-import { RegisterPage } from "./components/auth/RegisterPage";
 import { LoginPage } from "./components/auth/LoginPage";
+import { RegisterPage } from "./components/auth/RegisterPage";
 import { VerifyEmailPage } from "./components/auth/VerifyEmailPage";
 import { ForgotPasswordPage } from "./components/auth/ForgotPasswordPage";
 import { ResetPasswordPage } from "./components/auth/ResetPasswordPage";
@@ -238,7 +238,7 @@ function App() {
     // ROUTE 1: CARD 01 - VERIFY & MATCH
     if (currentPath === "/how-it-works/verify-match") {
     return (
-      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
+      <div className="bg-[#F5F0E8] text-[#24211D] min-h-screen selection:bg-[#E4DDD2] selection:text-[#24211D]">
         <HowItWorksNavbar currentPath={currentPath} onNavigate={handleNavigate} />
         <main>
           <VerifyMatchPage onNavigate={handleNavigate} />
@@ -251,7 +251,7 @@ function App() {
   // ROUTE 2: CARD 02 - CLAIM PREPARATION
   if (currentPath === "/how-it-works/claim-preparation") {
     return (
-      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
+      <div className="bg-[#F5F0E8] text-[#24211D] min-h-screen selection:bg-[#E4DDD2] selection:text-[#24211D]">
         <HowItWorksNavbar currentPath={currentPath} onNavigate={handleNavigate} />
         <main>
           <ClaimPreparationPage onNavigate={handleNavigate} />
@@ -264,7 +264,7 @@ function App() {
   // ROUTE 3: CARD 03 - INSTANT LIQUIDITY
   if (currentPath === "/how-it-works/instant-liquidity") {
     return (
-      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
+      <div className="bg-[#F5F0E8] text-[#24211D] min-h-screen selection:bg-[#E4DDD2] selection:text-[#24211D]">
         <HowItWorksNavbar currentPath={currentPath} onNavigate={handleNavigate} />
         <main>
           <InstantLiquidityPage onNavigate={handleNavigate} />
@@ -277,7 +277,7 @@ function App() {
   // ROUTE 4: PRIVACY-PRESERVING IDENTITY VERIFICATION (/verify)
   if (currentPath === "/verify") {
     return (
-      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
+      <div className="bg-[#F5F0E8] text-[#24211D] min-h-screen selection:bg-[#E4DDD2] selection:text-[#24211D]">
         <VerifyPage
           onVerificationComplete={(res) => {
             setVerificationResult(res);
@@ -293,7 +293,7 @@ function App() {
   // ROUTE 5: CLAIMANT RELATIONSHIP & EVIDENCE (/relationship)
   if (currentPath === "/relationship") {
     return (
-      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
+      <div className="bg-[#F5F0E8] text-[#24211D] min-h-screen selection:bg-[#E4DDD2] selection:text-[#24211D]">
         <RelationshipVerification
           verificationResult={verificationResult}
           onProceedToDiscovery={(relData) => {
@@ -310,7 +310,7 @@ function App() {
   // ROUTE 6: SOURCE TRANSPARENCY REGISTRY (/sources)
   if (currentPath === "/sources") {
     return (
-      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
+      <div className="bg-[#F5F0E8] text-[#24211D] min-h-screen selection:bg-[#E4DDD2] selection:text-[#24211D]">
         <SourcesPage
           onNavigateHome={() => handleNavigate("/")}
           onNavigateVerify={() => handleNavigate("/verify")}
@@ -323,7 +323,7 @@ function App() {
   // ROUTE: GREEN AI DOCUMENT INTELLIGENCE & ENERGY TELEMETRY (/energy)
   if (currentPath === "/energy" || currentPath === "/document-intelligence") {
     return (
-      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
+      <div className="bg-[#F5F0E8] text-[#24211D] min-h-screen selection:bg-[#E4DDD2] selection:text-[#24211D]">
         <EnergyDashboardPage onNavigateHome={() => handleNavigate("/")} />
         {renderFooter()}
       </div>
@@ -333,7 +333,7 @@ function App() {
   // ROUTE 7: CLAIM PREPARATION DOSSIER (/claim, /discover-assets)
   if (currentPath === "/claim" || currentPath === "/discover-assets") {
     return (
-      <div className="bg-[#F5F7FA] text-[#050505] min-h-screen">
+      <div className="bg-[#F5F0E8] text-[#24211D] min-h-screen selection:bg-[#E4DDD2] selection:text-[#24211D]">
         <ClaimPreparationView
           selectedAsset={selectedAsset}
           verificationResult={verificationResult}
@@ -348,11 +348,23 @@ function App() {
 
   // ROUTE: REGISTER (/register)
   if (currentPath === "/register") {
-    return <RegisterPage onNavigate={handleNavigate} />;
+    if (currentUser) {
+      handleNavigate("/dashboard");
+      return null;
+    }
+    return (
+      <RegisterPage
+        onNavigate={handleNavigate}
+      />
+    );
   }
 
   // ROUTE: LOGIN (/login)
   if (currentPath === "/login") {
+    if (currentUser) {
+      handleNavigate("/dashboard");
+      return null;
+    }
     return (
       <LoginPage
         onNavigate={handleNavigate}
@@ -426,10 +438,10 @@ function App() {
   if (currentPath === "/dashboard" || currentPath === "/settings") {
     if (isAuthLoading) {
       return (
-        <div className="min-h-screen bg-[#0755C9] text-white flex items-center justify-center">
+        <div className="min-h-screen bg-[#F5F0E8] text-[#24211D] flex items-center justify-center selection:bg-[#E4DDD2]">
           <div className="flex flex-col items-center gap-3">
-            <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-            <span className="text-xs font-mono text-blue-200">Verifying session clearance...</span>
+            <div className="w-6 h-6 border-2 border-[#1C1A17] border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-mono text-[#6D685F] uppercase tracking-wider">Verifying session...</span>
           </div>
         </div>
       );
@@ -442,7 +454,7 @@ function App() {
           onLoginSuccess={(user) => {
             setCurrentUser(user);
           }}
-          nextUrl={currentPath}
+          nextUrl="/dashboard"
         />
       );
     }
@@ -462,10 +474,10 @@ function App() {
   if (currentPath === "/assets/discover") {
     if (isAuthLoading) {
       return (
-        <div className="min-h-screen bg-[#0755C9] text-white flex items-center justify-center">
+        <div className="min-h-screen bg-[#F5F0E8] text-[#24211D] flex items-center justify-center selection:bg-[#E4DDD2]">
           <div className="flex flex-col items-center gap-3">
-            <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-            <span className="text-xs font-mono text-blue-200">Verifying session clearance...</span>
+            <div className="w-6 h-6 border-2 border-[#1C1A17] border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-mono text-[#6D685F] uppercase tracking-wider">Verifying session...</span>
           </div>
         </div>
       );

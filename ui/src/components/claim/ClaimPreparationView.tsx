@@ -148,22 +148,22 @@ export function ClaimPreparationView({
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#050505] font-sans selection:bg-[#EAF5FF] selection:text-[#0070E0]">
+    <div className="min-h-screen bg-[#F5F0E8] text-[#24211D] font-sans selection:bg-[#E4DDD2]">
       {/* Top Header */}
-      <header className="sticky top-0 z-40 bg-[#003087] text-white border-b border-[#002B7A] px-6 py-4 shadow-sm">
+      <header className="sticky top-0 z-40 bg-[#1C1A17] text-[#EDE7DF] border-b border-[#2E2A24] px-6 py-4 shadow-sm">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={onNavigateDiscovery}
-              className="text-xs text-white/80 hover:text-white transition-colors flex items-center gap-1.5 group cursor-pointer font-semibold"
+              className="text-xs text-[#D5CEC4] hover:text-white transition-colors flex items-center gap-1.5 group cursor-pointer font-medium"
             >
               <span className="group-hover:text-white">← Discovery</span>
             </button>
-            <span className="text-white/30">/</span>
-            <span className="text-sm text-white font-bold tracking-wide">Claim Preparation Dossier</span>
+            <span className="text-[#38332B]">/</span>
+            <span className="text-xs font-mono uppercase tracking-wider text-white">Claim Preparation Dossier</span>
           </div>
 
-          <div className="text-xs font-mono text-emerald-300 flex items-center gap-1.5 font-bold">
+          <div className="text-xs font-mono text-[#108043] bg-[#EAF5EC] px-2.5 py-1 rounded-full border border-[#D1EBD6] flex items-center gap-1.5 font-medium">
             <CheckCircle2 className="w-3.5 h-3.5" />
             TOKEN: {verificationResult.reference}
           </div>
@@ -178,33 +178,33 @@ export function ClaimPreparationView({
           transition={{ duration: 0.5 }}
           className="text-center max-w-2xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF5FF] border border-[#0070E0]/20 text-xs font-mono tracking-widest uppercase text-[#0070E0] font-bold mb-3">
-            <FileText className="w-3.5 h-3.5 text-[#0070E0]" /> Institutional Claim Gateway
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E4DDD2] text-xs font-mono tracking-widest uppercase text-[#625D55] font-medium mb-3">
+            <FileText className="w-3.5 h-3.5 text-[#1C1A17]" /> Statutory Claim Preparation
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#050505] mb-3">
-            Claim <span className="font-serif italic text-[#0070E0]">Preparation</span>
+          <h1 className="font-headline text-3xl sm:text-5xl font-normal tracking-tight text-[#1C1A17] mb-3">
+            Claim Preparation Dossier
           </h1>
-          <p className="text-[#404854] text-sm sm:text-base leading-relaxed">
+          <p className="text-[#625D55] text-sm sm:text-base leading-relaxed font-sans">
             Organizing required documents and decision paths before institutional submission. WealthPass does not hold your funds—we prepare you for official recovery.
           </p>
         </motion.div>
 
         {/* Selected Asset Header Card */}
-        <div className="bg-white border border-[#D9E2EC] rounded-2xl p-6 sm:p-8 shadow-sm text-[#050505]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#D9E2EC]">
+        <div className="bg-white border border-[#E4DDD2] rounded-2xl p-6 sm:p-8 shadow-sm text-[#1C1A17]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4DDD2]">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#404854] font-bold">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#8C8275] font-semibold">
                 Selected Potential Asset
               </span>
-              <h2 className="text-xl font-bold text-[#050505] mt-0.5">{asset.institution}</h2>
-              <p className="text-xs text-[#404854] mt-0.5">{asset.assetType} — Source: {asset.sourceName}</p>
+              <h2 className="text-xl font-semibold text-[#1C1A17] mt-0.5">{asset.institution}</h2>
+              <p className="text-xs text-[#625D55] mt-0.5">{asset.assetType} — Source: {asset.sourceName}</p>
             </div>
 
             <div className="sm:text-right">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#404854] font-bold block">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#8C8275] font-semibold block">
                 Estimated Pool
               </span>
-              <span className="text-2xl font-bold text-[#0070E0]">
+              <span className="text-2xl font-semibold text-[#1C1A17] tabular-nums">
                 {asset.potentialValue}
               </span>
             </div>

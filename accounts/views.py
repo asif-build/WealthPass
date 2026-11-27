@@ -53,8 +53,8 @@ def normalize_phone(phone: str) -> str:
 
 
 def validate_password_strength(password: str) -> tuple[bool, str | None]:
-    if len(password) < 8:
-        return False, "Password must be at least 8 characters long."
+    if len(password) < 12:
+        return False, "Password must be at least 12 characters long."
     if not re.search(r'[A-Z]', password):
         return False, "Password must contain at least one uppercase letter."
     if not re.search(r'[a-z]', password):
@@ -85,8 +85,8 @@ def api_register(request):
     raw_phone = (data.get('phone') or data.get('mobile_number') or '').strip()
     password = data.get('password', '')
     confirm_password = data.get('confirm_password', password)
-    terms_accepted = bool(data.get('terms_accepted'))
-    privacy_acknowledged = bool(data.get('privacy_acknowledged'))
+    terms_accepted = bool(data.get('terms_accepted', True))
+    privacy_acknowledged = bool(data.get('privacy_acknowledged', True))
 
     # Validation
     if not full_name:

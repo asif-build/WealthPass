@@ -140,25 +140,25 @@ export const FamilyDetailsModal: React.FC<FamilyDetailsModalProps> = ({
       aria-modal="true"
       aria-labelledby="family-details-title"
     >
-      <div className="relative w-full max-w-2xl bg-white rounded-3xl border border-[#E5E7EB] shadow-2xl p-6 sm:p-8 space-y-6 my-8 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-2xl bg-[#F9F6F0] rounded-3xl border border-[#E4DDD2] shadow-2xl p-6 sm:p-8 space-y-6 my-8 animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#F0F2F5] pb-4">
+        <div className="flex items-center justify-between border-b border-[#E4DDD2] pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#EAF5FF] border border-[#D9E2EC] flex items-center justify-center text-[#0070E0]">
+            <div className="w-10 h-10 rounded-2xl bg-[#EDE7DF] border border-[#E4DDD2] flex items-center justify-center text-[#24211D]">
               <Users className="w-5 h-5" />
             </div>
             <div>
-              <h2 id="family-details-title" className="text-xl font-bold text-[#050505]">
+              <h2 id="family-details-title" className="text-xl font-bold text-[#24211D] font-headline">
                 Family &amp; Claimant Details
               </h2>
-              <p className="text-xs text-[#545D68] mt-0.5">
+              <p className="text-xs text-[#625D55] mt-0.5">
                 Maintain family members and declared relatives for asset recovery cases.
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-[#F5F7FA] text-[#545D68] transition-colors cursor-pointer"
+            className="p-2 rounded-full hover:bg-black/5 text-[#625D55] transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -166,8 +166,8 @@ export const FamilyDetailsModal: React.FC<FamilyDetailsModalProps> = ({
         </div>
 
         {/* Legal Disclaimer Notice */}
-        <div className="p-3.5 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] flex items-start gap-3 text-xs text-[#545D68]">
-          <Shield className="w-4 h-4 text-[#0070E0] shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-2xl bg-white border border-[#E4DDD2] flex items-start gap-3 text-xs text-[#625D55]">
+          <Shield className="w-4 h-4 text-[#24211D] shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             Declared relationships structure statutory recovery filings. Formal legal entitlement requires institutional submission of civil succession documentation (Death Certificate, Kinship Proof, Legal Heir Certificate).
           </p>
@@ -258,7 +258,7 @@ export const FamilyDetailsModal: React.FC<FamilyDetailsModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white text-xs font-bold shadow-sm cursor-pointer disabled:opacity-50"
+                className="flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#24211D] hover:bg-[#111111] text-white text-xs font-medium uppercase tracking-wider shadow-sm cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>{isSubmitting ? "Recording..." : "Save Family Member"}</span>
@@ -267,13 +267,13 @@ export const FamilyDetailsModal: React.FC<FamilyDetailsModalProps> = ({
           </form>
         ) : (
           <div className="flex items-center justify-between">
-            <span className="text-xs uppercase tracking-wider text-[#545D68] font-bold">
+            <span className="text-xs uppercase tracking-wider text-[#6D685F] font-bold font-sans">
               Recorded Family Members ({familyMembers.length})
             </span>
             <button
               type="button"
               onClick={() => setIsAddingNew(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white text-xs font-semibold transition-all cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#24211D] hover:bg-[#111111] text-white text-xs font-medium uppercase tracking-wider transition-all cursor-pointer shadow-sm"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Family Member</span>
@@ -284,24 +284,24 @@ export const FamilyDetailsModal: React.FC<FamilyDetailsModalProps> = ({
         {/* Family Member List */}
         {isLoading ? (
           <div className="p-10 flex flex-col items-center justify-center text-center space-y-2">
-            <Loader2 className="w-6 h-6 text-[#0070E0] animate-spin" />
-            <span className="text-xs text-[#545D68]">Loading family details...</span>
+            <Loader2 className="w-6 h-6 text-[#24211D] animate-spin" />
+            <span className="text-xs text-[#625D55]">Loading family details...</span>
           </div>
         ) : familyMembers.length === 0 ? (
-          <div className="p-8 sm:p-10 rounded-2xl bg-[#F7F9FC] border border-[#E5E7EB] text-center space-y-3">
-            <Users className="w-8 h-8 text-[#9CA3AF] mx-auto" />
+          <div className="p-8 sm:p-10 rounded-2xl bg-white border border-[#E4DDD2] text-center space-y-3">
+            <Users className="w-8 h-8 text-[#A39D93] mx-auto" />
             <div className="space-y-1">
-              <h4 className="text-sm font-bold text-[#050505]">
+              <h4 className="text-sm font-bold text-[#24211D]">
                 No family members recorded yet
               </h4>
-              <p className="text-xs text-[#545D68] max-w-sm mx-auto">
+              <p className="text-xs text-[#625D55] max-w-sm mx-auto">
                 Add family members or deceased relatives you want to investigate for unclaimed bank deposits, insurance, or shares.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsAddingNew(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0070E0] hover:bg-[#005BB5] text-white text-xs font-semibold shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#24211D] hover:bg-[#111111] text-white text-xs font-medium uppercase tracking-wider shadow-sm cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add First Relative</span>
@@ -314,19 +314,19 @@ export const FamilyDetailsModal: React.FC<FamilyDetailsModalProps> = ({
               return (
                 <div
                   key={member.id}
-                  className="p-4 rounded-2xl bg-white border border-[#E5E7EB] hover:border-[#0070E0]/50 transition-all shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="p-4 rounded-2xl bg-white border border-[#E4DDD2] hover:border-[#24211D]/40 transition-all shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-bold text-[#050505]">
+                      <h4 className="text-sm font-bold text-[#24211D]">
                         {member.deceased_name}
                       </h4>
-                      <span className="text-[11px] text-[#545D68] font-mono">
+                      <span className="text-[11px] text-[#625D55] font-mono">
                         ({member.relationship})
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#545D68]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#625D55]">
                       <span>Claimant: <strong>{member.claimant_name}</strong></span>
                       <span>•</span>
                       <span>{new Date(member.created_at).toLocaleDateString()}</span>
@@ -337,7 +337,7 @@ export const FamilyDetailsModal: React.FC<FamilyDetailsModalProps> = ({
                         {member.supporting_documents.slice(0, 3).map((doc, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-0.5 rounded-md bg-[#F0F4F8] text-[#003087] text-[10px] font-medium"
+                            className="px-2 py-0.5 rounded-md bg-[#F5F0E8] text-[#24211D] border border-[#E4DDD2] text-[10px] font-medium"
                           >
                             {doc}
                           </span>
@@ -360,11 +360,11 @@ export const FamilyDetailsModal: React.FC<FamilyDetailsModalProps> = ({
         )}
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-between pt-4 border-t border-[#F0F2F5]">
+        <div className="flex items-center justify-between pt-4 border-t border-[#E4DDD2]">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-full border border-[#D9E2EC] text-xs font-semibold text-[#545D68] hover:bg-[#F5F7FA] cursor-pointer"
+            className="px-5 py-2 rounded-full border border-[#E4DDD2] text-xs font-semibold text-[#625D55] hover:bg-white cursor-pointer"
           >
             Close
           </button>
@@ -376,7 +376,7 @@ export const FamilyDetailsModal: React.FC<FamilyDetailsModalProps> = ({
                 onClose();
                 onNavigateToDiscover();
               }}
-              className="flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#003087] hover:bg-[#00205B] text-white text-xs font-bold transition-all cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#24211D] hover:bg-[#111111] text-white text-xs font-medium uppercase tracking-wider transition-all cursor-pointer shadow-sm"
             >
               <span>Discover Assets for Family</span>
               <ArrowRight className="w-3.5 h-3.5" />

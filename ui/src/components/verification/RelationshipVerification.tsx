@@ -169,23 +169,23 @@ export function RelationshipVerification({
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#050505] font-sans selection:bg-[#EAF5FF] selection:text-[#0070E0]">
+    <div className="min-h-screen bg-[#F5F0E8] text-[#24211D] font-sans selection:bg-[#E4DDD2]">
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-[#003087] text-white border-b border-[#002B7A] px-6 py-4 shadow-sm">
+      <header className="sticky top-0 z-40 bg-[#1C1A17] text-[#EDE7DF] border-b border-[#2E2A24] px-6 py-4 shadow-sm">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={onBack}
-              className="text-xs text-white/80 hover:text-white transition-colors flex items-center gap-1.5 group cursor-pointer font-semibold"
+              className="text-xs text-[#D5CEC4] hover:text-white transition-colors flex items-center gap-1.5 group cursor-pointer font-medium"
             >
               <span className="group-hover:text-white">← Identity</span>
             </button>
-            <span className="text-white/30">/</span>
-            <span className="text-sm text-white font-bold tracking-wide">Relationship Verification</span>
+            <span className="text-[#38332B]">/</span>
+            <span className="text-xs font-mono uppercase tracking-wider text-white">Relationship Verification</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-300 bg-amber-100 text-amber-900 text-xs font-mono font-bold">
-            <span>State Machine: {currentStatus}</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#38332B] bg-[#25221E] text-white text-xs font-mono font-medium">
+            <span>Status: {currentStatus}</span>
           </div>
         </div>
       </header>
@@ -198,22 +198,22 @@ export function RelationshipVerification({
           transition={{ duration: 0.5 }}
           className="text-center max-w-2xl mx-auto mb-10"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF5FF] border border-[#0070E0]/20 text-xs font-mono tracking-widest uppercase text-[#0070E0] font-bold mb-4">
-            <Users className="w-3.5 h-3.5 text-[#0070E0]" /> Statutory Succession Protocol
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E4DDD2] text-xs font-mono tracking-widest uppercase text-[#625D55] font-medium mb-4">
+            <Users className="w-3.5 h-3.5 text-[#1C1A17]" /> Statutory Succession Protocol
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#050505] mb-4">
-            Claimant–Deceased <span className="font-serif italic text-[#0070E0]">Relationship</span>
+          <h1 className="font-headline text-3xl sm:text-5xl font-normal tracking-tight text-[#1C1A17] mb-4">
+            Claimant–Deceased Kinship
           </h1>
-          <p className="text-[#404854] text-sm sm:text-base leading-relaxed">
+          <p className="text-[#625D55] text-sm sm:text-base leading-relaxed font-sans">
             Record kinship declarations, review statutory evidence checklists, and upload civil registry documents.
           </p>
         </motion.div>
 
         {/* 7-Stage Status Machine Progress Track */}
-        <div className="mb-10 p-5 rounded-2xl bg-white border border-[#D9E2EC] shadow-sm text-[#050505]">
-          <div className="text-xs font-mono uppercase tracking-widest text-[#404854] font-bold mb-3 flex items-center justify-between">
-            <span>Relationship Status Machine</span>
-            <span className="text-[#0070E0]">Current: {currentStatus}</span>
+        <div className="mb-10 p-5 rounded-2xl bg-white border border-[#E4DDD2] shadow-sm text-[#1C1A17]">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#8C8275] font-semibold mb-3 flex items-center justify-between">
+            <span>Relationship Status Protocol</span>
+            <span className="text-[#1C1A17]">Current: {currentStatus}</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 text-[10px] font-mono">
             {STATUS_STEPS.map((step, idx) => {
@@ -466,11 +466,11 @@ export function RelationshipVerification({
                 />
               </div>
             ) : (
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#D9E2EC]">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#E4DDD2]">
                 <button
                   type="button"
                   onClick={onBack}
-                  className="text-xs text-[#0070E0] hover:text-[#003087] font-semibold transition-colors cursor-pointer"
+                  className="text-xs text-[#625D55] hover:text-[#1C1A17] font-medium transition-colors cursor-pointer"
                 >
                   ← Back to Identity
                 </button>
@@ -479,7 +479,7 @@ export function RelationshipVerification({
                   type="button"
                   onClick={handleSubmit}
                   disabled={!discoveryConsent}
-                  className="w-full sm:w-auto py-3.5 px-8 rounded-full bg-[#0070E0] hover:bg-[#003087] text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-md disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full sm:w-auto py-3 px-7 rounded-xl bg-[#1C1A17] hover:bg-black text-white font-medium text-xs sm:text-sm tracking-wide uppercase transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
                 >
                   <span>Record Kinship &amp; Search Statutory Sources</span>
                   <ArrowRight className="w-4 h-4" />

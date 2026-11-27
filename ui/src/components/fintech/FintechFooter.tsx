@@ -101,11 +101,23 @@ export const FintechFooter: React.FC<FintechFooterProps> = ({ onNavigate }) => {
                   e.preventDefault();
                   onNavigate("/");
                 }}
-                className="group relative inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm select-none"
+                className="group inline-flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xl select-none"
                 aria-label="WealthPass Home"
               >
-                <span className="font-headline text-3xl sm:text-4xl lg:text-[44px] text-white tracking-[-0.03em] font-normal group-hover:text-white/80 transition-colors">
-                  wealthpass.
+                <div className="w-9 h-9 rounded-xl bg-black border border-[#38332B] flex items-center justify-center p-2 text-white shrink-0 group-hover:scale-105 transition-transform">
+                  <svg
+                    viewBox="0 0 100 100"
+                    fill="currentColor"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-full h-full block text-white"
+                    aria-hidden="true"
+                  >
+                    <path d="M 28.5 0 L 33.7 38.5 L 57.5 31.2 L 34.0 54.0 L 28.5 98.0 L 23.5 59.5 L 0 67.5 L 23.5 43.5 Z" />
+                    <path d="M 69.5 0 L 74.5 38.5 L 99.5 31.2 L 74.5 54.0 L 69.5 98.0 L 64.5 59.5 L 41.5 67.5 L 64.5 43.5 Z" />
+                  </svg>
+                </div>
+                <span className="font-headline text-3xl sm:text-4xl text-white tracking-[-0.02em] font-normal group-hover:text-white/85 transition-colors">
+                  WealthPass
                 </span>
               </a>
 

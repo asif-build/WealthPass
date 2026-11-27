@@ -89,7 +89,7 @@ export const EditorialStepsSection: React.FC<EditorialStepsSectionProps> = ({
                   </div>
 
                   {/* Column Title */}
-                  <h3 className="text-xl sm:text-[22px] font-semibold text-[#24211D] font-sans mb-3 tracking-[-0.015em] group-hover:text-[#003087] transition-colors duration-150">
+                  <h3 className="text-xl sm:text-[22px] font-semibold text-[#24211D] font-sans mb-3 tracking-[-0.015em] group-hover:text-black transition-colors duration-150">
                     {step.title}
                   </h3>
 

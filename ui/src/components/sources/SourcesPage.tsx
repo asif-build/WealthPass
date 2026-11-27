@@ -93,24 +93,24 @@ export function SourcesPage({ onNavigateHome, onNavigateVerify }: SourcesPagePro
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#050505] font-sans selection:bg-[#EAF5FF] selection:text-[#0070E0]">
+    <div className="min-h-screen bg-[#F5F0E8] text-[#24211D] font-sans selection:bg-[#E4DDD2]">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 bg-[#003087] text-white border-b border-[#002B7A] px-6 py-4 shadow-sm">
+      <header className="sticky top-0 z-40 bg-[#1C1A17] text-[#EDE7DF] border-b border-[#2E2A24] px-6 py-4 shadow-sm">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={onNavigateHome}
-              className="text-xs text-white/80 hover:text-white transition-colors flex items-center gap-1.5 group cursor-pointer font-semibold"
+              className="text-xs text-[#D5CEC4] hover:text-white transition-colors flex items-center gap-1.5 group cursor-pointer font-medium"
             >
               <span className="group-hover:text-white">← Home</span>
             </button>
-            <span className="text-white/30">/</span>
-            <span className="text-sm text-white font-bold tracking-wide">Source Transparency</span>
+            <span className="text-[#38332B]">/</span>
+            <span className="text-xs font-mono uppercase tracking-wider text-white">Source Transparency</span>
           </div>
 
           <button
             onClick={onNavigateVerify}
-            className="py-2 px-5 rounded-full bg-white text-[#003087] hover:bg-[#EAF5FF] text-xs font-bold transition-all shadow-sm cursor-pointer"
+            className="py-1.5 px-4 rounded-xl bg-[#FAF7F2] text-[#1C1A17] hover:bg-white text-xs font-semibold tracking-wide uppercase transition-all shadow-sm cursor-pointer active:scale-[0.98]"
           >
             Start Verification →
           </button>
@@ -125,14 +125,14 @@ export function SourcesPage({ onNavigateHome, onNavigateVerify }: SourcesPagePro
           transition={{ duration: 0.5 }}
           className="text-center max-w-3xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF5FF] border border-[#0070E0]/20 text-xs font-mono tracking-widest uppercase text-[#0070E0] font-bold mb-4">
-            <FileSearch className="w-3.5 h-3.5 text-[#0070E0]" /> Complete Transparency Registry
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E4DDD2] text-xs font-mono tracking-widest uppercase text-[#625D55] font-medium mb-4">
+            <FileSearch className="w-3.5 h-3.5 text-[#1C1A17]" /> Official Registry Transparency
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#050505] mb-4">
-            Where WealthPass <span className="font-serif italic text-[#0070E0]">Looks</span>
+          <h1 className="font-headline text-3xl sm:text-5xl font-normal tracking-tight text-[#1C1A17] mb-4">
+            Where WealthPass Explores
           </h1>
-          <p className="text-[#404854] text-sm sm:text-base leading-relaxed">
-            "WealthPass does not maintain a private database of your financial life. We use supported discovery channels and guide you through institutional recovery."
+          <p className="text-[#625D55] text-sm sm:text-base leading-relaxed font-sans">
+            WealthPass does not maintain a private database of your financial life. We connect you directly with official discovery channels and guide you through statutory institutional recovery.
           </p>
         </motion.div>
 
@@ -144,27 +144,27 @@ export function SourcesPage({ onNavigateHome, onNavigateVerify }: SourcesPagePro
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-white border border-[#D9E2EC] rounded-2xl p-6 sm:p-8 hover:border-[#0070E0] transition-all shadow-sm text-[#050505]"
+              className="bg-white border border-[#E4DDD2] rounded-2xl p-6 sm:p-8 hover:border-[#1C1A17]/40 transition-all shadow-sm text-[#1C1A17]"
             >
               {/* Card Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#D9E2EC]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4DDD2]">
                 <div className="flex items-center gap-4">
-                  <span className="font-serif text-2xl italic text-[#0070E0] font-bold">
+                  <span className="font-mono text-2xl text-[#8C8275] font-semibold">
                     {src.id}
                   </span>
                   <div>
-                    <div className="text-[10px] font-mono tracking-widest uppercase text-[#404854] font-bold">
+                    <div className="text-[10px] font-mono tracking-widest uppercase text-[#8C8275] font-semibold">
                       {src.category}
                     </div>
-                    <h2 className="text-xl font-bold text-[#050505]">{src.name}</h2>
+                    <h2 className="text-xl font-semibold text-[#1C1A17]">{src.name}</h2>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className={`px-3 py-1 rounded-full text-xs font-mono border font-bold ${
+                  <span className={`px-3 py-1 rounded-full text-xs font-mono border font-medium ${
                     src.integration_status === "OFFICIAL EXTERNAL DISCOVERY"
-                      ? "bg-emerald-50 border-emerald-300 text-emerald-800"
-                      : "bg-[#F5F7FA] border-[#D9E2EC] text-[#404854]"
+                      ? "bg-[#EAF5EC] border-[#D1EBD6] text-[#108043]"
+                      : "bg-[#FAF7F2] border-[#E4DDD2] text-[#625D55]"
                   }`}>
                     {src.integration_status}
                   </span>
@@ -173,7 +173,7 @@ export function SourcesPage({ onNavigateHome, onNavigateVerify }: SourcesPagePro
                     href={src.official_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg border border-[#D9E2EC] text-[#0070E0] hover:bg-[#EAF5FF] transition-colors"
+                    className="p-2 rounded-lg border border-[#E4DDD2] text-[#1C1A17] hover:bg-[#FAF7F2] transition-colors"
                     title="Visit Official Portal"
                   >
                     <ExternalLink className="w-4 h-4" />

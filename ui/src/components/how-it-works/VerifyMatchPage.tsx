@@ -20,32 +20,32 @@ export const VerifyMatchPage: React.FC<VerifyMatchPageProps> = ({ onNavigate }) 
       <HowItWorksHero
         stepNumber="01"
         stepLabel="HOW IT WORKS — STEP 01"
-        title="VERIFY & MATCH."
+        title="Verify & Match"
         quote="Secure verification before WealthPass begins identifying potential asset matches."
         supportingText="Understand how identity verification, consent and multi-source matching work together to create a secure discovery process."
       />
 
       {/* QUICK LAUNCH BAR */}
       <div className="max-w-6xl mx-auto px-6 -mt-8 mb-12">
-        <div className="bg-white border border-[#D9E2EC] rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+        <div className="bg-white border border-[#E4DDD2] rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
           <div>
-            <div className="text-xs font-mono uppercase tracking-widest text-[#0070E0] font-bold flex items-center gap-1.5 mb-1">
-              <Shield className="w-4 h-4" /> Ready to test discovery?
+            <div className="text-xs font-mono uppercase tracking-widest text-[#1C1A17] font-semibold flex items-center gap-1.5 mb-1">
+              <Shield className="w-4 h-4 text-[#1C1A17]" /> Ready to test discovery?
             </div>
-            <p className="text-xs text-[#404854]">
+            <p className="text-xs text-[#625D55]">
               Run a privacy-preserving sandbox verification with zero biometric storage.
             </p>
           </div>
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
               onClick={() => onNavigate("/sources")}
-              className="flex-1 sm:flex-none py-2.5 px-4 rounded-xl border border-[#D9E2EC] bg-[#F5F7FA] text-[#050505] hover:bg-[#EAF5FF] hover:border-[#0070E0] text-xs font-bold transition-all text-center cursor-pointer"
+              className="flex-1 sm:flex-none py-2.5 px-4 rounded-xl border border-[#E4DDD2] bg-[#FAF7F2] text-[#1C1A17] hover:bg-white text-xs font-semibold transition-all text-center cursor-pointer"
             >
               Where We Look (/sources)
             </button>
             <button
               onClick={() => onNavigate("/verify")}
-              className="flex-1 sm:flex-none py-2.5 px-5 rounded-xl bg-[#0070E0] hover:bg-[#003087] text-white text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+              className="flex-1 sm:flex-none py-2.5 px-5 rounded-xl bg-[#1C1A17] hover:bg-black text-white text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
               Start Verification
               <ArrowRight className="w-3.5 h-3.5" />

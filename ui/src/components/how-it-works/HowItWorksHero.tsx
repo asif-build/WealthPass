@@ -17,52 +17,52 @@ export const HowItWorksHero: React.FC<HowItWorksHeroProps> = ({
   supportingText,
 }) => {
   return (
-    <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-[#001C48] via-[#003087] to-[#0070E0] text-white border-b border-[#003087]/20 overflow-hidden">
+    <section className="relative pt-14 pb-16 md:pt-20 md:pb-24 px-6 sm:px-8 lg:px-12 bg-[#1C1A17] text-[#EDE7DF] border-b border-[#2E2A24] overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
           {/* Left Column: Number, Tag, Title */}
           <div className="max-w-3xl">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="font-mono font-black text-5xl sm:text-6xl md:text-7xl text-white/20 leading-none select-none">
+            <div className="flex items-center gap-4 mb-5">
+              <span className="font-mono text-4xl sm:text-5xl text-[#8C8275] leading-none select-none">
                 {stepNumber}
               </span>
-              <div className="h-8 w-[1px] bg-white/20" />
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#009CDE] font-bold block">
+              <div className="h-6 w-[1px] bg-[#38332B]" />
+              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#A89E90] block">
                 {stepLabel}
               </span>
             </div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.05] mb-6"
+              transition={{ duration: 0.45 }}
+              className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal leading-[1.08] tracking-[-0.02em] mb-5"
             >
               {title}
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-xl sm:text-2xl md:text-3xl font-medium text-blue-100 leading-snug mb-6"
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="text-lg sm:text-xl font-normal text-[#D5CEC4] leading-relaxed mb-4 max-w-2xl font-sans"
             >
-              "{quote}"
+              {quote}
             </motion.p>
           </div>
 
           {/* Right Column: Supporting Description */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:max-w-md lg:pb-3"
+            transition={{ duration: 0.45, delay: 0.15 }}
+            className="lg:max-w-md lg:pb-2"
           >
-            <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-xl">
-              <span className="text-[10px] uppercase tracking-widest text-[#009CDE] font-bold block mb-2">
+            <div className="bg-[#25221E] p-6 rounded-2xl border border-[#38332B] shadow-lg">
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8C8275] font-semibold block mb-2">
                 Overview &amp; Context
               </span>
-              <p className="text-sm sm:text-base text-white leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#D5CEC4] leading-relaxed font-sans">
                 {supportingText}
               </p>
             </div>

@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { Eye, EyeOff, AlertCircle, ArrowRight, ArrowLeft } from "lucide-react";
 import { apiFetch } from "../../services/apiClient";
+import { PipRobotCompanion } from "./PipRobotCompanion";
 
 interface LoginPageProps {
   onNavigate: (path: string) => void;
@@ -19,11 +20,46 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  const [isLoading, setIsLoading] = useState(false);
+  // Focus & Robot tracking states
+  const [focusedField, setFocusedField] = useState<"email" | "password" | null>(null);
+  const [isHoveringSubmit, setIsHoveringSubmit] = useState(false);
+
+  // Validation & Error states
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  // Unverified email handling
   const [requiresVerification, setRequiresVerification] = useState(false);
   const [resendStatus, setResendStatus] = useState<string | null>(null);
+  const [resendCooldown, setResendCooldown] = useState(0);
   const [isResending, setIsResending] = useState(false);
+
+  const validateEmail = (val: string): boolean => {
+    const trimmed = val.trim();
+    if (!trimmed) {
+      setEmailError("Please enter your email address.");
+      return false;
+    }
+    const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+    if (!emailRegex.test(trimmed)) {
+      setEmailError("Please enter a valid email address (e.g. name@domain.com).");
+      return false;
+    }
+    setEmailError(null);
+    return true;
+  };
+
+  const validatePassword = (val: string): boolean => {
+    if (!val) {
+      setPasswordError("Please enter your password.");
+      return false;
+    }
+    setPasswordError(null);
+    return true;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,8 +67,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({
     setRequiresVerification(false);
     setResendStatus(null);
 
-    if (!email.trim() || !password) {
-      setErrorMessage("Please enter both email and password.");
+    const isEmailValid = validateEmail(email);
+    const isPasswordValid = validatePassword(password);
+
+    if (!isEmailValid || !isPasswordValid) {
       return;
     }
 
@@ -61,16 +99,32 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         return;
       }
 
-      onLoginSuccess(response.data.user);
-      onNavigate(nextUrl);
+      setIsSuccess(true);
+      setTimeout(() => {
+        onLoginSuccess(response.data.user);
+        onNavigate(nextUrl);
+      }, 700);
     } catch {
       setErrorMessage("Network error. Please check your connection and try again.");
-    } finally {
       setIsLoading(false);
     }
   };
 
+  const startResendTimer = () => {
+    setResendCooldown(60);
+    const interval = setInterval(() => {
+      setResendCooldown((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+  };
+
   const handleResendVerification = async () => {
+    if (resendCooldown > 0 || isResending) return;
     setIsResending(true);
     setResendStatus(null);
     try {
@@ -80,35 +134,49 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       });
       if (response.ok && response.data?.success) {
         setResendStatus("A fresh verification link has been sent to your email.");
+        startResendTimer();
       } else {
         setResendStatus(
           response.error ||
           response.data?.error ||
-          "Unable to resend verification link."
+          "Unable to resend verification link at this time."
         );
       }
     } catch {
-      setResendStatus("Failed to send verification link.");
+      setResendStatus("Failed to send verification link. Check your connection.");
     } finally {
       setIsResending(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F0E8] text-[#25231F] flex flex-col justify-between py-8 px-4 sm:px-6 lg:px-8 selection:bg-[#25231F] selection:text-[#F5F0E8]">
+    <div className="min-h-screen bg-[#F5F0E8] text-[#25231F] flex flex-col justify-between py-6 sm:py-8 px-4 sm:px-6 lg:px-8 selection:bg-[#25231F] selection:text-[#F5F0E8]">
       {/* Top Header */}
       <header className="w-full max-w-5xl mx-auto flex items-center justify-between pb-4">
+        {/* WealthPass Logo with Solid Black Background Box */}
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             onNavigate("/");
           }}
-          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#24211D] rounded select-none"
+          className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#24211D] rounded-xl select-none group cursor-pointer"
           aria-label="WealthPass Home"
         >
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-black border border-black flex items-center justify-center p-2 shadow-sm text-white shrink-0 group-hover:scale-105 transition-transform">
+            <svg
+              viewBox="0 0 100 100"
+              fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-full h-full block text-white"
+              aria-hidden="true"
+            >
+              <path d="M 28.5 0 L 33.7 38.5 L 57.5 31.2 L 34.0 54.0 L 28.5 98.0 L 23.5 59.5 L 0 67.5 L 23.5 43.5 Z" />
+              <path d="M 69.5 0 L 74.5 38.5 L 99.5 31.2 L 74.5 54.0 L 69.5 98.0 L 64.5 59.5 L 41.5 67.5 L 64.5 43.5 Z" />
+            </svg>
+          </div>
           <span className="font-headline text-2xl sm:text-3xl text-[#24211D] tracking-tight font-normal">
-            wealthpass.
+            WealthPass
           </span>
         </a>
 
@@ -122,9 +190,20 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         </button>
       </header>
 
-      {/* Main Centered Card */}
-      <main className="w-full max-w-md mx-auto my-auto py-8">
-        <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#E5DED4] shadow-[0_16px_40px_rgba(37,35,31,0.06)] p-7 sm:p-9">
+      {/* Main Centered Card with Pip Companion */}
+      <main className="w-full max-w-md mx-auto my-auto pt-24 sm:pt-28 pb-6 relative">
+        <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#E5DED4] shadow-[0_16px_40px_rgba(37,35,31,0.06)] p-7 sm:p-9 relative z-10">
+          
+          {/* Pip Robot Companion peeking over top edge */}
+          <PipRobotCompanion
+            focusedField={focusedField}
+            emailLength={email.length}
+            hasError={Boolean(errorMessage || emailError || passwordError)}
+            isLoading={isLoading}
+            isSuccess={isSuccess}
+            isHoveringSubmit={isHoveringSubmit}
+          />
+
           {/* Card Header */}
           <div className="mb-7 text-left">
             <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#6D685F] mb-2 block font-sans select-none">
@@ -138,9 +217,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             </p>
           </div>
 
-          {/* Error Message */}
+          {/* Form-Level Error Message */}
           {errorMessage && (
-            <div className="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex flex-col gap-2 font-medium">
+            <div className="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex flex-col gap-2 font-medium" role="alert">
               <div className="flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                 <span className="leading-relaxed">{errorMessage}</span>
@@ -150,10 +229,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   <button
                     type="button"
                     onClick={handleResendVerification}
-                    disabled={isResending}
-                    className="text-[#0070E0] hover:underline font-semibold cursor-pointer"
+                    disabled={isResending || resendCooldown > 0}
+                    className="text-[#1C1A17] font-semibold underline hover:text-black cursor-pointer disabled:opacity-50"
                   >
-                    {isResending ? "Sending link..." : "Resend verification email &rarr;"}
+                    {isResending
+                      ? "Sending link..."
+                      : resendCooldown > 0
+                      ? `Resend available in ${resendCooldown}s`
+                      : "Resend verification email &rarr;"}
                   </button>
                   {resendStatus && (
                     <p className="text-[11px] text-[#6D685F] mt-1">{resendStatus}</p>
@@ -164,26 +247,41 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           )}
 
           {/* Login Form */}
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
             {/* Email Address */}
             <div>
-              <label className="text-xs font-semibold tracking-wider uppercase text-[#25231F] block mb-1.5 font-sans">
+              <label htmlFor="login-email" className="text-xs font-semibold tracking-wider uppercase text-[#25231F] block mb-1.5 font-sans">
                 Email Address
               </label>
               <input
+                id="login-email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onFocus={() => setFocusedField("email")}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (emailError) validateEmail(e.target.value);
+                }}
+                onBlur={(e) => {
+                  setFocusedField(null);
+                  validateEmail(e.target.value);
+                }}
                 placeholder="you@example.com"
-                className="w-full bg-[#FAF7F2] hover:bg-[#F5F0E8] focus:bg-white border border-[#DED7CD] focus:border-[#24211D] rounded-xl px-4 py-3 text-sm text-[#25231F] placeholder:text-[#9E988E] focus:outline-none focus:ring-1 focus:ring-[#24211D] transition-all font-sans"
+                className={`w-full bg-[#FAF7F2] hover:bg-[#F5F0E8] focus:bg-white border ${
+                  emailError ? "border-red-400 focus:border-red-600 focus:ring-red-500" : "border-[#DED7CD] focus:border-[#24211D] focus:ring-[#24211D]"
+                } rounded-xl px-4 py-3 text-sm text-[#25231F] placeholder:text-[#9E988E] focus:outline-none focus:ring-1 transition-all font-sans`}
               />
+              {emailError && (
+                <p className="text-xs text-red-600 mt-1 font-sans">{emailError}</p>
+              )}
             </div>
 
             {/* Password */}
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-semibold tracking-wider uppercase text-[#25231F] font-sans">
+                <label htmlFor="login-password" className="text-xs font-semibold tracking-wider uppercase text-[#25231F] font-sans">
                   Password
                 </label>
                 <a
@@ -199,12 +297,24 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               </div>
               <div className="relative">
                 <input
+                  id="login-password"
                   type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
                   required
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full bg-[#FAF7F2] hover:bg-[#F5F0E8] focus:bg-white border border-[#DED7CD] focus:border-[#24211D] rounded-xl px-4 py-3 pr-11 text-sm text-[#25231F] placeholder:text-[#9E988E] focus:outline-none focus:ring-1 focus:ring-[#24211D] transition-all font-sans"
+                  onFocus={() => setFocusedField("password")}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (passwordError) validatePassword(e.target.value);
+                  }}
+                  onBlur={(e) => {
+                    setFocusedField(null);
+                    validatePassword(e.target.value);
+                  }}
+                  placeholder="••••••••••••"
+                  className={`w-full bg-[#FAF7F2] hover:bg-[#F5F0E8] focus:bg-white border ${
+                    passwordError ? "border-red-400 focus:border-red-600 focus:ring-red-500" : "border-[#DED7CD] focus:border-[#24211D] focus:ring-[#24211D]"
+                  } rounded-xl px-4 py-3 pr-11 text-sm text-[#25231F] placeholder:text-[#9E988E] focus:outline-none focus:ring-1 transition-all font-sans`}
                 />
                 <button
                   type="button"
@@ -215,6 +325,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
+              {passwordError && (
+                <p className="text-xs text-red-600 mt-1 font-sans">{passwordError}</p>
+              )}
             </div>
 
             {/* Remember Me */}
@@ -236,6 +349,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             <button
               type="submit"
               disabled={isLoading}
+              onMouseEnter={() => setIsHoveringSubmit(true)}
+              onMouseLeave={() => setIsHoveringSubmit(false)}
               className="w-full mt-2 py-3.5 px-6 rounded-full bg-[#24211D] hover:bg-[#38342F] text-[#F7F4EE] font-sans font-medium text-xs sm:text-sm tracking-[0.14em] uppercase transition-all duration-200 cursor-pointer shadow-md hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-50 select-none"
             >
               <span>{isLoading ? "Signing in..." : "Sign In"}</span>
@@ -252,7 +367,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 e.preventDefault();
                 onNavigate("/register");
               }}
-              className="text-[#24211D] font-semibold underline hover:text-[#0070E0] ml-1 cursor-pointer transition-colors"
+              className="text-[#24211D] font-semibold underline hover:text-black ml-1 cursor-pointer transition-colors"
             >
               Create one &rarr;
             </a>
